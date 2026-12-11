@@ -1,44 +1,20 @@
-import {useId, type ReactNode} from 'react'
+import type {ReactNode} from 'react'
 
 type Mood = 'neutral' | 'thinking' | 'happy'
 type StationKind = 'workshop' | 'school' | 'library' | 'press'
 
+const art = import.meta.env.BASE_URL + 'workshop/'
+
 export function Workshop({alt}: {alt: string}) {
   return <div className="toy-scene">
-    <img className="workshop-art" src={import.meta.env.BASE_URL + 'workshop/baku-workshop.webp'}
-      width={1120} height={747} alt={alt} fetchPriority="high"/>
+    <img className="workshop-art" src={art + 'taghiyev-workshop.webp'}
+      width={560} height={560} alt={alt} fetchPriority="high"/>
   </div>
 }
 
 function ZeyPortrait({mood}: {mood: Mood}) {
-  const id = useId()
-  return <svg className={`zey-robot zey-${mood}`} viewBox="0 0 120 125" aria-hidden="true">
-    <defs>
-      <linearGradient id={id + 'cap'} x2=".8" y2="1"><stop stopColor="#625954"/><stop offset="1" stopColor="#282322"/></linearGradient>
-      <linearGradient id={id + 'face'} x2=".8" y2="1"><stop stopColor="#ffdfae"/><stop offset="1" stopColor="#d89564"/></linearGradient>
-      <linearGradient id={id + 'coat'} x2=".8" y2="1"><stop stopColor="#77706b"/><stop offset="1" stopColor="#332d2e"/></linearGradient>
-    </defs>
-    <ellipse cx="61" cy="116" rx="43" ry="6" fill="#362619" opacity=".22"/>
-    <g stroke="#342822" strokeWidth="2.5" strokeLinejoin="round">
-      <path d="M22 112c2-19 15-28 39-28s35 9 38 28c-21 8-55 8-77 0Z" fill={`url(#${id}coat)`}/>
-      <path d="m43 89 18 20 17-19-18 7Z" fill="#f6e3ba"/>
-      <path d="m45 91-7 11 13 3m25-14 8 11-13 3" fill="none" stroke="#99847c"/>
-      <path d="M27 57c-12-4-14 14 1 15m65-15c12-4 14 14-1 15" fill="#e8ad7e"/>
-      <path d="M27 44q32-19 66 0v23c0 21-12 32-33 32S27 87 27 67Z" fill={`url(#${id}face)`}/>
-      <path d="M27 68c6 9 14 10 21 7 5-3 9-3 12 0 4-3 8-3 13 0 7 3 15 1 20-7-2 22-13 33-33 34-20-1-31-12-33-34Z" fill={`url(#${id}cap)`}/>
-      <path d="M25 45c-3-26 8-37 34-38 28-1 40 12 36 37-17-6-51-6-70 1Z" fill={`url(#${id}cap)`}/>
-      <path d="M34 29q8-14 29-13m11 2 6 3M29 37q33-9 60-1" stroke="#877970" fill="none" opacity=".6"/>
-      <g fill="none" strokeLinecap="round">
-        <path strokeWidth="3.5" d={mood === 'thinking' ? 'M36 58q7-7 15-3m17 3q8-1 15 3' : 'M36 57q7-5 15-2m17 0q8-3 15 2'}/>
-        {mood === 'happy' ? <path d="M40 65q4-6 8 0m24 0q4-6 8 0"/> :
-          <path strokeWidth="4" d={mood === 'thinking' ? 'M46 63v2m31-2v2' : 'M44 62v4m32-4v4'}/>}
-        <path d="M56 70q4 3 8 0" stroke="#b77656"/>
-        <path d="M46 81q9-1 14-5 5 4 14 5" stroke="#211a18" strokeWidth="3"/>
-        <path d={mood === 'happy' ? 'M53 85q7 10 14 0Z' : mood === 'thinking' ? 'M58 87q4-2 8-2' : 'M56 85q5 4 10-1'} stroke="#ffd29e" fill={mood === 'happy' ? '#ffd29e' : 'none'}/>
-      </g>
-      <circle cx="62" cy="112" r="2" fill="#edba62" stroke="none"/>
-    </g>
-  </svg>
+  return <img className={`zey-portrait zey-${mood}`} src={art + `taghiyev-${mood}.webp`}
+    width={192} height={192} alt=""/>
 }
 
 export function Station({kind}: {kind: StationKind}) {

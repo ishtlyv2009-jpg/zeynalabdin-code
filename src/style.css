@@ -140,7 +140,7 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 8px }
 .text-button { padding: 3px 0; border: 0; background: transparent; color: var(--teal) }
 .text-button:hover { text-decoration: underline }
 .zey { display: flex; align-items: center; gap: 13px; min-width: 0 }
-.zey-robot { width: 62px; height: 73px; flex: 0 0 62px }
+.zey-portrait { width: 90px; height: 90px; flex: 0 0 90px; object-fit: contain }
 .zey-line { min-width: 0; overflow-wrap: anywhere }
 .zey-line strong { display: block; color: var(--teal); font-size: .9rem; font-weight: 900; margin-bottom: 2px }
 .zey-line p { font-size: 1.1rem; line-height: 1.42; font-weight: 800 }
@@ -215,7 +215,7 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
   .lesson-icon { height: 42px; width: 42px; grid-row: span 2 }
   .status { grid-column: 2 }
   .zey { gap: 8px }
-  .zey-robot { width: 49px; height: 58px; flex-basis: 49px }
+  .zey-portrait { width: 64px; height: 64px; flex-basis: 64px }
   .builder { grid-template-columns: 1fr }
 }
 
@@ -479,7 +479,6 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
   box-shadow: 0 6px 0 var(--toy-base);
 }
 .toy-scene::before { content: none }
-.toy-scene .workshop-art { border-radius: 20px; object-fit: cover }
 .baku-date { color: var(--muted); font-weight: 800; margin-block: 4px 14px }
 .route-board {
   border-radius: 26px;

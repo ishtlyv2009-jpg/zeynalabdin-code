@@ -33,7 +33,7 @@ const en = {
   next: 'Next', check: 'Check', output: 'Output', run: 'Run', runHint: 'Tap Run to see what happens.',
   loading: 'Loading Python…', running: 'Running…', checking: 'Checking…',
   runError: 'Python could not run. Try again.',
-  art: 'Zey beside a brass lamp and notebook in a stone workshop in old Baku.',
+  art: 'Haji Zeynalabdin Taghiyev standing in a stone workshop in old Baku.',
   baku: 'Old Baku · Around 1900', stations: ['Workshop', 'School', 'Library', 'Print shop'],
 }
 export type Copy = typeof en
@@ -53,7 +53,7 @@ const az: Copy = {
   next: 'İrəli', check: 'Yoxla', output: 'Nəticə', run: 'İşə sal', runHint: 'Nə olacağını görmək üçün «İşə sal» düyməsinə toxun.',
   loading: 'Python yüklənir…', running: 'Kod işləyir…', checking: 'Yoxlanılır…',
   runError: 'Python işləmədi. Bir də yoxla.',
-  art: 'Zey köhnə Bakının daş emalatxanasında dəftər və mis lampanın yanındadır.',
+  art: 'Hacı Zeynalabdin Tağıyev köhnə Bakının daş emalatxanasında ayaq üstə dayanıb.',
   baku: 'Köhnə Bakı · 1900-cü il ətrafı', stations: ['Emalatxana', 'Məktəb', 'Kitabxana', 'Mətbəə'],
 }
 const ru: Copy = {
@@ -72,7 +72,7 @@ const ru: Copy = {
   next: 'Дальше', check: 'Проверить', output: 'Вывод', run: 'Запустить', runHint: 'Нажми «Запустить» и посмотри, что получится.',
   loading: 'Python загружается…', running: 'Код выполняется…', checking: 'Проверяем…',
   runError: 'Python не запустился. Попробуй ещё раз.',
-  art: 'Зей рядом с латунной лампой и блокнотом в каменной мастерской старого Баку.',
+  art: 'Гаджи Зейналабдин Тагиев стоит в каменной мастерской старого Баку.',
   baku: 'Старый Баку · Около 1900 года', stations: ['Мастерская', 'Школа', 'Библиотека', 'Типография'],
 }
 export const copy = {en, az, ru}
