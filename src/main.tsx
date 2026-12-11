@@ -1,11 +1,12 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {createRoot} from 'react-dom/client'
 import {BookOpen, CodeXml, GitBranch, LockKeyhole, MessageCircle, Package, Play, Repeat2, RotateCcw, Sigma, Star, Trophy, Zap, Compass} from 'lucide-react'
-import {exerciseKey, getExercise, isLesson, lessonIds, lessons, reward, upcoming, type ExerciseKey, type Lesson, type LessonId} from './lessons'
+import {exerciseKey, isLesson, lessonIds, lessons, reward, upcoming, type ExerciseKey, type LessonId} from './lessons'
 import {readProgress, saveProgress, unlocked, key as progressKey, type Draft, type Progress} from './progress'
 import {Exercises} from './exercises'
 import {Example} from './example'
 import {Zey, Workshop} from './zey'
+import {copy, isLanguage, languages, localLesson, localQuestion, readLanguage, saveLanguage, type Language} from './i18n'
 import './style.css'
 
 const icons = [MessageCircle, Package, Sigma, GitBranch, Repeat2]
@@ -13,6 +14,12 @@ const toyIcons = ['speech', 'storage', null, 'branch']
 const currentRoute = () => window.location.hash.slice(1)
 
 function App() {
+  const [language, setLanguage] = useState(readLanguage)
+  const t = copy[language]
+  useEffect(() => {
+    document.documentElement.lang = language
+    document.title = `Zeynalabdin Code · ${t.course}`
+  }, [language, t.course])
   const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const [progress, setProgress] = useState(readProgress)
   const latest = useRef(progress)
@@ -68,7 +75,7 @@ function App() {
 
   const active = isLesson(route) && unlocked(route, progress.completed) ? route : null
   const practiceKey = route.startsWith('mistakes/') ? route.slice(9) as ExerciseKey : null
-  const practiceExercise = practiceKey && getExercise(practiceKey)
+  const practiceExercise = practiceKey && localQuestion(practiceKey, language)
   const next = progress.resume && unlocked(progress.resume, progress.completed) && !progress.completed.includes(progress.resume)
     ? progress.resume : lessonIds.find(id => unlocked(id, progress.completed) && !progress.completed.includes(id))
   const completed = progress.completed.filter(id => id !== 'profile').length
@@ -88,11 +95,18 @@ function App() {
   return <>
     <header className="top"><div className="top-inner">
       <a className="brand" href="#" onClick={event => {event.preventDefault(); navigate('')}}><span className="brand-icon"><CodeXml size={24}/></span><span>Zeynalabdin <b>Code</b></span></a>
-      <div className="header-right"><button type="button" className="theme-toggle" aria-pressed={dark} onClick={toggleTheme}>
-        <span className={!dark ? 'selected' : undefined}>Light</span><span aria-hidden="true">/</span><span className={dark ? 'selected' : undefined}>Dark</span>
-      </button><a className="nav-practice" href="#mistakes" onClick={event => {event.preventDefault(); navigate('mistakes')}}><RotateCcw size={17}/><span>Practice mistakes</span>{progress.mistakes.length > 0 && <b>{progress.mistakes.length}</b>}</a><div className="xp"><Zap size={18} fill="currentColor"/><strong>{xp} XP</strong></div></div>
+      <div className="header-right"><select className="language-select" aria-label={t.language} value={language} onChange={event => {
+        const value = event.target.value
+        if (!isLanguage(value)) return
+        saveLanguage(value)
+        setLanguage(value)
+      }}>
+        {Object.entries(languages).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
+      </select><button type="button" className="theme-toggle" aria-pressed={dark} onClick={toggleTheme}>
+        <span className={!dark ? 'selected' : undefined}>{t.light}</span><span aria-hidden="true">/</span><span className={dark ? 'selected' : undefined}>{t.dark}</span>
+      </button><a className="nav-practice" href="#mistakes" onClick={event => {event.preventDefault(); navigate('mistakes')}}><RotateCcw size={17}/><span>{t.practiceMistakes}</span>{progress.mistakes.length > 0 && <b>{progress.mistakes.length}</b>}</a><div className="xp"><Zap size={18} fill="currentColor"/><strong>{xp} XP</strong></div></div>
     </div></header>
-    {active ? <Lesson key={active} id={active} step={progress.steps[active] ?? 0} progress={progress} saveDraft={saveDraft} goMap={() => navigate('')} open={open}
+    {active ? <Lesson language={language} key={active} id={active} step={progress.steps[active] ?? 0} progress={progress} saveDraft={saveDraft} goMap={() => navigate('')} open={open}
       move={step => update(state => ({...state, steps: {...state.steps, [active]: step}, resume: state.completed.includes(active) ? state.resume : active}))}
       finish={() => {
         let earned = false
@@ -106,41 +120,41 @@ function App() {
         })
         return earned
       }}/>
-    : practiceKey && practiceExercise ? <Page back={() => navigate('mistakes')} backLabel="Practice mistakes" key={practiceKey}>
-      <div className="lesson-heading"><span className="eyebrow">{lessons[practiceKey.split(':')[0] as LessonId].title}</span><h1>Try again</h1></div>
-      <Exercises exercise={practiceExercise} draft={progress.practiceDrafts[practiceKey] ?? {}} save={(draft, wrong) => saveDraft(practiceKey, draft, true, wrong)}
-        advance={() => {saveDraft(practiceKey, {}, true); navigate('mistakes')}} nextLabel="Back to practice"/>
+    : practiceKey && practiceExercise ? <Page back={() => navigate('mistakes')} backLabel={t.practiceMistakes} key={practiceKey}>
+      <div className="lesson-heading"><span className="eyebrow">{localLesson(practiceKey.split(':')[0] as LessonId, language).title}</span><h1>{t.tryAgain}</h1></div>
+      <Exercises t={t} exercise={practiceExercise} draft={progress.practiceDrafts[practiceKey] ?? {}} save={(draft, wrong) => saveDraft(practiceKey, draft, true, wrong)}
+        advance={() => {saveDraft(practiceKey, {}, true); navigate('mistakes')}} nextLabel={t.backPractice}/>
     </Page>
-    : route === 'mistakes' ? <Page back={() => navigate('')}>
-      <div className="lesson-heading"><span className="eyebrow">Review</span><h1>Practice mistakes</h1><p>Retry an exercise here to clear it from your list.</p></div>
+    : route === 'mistakes' ? <Page back={() => navigate('')} backLabel={t.lessonMap}>
+      <div className="lesson-heading"><span className="eyebrow">{t.review}</span><h1>{t.practiceMistakes}</h1><p>{t.reviewDescription}</p></div>
       <section className="exercise mistake-list">
-        {progress.mistakes.length === 0 ? <Zey><p>No mistakes to try again yet.</p></Zey> : progress.mistakes.map(id => {
+        {progress.mistakes.length === 0 ? <Zey><p>{t.emptyReview}</p></Zey> : progress.mistakes.map(id => {
           const [lesson, step] = id.split(':') as [LessonId, string]
           const position = lessons[lesson].order.indexOf(Number(step)) + 1
-          return <button className="review-item" key={id} onClick={() => navigate('mistakes/' + id)}><RotateCcw size={20}/><span><strong>{getExercise(id)!.prompt}</strong><small>{lessons[lesson].title} · {position ? 'Question ' + position : 'Review'}</small></span><span>Practice</span></button>
+          return <button className="review-item" key={id} onClick={() => navigate('mistakes/' + id)}><RotateCcw size={20}/><span><strong>{localQuestion(id, language)!.prompt}</strong><small>{localLesson(lesson, language).title} · {position ? t.question(position) : t.review}</small></span><span>{t.practice}</span></button>
         })}
       </section>
     </Page>
     : <main className="dashboard toy-workshop">
       <section className="hero">
-        <div className="hero-content"><div className="eyebrow"><Compass size={19}/> PYTHON FOUNDATIONS</div>
-          <h1>Zey’s workshop</h1>
-          <div className="hero-speech"><strong>Zey</strong><p>{hasStarted && next ? 'Ready for the next stop?' : 'Ready to write your first code?'}</p></div>
-          {hasStarted && next && <p className="hero-resume">Up next: <strong>{lessons[next].title}</strong></p>}
-          <button className="primary hero-start" onClick={() => next ? open(next) : navigate('mistakes')}>{hasStarted ? 'Continue learning' : 'Start learning'}</button>
+        <div className="hero-content"><div className="eyebrow"><Compass size={19}/> {t.course}</div>
+          <h1>{t.workshop}</h1>
+          <div className="hero-speech"><strong>Zey</strong><p>{hasStarted && next ? t.readyNext : t.readyFirst}</p></div>
+          {hasStarted && next && <p className="hero-resume">{t.upNext}: <strong>{localLesson(next, language).title}</strong></p>}
+          <button className="primary hero-start" onClick={() => next ? open(next) : navigate('mistakes')}>{hasStarted ? t.continue : t.start}</button>
         </div>
-        <Workshop/>
+        <Workshop alt={t.art}/>
       </section>
       <div className="dashboard-grid">
         <aside className="sidebar"><section className="progress-panel">
-          <div className="eyebrow"><Star size={17}/> WORKSHOP LOG</div><h2>{completed} of 5 stops</h2>
-          <div className="panel-rule"/><div className="progress-caption"><strong>Course progress</strong><span>{completed} / 5</span></div>
-          <progress value={completed} max={5} aria-label="Course progress"/>
+          <div className="eyebrow"><Star size={17}/> {t.log}</div><h2>{t.stops(completed)}</h2>
+          <div className="panel-rule"/><div className="progress-caption"><strong>{t.courseProgress}</strong><span>{completed} / 5</span></div>
+          <progress value={completed} max={5} aria-label={t.courseProgress}/>
         </section></aside>
-        <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">Workshop map</h2><span><BookOpen size={16}/> {completed} of 5 stops</span></div>
+        <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">{t.map}</h2><span><BookOpen size={16}/> {t.stops(completed)}</span></div>
           <ol className="route">{(['hello', 'variables', ...upcoming] as const).map((id, index) => {
             const Icon = icons[index]
-            const lesson = isLesson(id) ? lessons[id] : null
+            const lesson = isLesson(id) ? localLesson(id, language) : null
             const available = isLesson(id) && unlocked(id, progress.completed)
             const done = isLesson(id) && progress.completed.includes(id)
             const current = next === id
@@ -152,14 +166,14 @@ function App() {
                   {toyIcons[index]
                     ? <img src={import.meta.env.BASE_URL + `workshop/${toyIcons[index]}.webp`} width={56} height={56} alt="" loading="lazy"/>
                     : <Icon size={28}/>}
-                </span><span className="lesson-label"><strong>{lesson?.title ?? id}</strong><small>{lesson?.topic ?? ['Work with values and text', 'Make decisions in code', 'Repeat a set of instructions'][index - 2]}</small></span>
-                <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? 'Completed' : current ? (progress.steps[id as LessonId] ? 'Keep going' : 'Next stop') : available ? 'Ready' : index === 1 ? 'Locked' : 'Coming soon'}</span>
+                </span><span className="lesson-label"><strong>{lesson?.title ?? t.upcoming[index - 2][0]}</strong><small>{lesson?.topic ?? t.upcoming[index - 2][1]}</small></span>
+                <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? t.completed : current ? (progress.steps[id as LessonId] ? t.keepGoing : t.nextStop) : available ? t.ready : index === 1 ? t.locked : t.comingSoon}</span>
               </button>
             </li>
           })}</ol>
           <button className={'lesson-card challenge ' + (next === 'profile' ? 'current-challenge' : '')} disabled={!unlocked('profile', progress.completed)} onClick={() => open('profile')}>
-            <span className="lesson-icon"><Trophy size={22}/></span><span className="lesson-label"><strong>Create a player profile</strong><small>Final challenge</small></span>
-            <span className="status">{progress.completed.includes('profile') ? <><Star size={15} fill="currentColor"/> Completed</> : progress.completed.includes('variables') ? <><Play size={15}/> Ready</> : <><LockKeyhole size={15}/> Locked</>}</span>
+            <span className="lesson-icon"><Trophy size={22}/></span><span className="lesson-label"><strong>{localLesson("profile", language).title}</strong><small>{localLesson("profile", language).topic}</small></span>
+            <span className="status">{progress.completed.includes('profile') ? <><Star size={15} fill="currentColor"/> {t.completed}</> : progress.completed.includes('variables') ? <><Play size={15}/> {t.ready}</> : <><LockKeyhole size={15}/> {t.locked}</>}</span>
           </button>
         </section>
       </div>
@@ -167,25 +181,26 @@ function App() {
   </>
 }
 
-function Page({children, back, backLabel = 'Lesson map'}: {children: ReactNode; back: () => void; backLabel?: string}) {
+function Page({children, back, backLabel}: {children: ReactNode; back: () => void; backLabel: string}) {
   return <main className="lesson-page enter"><button className="back text-button" onClick={back}>{backLabel}</button>{children}</main>
 }
 
-function Lesson({id, step, progress, move, finish, goMap, open, saveDraft}: {
-  id: LessonId; step: number; progress: Progress; move: (step: number) => void; finish: () => boolean; goMap: () => void; open: (id: LessonId) => void;
+function Lesson({language, id, step, progress, move, finish, goMap, open, saveDraft}: {
+  language: Language; id: LessonId; step: number; progress: Progress; move: (step: number) => void; finish: () => boolean; goMap: () => void; open: (id: LessonId) => void;
   saveDraft: (key: ExerciseKey, draft: Draft, practice: boolean, wrong?: boolean) => void;
 }) {
   const [earned, setEarned] = useState<boolean | null>(null)
   const finished = useRef(false)
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus({preventScroll: true}) }, [step, earned])
-  const data: Lesson = lessons[id]
+  const t = copy[language]
+  const data = localLesson(id, language)
   const order = data.order
   const total = order.length
   const stepCount = total + 1
   const position = order.indexOf(step) + 1
   const key = exerciseKey(id, step)
-  const exercise = position ? getExercise(key)! : null
+  const exercise = position ? localQuestion(key, language)! : null
   const next = id === 'hello' ? 'variables' : id === 'variables' ? 'profile' : null
   function advance() {
     if (position < total) { move(order[position]); window.scrollTo(0, 0); return }
@@ -194,23 +209,23 @@ function Lesson({id, step, progress, move, finish, goMap, open, saveDraft}: {
     setEarned(finish())
     window.scrollTo(0, 0)
   }
-  return <Page back={goMap}>
+  return <Page back={goMap} backLabel={t.lessonMap}>
     {earned !== null ? <section className="exercise completion complete-motion">
       <div className="completion-icon"><Star size={44} fill="currentColor"/></div>
-      <h1 ref={heading} tabIndex={-1}>{id === 'profile' ? 'Challenge complete!' : 'Lesson complete!'}</h1>
+      <h1 ref={heading} tabIndex={-1}>{id === 'profile' ? t.challengeComplete : t.lessonComplete}</h1>
       <Zey mood="happy"><p>{data.celebrate}</p></Zey>
-      <div className="xp"><Zap size={18} fill="currentColor"/>{earned ? '+20 XP earned' : '0 XP · Practice complete'}</div>
-      <div className="actions"><button className="primary" onClick={next ? () => open(next) : goMap}>{next ? 'Next lesson' : 'Back to map'}</button></div>
+      <div className="xp"><Zap size={18} fill="currentColor"/>{earned ? t.earned(reward) : t.practiceComplete}</div>
+      <div className="actions"><button className="primary" onClick={next ? () => open(next) : goMap}>{next ? t.nextLesson : t.backMap}</button></div>
     </section> : <>
       <div className="lesson-heading"><span className="eyebrow">{data.topic}</span><h1 ref={heading} tabIndex={-1}>{data.title}</h1>
-        <div className="step-caption"><span>{exercise ? 'Choose an answer' : 'Try an example'}</span><span>{`Step ${position + 1} of ${stepCount}`}</span></div>
-        <progress value={position + 1} max={stepCount} aria-label="Lesson progress"/>
+        <div className="step-caption"><span>{exercise ? t.choose : t.tryExample}</span><span>{t.step(position + 1, stepCount)}</span></div>
+        <progress value={position + 1} max={stepCount} aria-label={t.lessonProgress}/>
       </div>
       {!exercise ? <section className="exercise guided-intro">
         <Zey><p>{data.explanation}</p></Zey>
-        <Example code={data.example} feedback={data.exampleFeedback} onNext={advance}/>
+        <Example t={t} code={data.example} feedback={data.exampleFeedback} onNext={advance}/>
       </section>
-      : <Exercises key={key} exercise={exercise} draft={progress.drafts[key] ?? {}} save={(draft, wrong) => saveDraft(key, draft, false, wrong)} advance={advance} nextLabel="Next"/>}
+      : <Exercises t={t} key={key} exercise={exercise} draft={progress.drafts[key] ?? {}} save={(draft, wrong) => saveDraft(key, draft, false, wrong)} advance={advance} nextLabel={t.next}/>}
     </>}
   </Page>
 }

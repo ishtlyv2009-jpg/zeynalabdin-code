@@ -2,11 +2,12 @@ import {useState} from 'react'
 import {type Exercise, optionLabels} from './lessons'
 import {Zey} from './zey'
 import {Example} from './example'
+import {type Copy} from './i18n'
 import {type Draft} from './progress'
 
-type Props = {exercise: Exercise; draft: Draft; save: (draft: Draft, wrong?: boolean) => void; advance: () => void; nextLabel: string}
+type Props = {t: Copy; exercise: Exercise; draft: Draft; save: (draft: Draft, wrong?: boolean) => void; advance: () => void; nextLabel: string}
 
-export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
+export function Exercises({t, exercise, draft, save, advance, nextLabel}: Props) {
   const [wrong, setWrong] = useState(false)
   const passed = !!draft.passed
 
@@ -19,7 +20,7 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
 
   return <section className="exercise exercise-work kids-exercise">
     <div className="exercise-brief"><Zey><p>{exercise.explanation}</p></Zey></div>
-    <Example code={exercise.example}/>
+    <Example t={t} code={exercise.example}/>
     <div className="question-prompt"><Zey><h2 id="question-prompt">{exercise.prompt}</h2></Zey></div>
     {exercise.code && <pre className="snippet">{exercise.code}</pre>}
     <fieldset className="choices" aria-labelledby="question-prompt">{exercise.options.map((option, index) =>
@@ -33,11 +34,11 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
       </label>
     )}</fieldset>
     {(passed || wrong) && <div role="status" className="zey-feedback">
-      <Zey mood={passed ? 'happy' : 'thinking'}><p>{passed ? exercise.correct : `${exercise.hint} Try again!`}</p></Zey>
+      <Zey mood={passed ? 'happy' : 'thinking'}><p>{passed ? exercise.correct : `${exercise.hint} ${t.tryAgain}`}</p></Zey>
     </div>}
     <div className="actions">
       {passed ? <button className="primary" onClick={advance}>{nextLabel}</button>
-        : <button className="primary" disabled={draft.choice === undefined} onClick={check}>Check</button>}
+        : <button className="primary" disabled={draft.choice === undefined} onClick={check}>{t.check}</button>}
     </div>
   </section>
 }

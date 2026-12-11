@@ -28,10 +28,10 @@ function RobotDrawing({mood}: {mood: Mood}) {
   </g>
 }
 
-export function Workshop() {
+export function Workshop({alt}: {alt: string}) {
   return <div className="toy-scene">
     <img className="workshop-art" src={import.meta.env.BASE_URL + 'workshop/toy-workshop.webp'}
-      width={1100} height={726} alt="Zey on a toy workbench with blocks, a desk lamp and a tiny screen that says Hi!" fetchPriority="high"/>
+      width={1100} height={726} alt={alt} fetchPriority="high"/>
   </div>
 }
 
