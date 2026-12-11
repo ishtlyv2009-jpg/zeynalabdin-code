@@ -1,412 +1,220 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
 :root {
-  font-family: "DM Sans", system-ui, sans-serif;
   color-scheme: light;
-  background: var(--page);
-  color: var(--text);
-  --page: #fff;
-  --surface: #fff;
-  --text: #142c3d;
-  --subtle: #eaf3f1;
-  --active-surface: #f5fffb;
-  --track: #8abdaf;
-  --amber-line: #efdaa9;
-  --challenge-surface: #fffbf1;
-  --action: #08796f;
-  --action-hover: #065e55;
-  --editor-input: #0a2430;
-  --focus: #008575;
-  --game-hero: #eee9ff;
-  --game-hero-line: #d8ccff;
-  --game-pool: #c8f5e9;
-  --game-orbit: #b5a0f0;
-  --game-spark: #7452c3;
-  --game-star: #f6c14d;
-  --game-edge: #dce2ed;
-  --game-lilac: #eeeaff;
-  --game-purple: #5f40a9;
-  --game-track: #129281;
-  --navy: #102d3b;
-  --muted: #526879;
-  --teal: #08796f;
-  --mint: #e2f5ef;
-  --line: #cfdfdd;
-  --amber: #8a5304;
-  --amber-surface: #fff1d5;
+  font-family: Nunito, ui-rounded, system-ui, sans-serif;
   font-synthesis: none;
+  --page: #fffaf0;
+  --surface: #fffdf7;
+  --ink: #233431;
+  --muted: #53645c;
+  --line: #d6cebb;
+  --line-bold: #888c74;
+  --teal: #086c5c;
+  --action: #086f60;
+  --action-hover: #055b4e;
+  --mint: #dbefe2;
+  --sage: #e9efdf;
+  --yellow: #f9e4a3;
+  --amber: #634706;
+  --lavender: #eee5f8;
+  --pink: #f6dfd4;
+  --code: #233a35;
+  --screen: #172d28;
+  --code-ink: #e7f8ed;
+  --drawing-ink: #243a32;
+  --art-board: #d4dfbf;
+  --art-wood: #d4a474;
+  --art-floor: #8a9c79;
+  background: var(--page);
+  color: var(--ink);
 }
 [data-theme="dark"] {
   color-scheme: dark;
-  --page: #101214;
-  --surface: #191d20;
-  --text: #edf4f6;
-  --subtle: #242d30;
-  --active-surface: #182c28;
-  --track: #496e66;
-  --amber-line: #69502d;
-  --challenge-surface: #241f16;
-  --action: #08796f;
-  --action-hover: #06695f;
-  --editor-input: #101214;
-  --focus: #75e1cb;
-  --game-hero: #242032;
-  --game-hero-line: #46405e;
-  --game-pool: #174039;
-  --game-orbit: #7c68ac;
-  --game-spark: #c1aaff;
-  --game-edge: #3a414c;
-  --game-lilac: #322641;
-  --game-purple: #d2b9ff;
-  --game-track: #7ce1cc;
-  --navy: #121b20;
-  --muted: #b0c1ca;
-  --teal: #76dec9;
-  --mint: #203e37;
-  --line: #354247;
-  --amber: #ffd28a;
-  --amber-surface: #342817;
+  --page: #161715;
+  --surface: #242723;
+  --ink: #faf2df;
+  --muted: #bec8b8;
+  --line: #555c4e;
+  --line-bold: #859783;
+  --teal: #8bdec6;
+  --action: #096f60;
+  --action-hover: #087a69;
+  --mint: #243e33;
+  --sage: #2a3429;
+  --yellow: #40341e;
+  --amber: #fbda85;
+  --lavender: #382d41;
+  --pink: #422e27;
+  --code: #1b2b26;
+  --screen: #111d19;
+  --drawing-ink: #252b23;
+  --art-board: #4b5b42;
+  --art-wood: #b18561;
+  --art-floor: #859a76;
 }
 * { box-sizing: border-box }
 body { margin: 0; min-width: 280px }
-button, textarea { font: inherit }
+button, input, textarea { font: inherit }
 button { cursor: pointer }
 button:disabled { cursor: default }
 a { color: inherit; text-decoration: none }
-:where(button,a,input,textarea):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+:where(button,a,input,textarea):focus-visible { outline: 3px solid var(--teal); outline-offset: 4px }
 h1, h2, h3, p { margin: 0 }
-h1, h2, h3, .brand { font-family: Manrope, system-ui, sans-serif; font-weight: 800 }
-svg { flex-shrink: 0 }
-.top { background: var(--surface); border-bottom: 1px solid var(--line) }
-.top-inner { max-width: 1220px; min-height: 72px; padding: 8px 32px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px }
-.brand, .header-right, .nav-practice, .xp, .eyebrow, .status, .text-button, .actions, .feedback { display: flex; align-items: center }
-.brand { gap: 11px; font-size: 20px; letter-spacing: -.6px; min-height: 44px }
-.brand b { color: var(--teal) }
-.brand-icon { width: 37px; height: 37px; border-radius: 10px; display: grid; place-items: center; background: var(--navy); color: #87ebd3; flex-shrink: 0 }
-.header-right { gap: 18px }
-.theme-toggle { min-height: 44px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; padding: 3px 5px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: var(--surface); font-size: 14px }
-.theme-toggle span { padding: 3px 4px; border-radius: 5px }
-.theme-toggle .selected { color: var(--text); background: var(--mint); font-weight: 700 }
-.nav-practice { gap: 7px; color: var(--muted); font-size: 15px; font-weight: 700; min-height: 44px }
-.nav-practice:hover { color: var(--teal); text-decoration: underline }
-.nav-practice b { font-size: 13px; border-radius: 10px; padding: 2px 6px; background: var(--mint); color: var(--teal) }
-.xp { gap: 6px; white-space: nowrap; justify-content: center; color: var(--amber); background: var(--amber-surface); border: 1px solid var(--amber-line); border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 14px }
-.dashboard { max-width: 1220px; padding: 32px; margin: auto }
-.eyebrow { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .095em; text-transform: uppercase; color: var(--teal) }
-h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); letter-spacing: -.055em; line-height: 1.04; overflow-wrap: anywhere }
+h1, h2, h3 { line-height: 1.12; font-weight: 900; overflow-wrap: anywhere }
+h1 { font-size: clamp(2.15rem, 5.3vw, 3.55rem); letter-spacing: -.035em }
 h1:focus { outline: none }
-.dashboard-grid { display: grid; grid-template-columns: minmax(250px, .9fr) minmax(0, 2fr); gap: 32px; margin-top: 28px; align-items: start }
-h2 { font-size: clamp(1.25rem, 3vw, 1.55rem); letter-spacing: -.035em }
-.section-heading { margin-bottom: 13px }
-.progress-panel { border-radius: 16px; background: var(--surface); border: 1px solid var(--line); padding: 22px }
-.progress-panel h2 { margin-top: 10px }
-.progress-panel p { color: var(--muted); margin-top: 4px; line-height: 1.5 }
-.continue-main { width: 100%; margin-top: 18px }
-.panel-rule { height: 1px; background: var(--line); margin: 19px 0 15px }
-.progress-caption { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin-bottom: 8px }
-.progress-caption span { color: var(--teal); font-weight: 800 }
-progress { display: block; width: 100%; height: 8px; border: 0; border-radius: 12px; overflow: hidden; background: var(--subtle); appearance: none; accent-color: var(--teal) }
-progress::-webkit-progress-bar { background: var(--subtle) }
-progress::-webkit-progress-value { background: #129884; border-radius: 10px }
-progress::-moz-progress-bar { background: #129884; border-radius: 10px }
-.route { list-style: none; padding: 0 0 0 50px; margin: 0; position: relative; display: grid; gap: 11px }
-.route::before { content: ""; position: absolute; left: 16px; top: 40px; bottom: 40px; border-left: 2px solid var(--track) }
-.route li { position: relative }
-.route li::before { content: ""; position: absolute; border-top: 2px solid var(--track); width: 20px; top: 50%; left: -20px }
-.route-dot { position: absolute; left: -49px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; border: 1px solid var(--track); background: var(--subtle); color: var(--muted); font: 700 14px ui-monospace, monospace }
-.current .route-dot { background: var(--action); color: white; border-color: var(--teal); box-shadow: 0 0 0 4px var(--mint) }
-.done .route-dot { color: var(--teal); background: var(--mint) }
-.lesson-card { width: 100%; min-height: 80px; display: flex; align-items: center; gap: 13px; text-align: left; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); padding: 12px 15px; color: inherit }
-.current .lesson-card, .current-challenge { border-color: var(--track); background: var(--active-surface) }
-.lesson-card:not(:disabled):hover { border-color: var(--teal); background: var(--mint) }
-.lesson-icon { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 10px; background: var(--subtle); color: var(--muted); flex-shrink: 0 }
-.current .lesson-icon, .done .lesson-icon { background: var(--mint); color: var(--teal) }
+h2 { font-size: clamp(1.3rem, 3.5vw, 1.7rem) }
+svg { flex-shrink: 0 }
+.top { border-bottom: 1px solid var(--line); background: var(--page) }
+.top-inner, .dashboard { max-width: 1150px; margin-inline: auto; padding-inline: 26px }
+.top-inner { display: flex; min-height: 69px; align-items: center; justify-content: space-between; gap: 10px; padding-block: 8px }
+.brand, .header-right, .nav-practice, .xp, .actions, .eyebrow { display: flex; align-items: center; gap: 8px }
+.brand { min-height: 44px; font-size: 1.16rem; font-weight: 900; white-space: nowrap }
+.brand b { color: var(--teal) }
+.brand-icon { display: grid; place-items: center; width: 37px; height: 37px; background: var(--mint); border: 1.5px solid var(--teal); border-radius: 10px; color: var(--teal) }
+.header-right { gap: 13px; flex-wrap: wrap }
+.theme-toggle, .nav-practice { min-height: 44px; color: var(--ink); font-weight: 800; font-size: .92rem }
+.theme-toggle { display: flex; align-items: center; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface) }
+.theme-toggle span { padding: 4px 5px }
+.theme-toggle .selected, .nav-practice b { background: var(--mint); color: var(--teal); border-radius: 6px }
+.nav-practice b { padding-inline: 5px }
+.nav-practice:hover { text-decoration: underline }
+.xp { width: fit-content; white-space: nowrap; background: var(--yellow); color: var(--amber); font-weight: 900; border-radius: 10px; padding: 6px 9px; border: 1px solid var(--amber) }
+.dashboard { padding-block: 26px 52px }
+.eyebrow { color: var(--teal); letter-spacing: .085em; font-size: .84rem; font-weight: 900 }
+.hero { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; min-width: 0; background: var(--sage); border: 2px solid var(--line-bold); border-radius: 25px; overflow: hidden }
+.hero-content { padding: clamp(20px, 4.5vw, 48px); padding-right: 0 }
+.hero h1 { font-size: clamp(2.5rem, 5.7vw, 4.75rem); margin: 8px 0 13px }
+.hero-speech { width: fit-content; background: var(--surface); border: 1.5px solid var(--line-bold); border-radius: 14px 14px 14px 3px; padding: 8px 13px; font-size: 1.13rem; font-weight: 800 }
+.hero-speech strong { color: var(--teal); font-size: .88rem }
+.hero-resume { margin-top: 10px; color: var(--muted); font-size: 1rem }
+.hero-start { margin-top: 16px }
+.workshop-art { display: block; width: 100%; height: auto; max-height: 355px; align-self: end; padding: 8px 10px 0 0 }
+.dashboard-grid { display: grid; grid-template-columns: 225px minmax(0, 1fr); gap: clamp(24px, 5vw, 56px); margin-top: 29px; align-items: start }
+.progress-panel { padding: 15px; border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; background: var(--yellow) }
+.progress-panel .eyebrow, .progress-panel .progress-caption { color: var(--amber) }
+.progress-panel h2 { margin-top: 8px }
+.progress-caption { display: flex; justify-content: space-between; margin-bottom: 6px }
+.panel-rule { margin-block: 11px; border-top: 1px dashed var(--line-bold) }
+progress { display: block; width: 100%; height: 9px; overflow: hidden; border: 0; border-radius: 8px; appearance: none; background: var(--sage); accent-color: var(--action) }
+progress::-webkit-progress-bar { background: var(--sage) }
+progress::-webkit-progress-value { background: var(--action); border-radius: 8px }
+progress::-moz-progress-bar { background: var(--action); border-radius: 8px }
+.section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 9px }
+.section-heading span { display: flex; align-items: center; gap: 5px; color: var(--muted); font-weight: 800 }
+.route { list-style: none; padding: 0 0 0 46px; margin: 0; position: relative }
+.route::before { content: ""; position: absolute; top: 36px; bottom: 36px; left: 16px; border-left: 2px dashed var(--line-bold) }
+.route li { position: relative; margin-block: 5px; min-width: 0 }
+.route-dot { position: absolute; left: -46px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; display: grid; place-items: center; border: 1.5px solid var(--line-bold); border-radius: 50%; background: var(--surface); color: var(--muted); font-weight: 900 }
+.current .route-dot { color: #fff; background: var(--action); border-color: var(--action) }
+.done .route-dot { background: var(--yellow); color: var(--amber); border-color: var(--amber) }
+.lesson-card { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 76px; padding: 9px 12px; text-align: left; color: var(--ink); background: transparent; border: 1.5px solid transparent; border-bottom-color: var(--line); border-radius: 10px 10px 4px 4px }
+.lesson-card:not(:disabled):hover { border-color: var(--teal); background: var(--sage) }
+.current .lesson-card, .current-challenge { border-color: var(--teal); background: var(--mint); border-radius: 13px }
 .lesson-label { flex: 1; min-width: 0 }
-.lesson-label strong, .lesson-label small { display: block }
-.lesson-label strong { font-size: 17px; line-height: 1.25 }
-.lesson-label small { font-size: 14px; color: var(--muted); margin-top: 4px }
-.status { font-size: 14px; gap: 5px; font-weight: 700; white-space: nowrap; padding: 5px 8px; border-radius: 7px; background: var(--subtle); color: var(--muted) }
-.current .status, .done .status { background: var(--mint); color: var(--teal) }
-.challenge { margin-top: 16px; background: var(--challenge-surface); border-color: var(--amber-line) }
-.challenge .lesson-icon { background: var(--amber-surface); color: var(--amber) }
-.lesson-page { max-width: 1150px; padding: 23px 32px 55px; margin: auto }
-.text-button { gap: 7px; min-height: 44px; padding: 5px 0; color: var(--teal); border: 0; background: none; font-weight: 800 }
-.text-button:hover { text-decoration: underline }
-.lesson-heading { margin: 14px 0 20px }
-.lesson-heading h1 { margin: 8px 0 16px }
-.lesson-heading p { color: var(--muted); line-height: 1.5 }
-.step-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 7px 12px; color: var(--muted); font-weight: 700; margin-bottom: 8px }
-.exercise { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(15px, 3.2vw, 29px) }
-.exercise p { color: var(--muted); line-height: 1.6 }
-.intro { display: grid; grid-template-columns: 1fr 1fr; gap: 23px }
-.intro h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 9px }
-.intro h2 svg { color: var(--teal) }
-pre, textarea, code { font: 16px/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 4 }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 }
-.code-example, .snippet, .editor, .output { background: var(--navy); color: #e7f8f5; border-radius: 10px; min-width: 0 }
-.code-example, .snippet { padding: 13px 16px }
-.code-example span, .editor label, .output > span { display: flex; align-items: center; gap: 7px; color: #a4eada; font: 700 14px "DM Sans", sans-serif; margin-bottom: 8px }
-.example-output { border-top: 1px solid #31515d; margin-top: 12px; padding-top: 10px }
-.snippet { margin-top: 13px }
-.choices { padding: 0; margin: 14px 0 0; border: 0; display: grid; gap: 8px }
-.choices label { display: flex; align-items: center; min-height: 47px; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer }
-.choices label:has(:checked) { border-color: var(--teal); background: var(--active-surface) }
-.choices label:focus-within { outline: 2px solid var(--teal); outline-offset: 2px }
-.choices input { width: 19px; height: 19px; accent-color: var(--teal) }
-.actions { gap: 9px; flex-wrap: wrap; margin-top: 15px }
-.primary, .secondary { min-height: 46px; padding: 8px 14px; border-radius: 9px; border: 1px solid var(--teal); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; gap: 7px; text-align: center }
-.primary { color: white; background: var(--action) }
-.secondary { color: var(--teal); background: var(--surface) }
+.lesson-label strong, .lesson-label small { display: block; overflow-wrap: anywhere }
+.lesson-label strong { font-size: 1.14rem; font-weight: 900 }
+.lesson-label small { color: var(--muted); font-size: .94rem }
+.lesson-icon { position: relative; display: grid; place-items: center; flex: 0 0 50px; height: 50px; background: var(--mint); border: 1px solid var(--line-bold); border-radius: 11px; color: var(--ink); transform: rotate(-4deg) }
+.lesson-icon.tool-1, .lesson-icon.tool-4 { background: var(--lavender); transform: rotate(4deg) }
+.lesson-icon.tool-1::after { content: ""; position: absolute; right: 1px; bottom: 4px; width: 13px; height: 8px; border: 1px solid var(--amber); background: var(--yellow); border-radius: 2px; transform: rotate(-14deg) }
+.lesson-icon.tool-2, .challenge .lesson-icon { background: var(--yellow) }
+.lesson-icon.tool-3 { background: var(--pink) }
+.status { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: .88rem; font-weight: 900; white-space: nowrap }
+.current .status { color: var(--teal) }
+.done .status { color: var(--amber) }
+.challenge { margin-top: 13px; border: 1.5px dashed var(--line-bold); border-radius: 13px }
+
+.lesson-page { max-width: 875px; margin: auto; padding: 16px 26px 45px }
+.lesson-heading { margin: 10px 0 17px }
+.lesson-heading h1 { margin: 5px 0 13px }
+.lesson-heading p { color: var(--muted) }
+.step-caption { display: flex; justify-content: space-between; gap: 9px; margin-bottom: 5px; font-weight: 800; color: var(--muted) }
+.exercise { min-width: 0; padding: clamp(14px, 3.2vw, 25px); border-radius: 17px; border: 1.5px solid var(--line); background: var(--surface) }
+.actions { margin-top: 14px; flex-wrap: wrap }
+.primary, .text-button { min-height: 47px; display: inline-flex; align-items: center; gap: 7px; justify-content: center; font-size: 1.05rem; font-weight: 900 }
+.primary { min-height: 53px; min-width: 127px; padding: 8px 18px; border: 2px solid transparent; border-radius: 13px; color: #fff; background: var(--action) }
 .primary:not(:disabled):hover { background: var(--action-hover) }
-.secondary:not(:disabled):hover { background: var(--mint) }
-.primary:disabled, .secondary:disabled { background: var(--subtle); color: var(--muted); border-color: var(--line) }
-.work-code { display: grid; grid-template-columns: minmax(210px, .8fr) minmax(0, 1.5fr); column-gap: 24px; row-gap: 13px }
-.exercise-brief h2 { line-height: 1.35 }
-.editor, .output { padding: 12px }
-.editor textarea { width: 100%; min-height: 166px; display: block; resize: vertical; background: var(--editor-input); color: #ecf9f7; border: 1px solid #54737c; border-radius: 7px; padding: 10px; scroll-margin-bottom: 90px }
-.editor textarea:focus-visible { outline-color: #89edda; outline-offset: 1px }
-.editor textarea::placeholder { color: #abc7cc }
-.code-actions { margin: 9px 0 }
-.output { min-height: 85px }
-.output pre { max-height: 205px; overflow-y: auto }
-.feedback { margin-top: 13px; border-radius: 8px; gap: 8px; padding: 10px 13px; font-weight: 700; overflow-wrap: anywhere }
-.work-code .feedback { grid-column: 2; margin-top: 0 }
-.correct { background: var(--mint); color: var(--teal) }
-.incorrect { background: var(--amber-surface); color: var(--amber) }
-.hints { margin-top: 8px }
-.hints ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px }
-.hints li { background: var(--subtle); padding: 9px 11px; border-radius: 8px; overflow-wrap: anywhere }
-.hints p { color: var(--muted) }
-.builder { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 14px }
-.line-group { min-width: 0; background: var(--subtle); border: 1px solid var(--line); border-radius: 11px; padding: 11px }
-.line-group h3 { font-size: 16px; margin-bottom: 8px }
-.line-group ol { list-style: none; margin: 0; padding: 0 }
-.line-group button:not(.reset) { width: 100%; min-height: 46px; display: flex; align-items: center; gap: 6px; text-align: left; padding: 7px 9px; margin-bottom: 6px; border: 1px solid var(--track); border-radius: 7px; background: var(--surface); color: var(--text) }
-.line-group button:not(:disabled):hover { border-color: var(--teal); background: var(--mint) }
-.line-group button:disabled { opacity: .68 }
-.line-group button code { flex: 1; overflow-wrap: anywhere }
-.program { background: var(--mint) }
-.completion { text-align: center; margin-top: 18px }
-.completion p { margin: 13px 0 15px }
-.completion-icon { background: var(--mint); color: var(--teal); display: grid; place-items: center; margin: 0 auto 14px; width: 70px; height: 70px; border-radius: 19px }
-.completion .xp { display: inline-flex }
-.completion .actions { justify-content: center }
-.empty { display: flex; align-items: center; gap: 10px }
-.empty svg { color: var(--teal) }
-.review-item { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; min-height: 54px; border: 1px solid var(--line); color: var(--text); background: var(--active-surface); border-radius: 8px; margin: 0 0 8px; padding: 9px }
-.review-item > span:nth-child(2) { flex: 1 }
-.review-item small { display: block; font-size: 14px; color: var(--muted) }
-.review-item:hover { border-color: var(--teal) }
-@keyframes enter { from { opacity: 0; transform: translateY(7px) } to { opacity: 1; transform: none } }
-@keyframes complete { from { opacity: .5; transform: scale(.97) } to { opacity: 1; transform: none } }
-@media (prefers-reduced-motion: no-preference) {
-  .enter { animation: enter .21s ease-out both }
-  .complete-motion { animation: complete .32s ease-out both }
-}
-@media (max-width: 780px) {
-  .top-inner, .dashboard, .lesson-page { padding-left: 19px; padding-right: 19px }
-  .dashboard-grid { grid-template-columns: 1fr; gap: 20px }
-  .exercise.work-code { column-gap: 14px }
-}
-@media (max-width: 600px) {
-  .top-inner { gap: 6px; flex-wrap: wrap }
-  .brand { font-size: 17px; gap: 7px }
-  .brand-icon { width: 33px; height: 33px }
-  .header-right { gap: 8px; flex-wrap: wrap }
-  .theme-toggle { gap: 1px }
-  .nav-practice { font-size: 14px; gap: 5px }
-  .nav-practice svg { display: none }
-  .xp { padding: 5px 7px }
-  .dashboard, .lesson-page { padding-top: 17px }
-  .intro, .work-code, .builder { grid-template-columns: 1fr }
-  .work-code .feedback { grid-column: 1 }
-  .editor textarea { min-height: 130px }
-  .code-actions > button { flex: 1 1 auto }
-  .route { padding-left: 37px }
-  .route::before { left: 13px }
-  .route li::before { width: 14px; left: -14px }
-  .route-dot { width: 27px; height: 27px; left: -37px }
-  .lesson-card { display: grid; grid-template-columns: 39px minmax(0, 1fr); gap: 4px 8px; padding: 9px }
-  .lesson-icon { width: 38px; height: 38px; grid-row: span 2 }
-  .status { grid-column: 2; justify-self: start; padding: 3px 6px }
-}
-
-/* Zey uses the course palette, with the terminal prompt on each face. */
-.zey { display: flex; align-items: center; gap: 14px; min-width: 0 }
-.zey-robot { flex: 0 0 62px; display: grid; justify-items: center; padding: 2px 3px; position: relative }
-.zey-antenna { width: 3px; height: 9px; background: #32aa98; position: relative; border-radius: 5px }
-.zey-antenna::before { content: ""; width: 8px; height: 8px; position: absolute; top: -3px; left: -2.5px; background: #77e1ca; border: 1px solid #277c72; border-radius: 50% }
-.zey-head { width: 56px; height: 44px; background: #54cdb7; border: 2px solid #288e7f; border-radius: 13px; padding: 4px; box-shadow: inset 0 -3px #2daf9f }
-.zey-screen { height: 100%; position: relative; display: grid; place-items: center; background: #10323c; color: #9af9db; border-radius: 7px; font: 800 13px/1 ui-monospace, monospace }
-.zey-screen span { transform: translateY(5px) }
-.zey-screen i { position: absolute; top: 5px; left: 9px; width: 4px; height: 4px; background: #9af9db; border-radius: 50% }
-.zey-screen i + i { left: auto; right: 9px }
-.zey-base { width: 34px; height: 6px; background: #319d8d; border-radius: 0 0 6px 6px }
-.zey-thinking .zey-head { transform: rotate(-8deg) }
-.zey-thinking .zey-screen i:first-child { height: 2px; transform: rotate(-15deg) }
-.zey-happy .zey-screen i { background: transparent; width: 6px; height: 5px; border: 2px solid #9af9db; border-bottom: 0; border-radius: 5px 5px 0 0 }
+.primary:disabled { color: var(--muted); background: var(--sage); border-color: var(--line) }
+.text-button { padding: 3px 0; border: 0; background: transparent; color: var(--teal) }
+.text-button:hover { text-decoration: underline }
+.zey { display: flex; align-items: center; gap: 13px; min-width: 0 }
+.zey-robot { width: 62px; height: 73px; flex: 0 0 62px }
 .zey-line { min-width: 0; overflow-wrap: anywhere }
-.zey-line strong { display: block; color: var(--teal); font-size: 14px; margin-bottom: 2px }
-.zey-line p { color: var(--text) }
-.guided-intro .code-example { margin-top: 15px }
-.zey-feedback { background: var(--subtle); border-radius: 10px; padding: 10px; margin-top: 13px }
-.work-code .zey-feedback, .work-code .guided-next { grid-column: 2; margin-top: 0 }
-.fill-code { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 14px; color: #e7f8f5; background: var(--navy); border-radius: 10px; padding: 12px }
-.fill-code input { width: 7.5ch; min-height: 46px; padding: 6px 8px; border: 1px solid #709d9b; border-radius: 7px; font: 16px ui-monospace, monospace; color: #e7f8f5; background: var(--editor-input) }
-.fill-code input::placeholder { color: #abc7cc }
-.completion-progress { margin: 14px auto; max-width: 420px }
-.completion .zey { justify-content: center; text-align: left }
-.completion .zey-line p { margin: 0 }
-@media (max-width: 600px) {
-  .zey { gap: 9px }
-  .work-code .zey-feedback, .work-code .guided-next { grid-column: 1 }
+.zey-line strong { display: block; color: var(--teal); font-size: .9rem; font-weight: 900; margin-bottom: 2px }
+.zey-line p { font-size: 1.1rem; line-height: 1.42; font-weight: 800 }
+.guided-intro > .zey, .exercise-brief > .zey, .zey-feedback { padding: 8px 12px; border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; background: var(--sage) }
+.zey-feedback { margin-top: 14px; background: var(--mint) }
+.zey-feedback:has(.zey-thinking) { background: var(--yellow) }
+.workbench { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); align-items: stretch; gap: 11px; margin-top: 14px }
+.code-example, .output, .snippet, .editor, .fill-code { color: var(--code-ink); background: var(--code); min-width: 0; padding: 13px; border-radius: 10px }
+.code-example span, .output > span, .editor label { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; color: #a8e8ce; font-size: .9rem; font-weight: 900 }
+pre, code, textarea, .fill-code input { font: 1.05rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; tab-size: 4 }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
+.output pre { max-height: 220px; overflow-y: auto }
+.output[aria-busy="true"] pre { color: #edd893 }
+.snippet { margin-top: 12px }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 127px), 1fr)); gap: 9px; margin: 11px 0 0; padding: 0; border: 0; min-width: 0 }
+.choices label { min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 62px; border: 2px solid var(--line); border-radius: 12px; padding: 9px 11px; cursor: pointer }
+.choices label:has(:checked) { background: var(--mint); border-color: var(--teal) }
+.choices label:focus-within { outline: 2px solid var(--teal); outline-offset: 2px }
+.choices input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--action) }
+.choices code { overflow-wrap: anywhere; font-weight: 800 }
+.fill-code { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 11px }
+.message-code { flex-wrap: nowrap; margin: 0 }
+.fill-code input, .editor textarea { color: var(--code-ink); background: var(--screen); border: 1.5px solid #80b8a8; border-radius: 8px; padding: 6px 8px }
+.fill-code input:focus-visible, .editor textarea:focus-visible { outline-color: #a0f3d8 }
+.fill-code input { min-height: 47px; width: min(18ch, 56%); min-width: 0 }
+.fill-code input::placeholder, .editor textarea::placeholder { color: #afd3c4 }
+.editor textarea { width: 100%; min-height: 145px; resize: vertical; display: block }
+.code-work .actions { grid-row: 2; margin: 0 }
+.code-work .output { grid-column: 2; grid-row: 1 }
+.builder { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; margin-top: 12px }
+.line-group { min-width: 0; padding: 10px; background: var(--sage); border: 1px solid var(--line); border-radius: 11px }
+.line-group h3 { font-size: 1rem; margin-bottom: 6px }
+.line-group ol { list-style: none; padding: 0; margin: 0 }
+.line-group button:not(.reset) { width: 100%; min-height: 45px; display: flex; align-items: center; gap: 6px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; text-align: left; margin-top: 5px }
+.line-group button code { flex: 1; overflow-wrap: anywhere }
+.line-group button:disabled { opacity: .62 }
+.review-item { width: 100%; min-height: 61px; display: flex; align-items: center; gap: 10px; color: var(--ink); border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; padding: 8px }
+.review-item:last-child { border-bottom: 0 }
+.review-item:hover { background: var(--sage) }
+.review-item > span:nth-child(2) { flex: 1 }
+.review-item small { display: block; color: var(--muted); font-size: .9rem }
+.completion { text-align: center; background: var(--sage); margin-top: 13px }
+.completion-icon { width: 75px; height: 75px; margin: 0 auto 12px; color: var(--amber); background: var(--yellow); border: 1.5px solid var(--amber); border-radius: 19px; display: grid; place-items: center; transform: rotate(-7deg) }
+.completion .zey { justify-content: center; text-align: left; margin-block: 11px }
+.completion .xp { margin-inline: auto }
+.completion .actions { justify-content: center }
+@media (prefers-reduced-motion: no-preference) {
+  .enter { animation: arrive .16s ease-out both }
+  .complete-motion { animation: prize .23s ease-out both }
+  @keyframes arrive { from { opacity: .65; transform: translateY(4px) } }
+  @keyframes prize { from { opacity: .7; transform: scale(.98) } }
 }
-
-
-.hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  align-items: center;
-  gap: 12px;
-  overflow: hidden;
-  background: var(--game-hero);
-  border: 2px solid var(--game-hero-line);
-  border-radius: 32px;
+@media (max-width: 700px) {
+  .top-inner, .dashboard, .lesson-page { padding-inline: 16px }
+  .dashboard-grid { grid-template-columns: 1fr; gap: 15px; margin-top: 21px }
+  .sidebar { grid-row: 2 }
+  .hero { grid-template-columns: 1fr }
+  .workshop-art { grid-row: 1; max-height: 219px; padding: 0 9px; margin: 0 auto }
+  .hero-content { padding: 0 15px 16px }
+  .hero h1 { margin-bottom: 9px }
+  .hero-start, .exercise .primary { width: 100% }
+  .hero-start { margin-top: 10px }
+  .workbench { grid-template-columns: 1fr }
+  .code-work .actions { grid-row: 3 }
+  .code-work .output { grid-row: 2; grid-column: 1 }
 }
-.hero-content { z-index: 1; padding: clamp(24px, 5vw, 53px); padding-right: 0 }
-.hero .eyebrow { color: var(--game-purple) }
-.hero h1 { margin: 10px 0 17px; font-size: clamp(2.65rem, 6.8vw, 5rem) }
-.hero-speech {
-  width: fit-content;
-  position: relative;
-  background: var(--surface);
-  border: 2px solid var(--game-hero-line);
-  border-radius: 17px 17px 17px 5px;
-  padding: 9px 14px 11px;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  font-weight: 700;
-}
-.hero-speech strong { color: var(--game-purple); font-size: 14px }
-.hero-start { margin-top: 16px; min-height: 55px; padding-inline: 20px; border-radius: 15px; font-size: 1.08rem; box-shadow: 0 4px 0 #07544c }
-.hero-art { position: relative; min-height: 300px; width: 100%; display: grid; place-items: center }
-.hero-orbit { position: absolute; width: min(75%, 300px); aspect-ratio: 1.24; transform: rotate(-11deg); border: 2px dashed var(--game-orbit); border-radius: 50%; background: var(--game-pool) }
-.hero-robot { z-index: 1; transform: rotate(-6deg) scale(3.23); filter: drop-shadow(0 5px 2px #062b2750) }
-.hero-robot .zey-base { height: 11px; width: 38px }
-.hero-star, .hero-sparks { position: absolute; z-index: 2 }
-.hero-star { color: var(--game-star); top: 16%; right: 19%; transform: rotate(12deg) }
-.hero-sparks { color: var(--game-spark); bottom: 14%; left: 14% }
-
-.dashboard-grid { grid-template-columns: minmax(225px, .75fr) minmax(0, 2fr); gap: 34px }
-.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px }
-.section-heading > span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 700 }
-.adventure .progress-panel { border-radius: 23px; background: var(--game-lilac); border-color: var(--game-hero-line) }
-.adventure .progress-panel .eyebrow { color: var(--game-purple) }
-.adventure .route { gap: 13px; padding-left: 55px }
-.adventure .route::before { border-left: 3px dashed var(--game-track); left: 19px }
-.adventure .route li::before { border-top: 2px solid var(--game-track); width: 20px }
-.adventure .route-dot { left: -55px; width: 39px; height: 39px; border-width: 2px; font: 800 16px Manrope, system-ui, sans-serif }
-.adventure .done .route-dot { background: var(--amber-surface); color: var(--amber); border-color: var(--amber-line) }
-.adventure .lesson-card, .review-item {
-  border: 2px solid var(--game-edge);
-  border-radius: 22px;
-  min-height: 88px;
-  padding: 11px 15px;
-  box-shadow: 0 3px 0 var(--game-edge);
-}
-.adventure .current .lesson-card, .adventure .current-challenge { border-color: var(--game-track); background: var(--active-surface) }
-.adventure .lesson-icon { width: 55px; height: 55px; border-radius: 17px }
-.adventure .lesson-icon svg { width: 30px; height: 30px; stroke-width: 2.35 }
-.adventure li:nth-child(3n+1) .lesson-icon { background: var(--mint); color: var(--teal) }
-.adventure li:nth-child(3n+2) .lesson-icon { background: var(--game-lilac); color: var(--game-purple) }
-.adventure li:nth-child(3n) .lesson-icon, .adventure .done .status { background: var(--amber-surface); color: var(--amber) }
-.adventure .lesson-label strong { font-size: 19px }
-.adventure .challenge { border-color: var(--amber-line); box-shadow: 0 3px 0 var(--amber-line) }
-
-.lesson-page { max-width: 850px }
-.lesson-heading { margin-top: 10px }
-.lesson-heading h1 { font-size: clamp(2.05rem, 5.5vw, 3.35rem) }
-.exercise { border: 2px solid var(--game-edge); border-radius: 24px; box-shadow: 0 4px 0 var(--game-edge) }
-.guided-intro > .zey, .kids-exercise .exercise-brief > .zey {
-  background: var(--game-lilac);
-  border-radius: 17px 17px 17px 6px;
-  padding: 10px 12px;
-}
-.zey-line strong { color: var(--game-purple) }
-.guided-intro .zey-line p { font-size: 1.2rem; font-weight: 800 }
-.guided-intro .primary, .kids-exercise .primary, .completion .primary { min-height: 54px; min-width: 132px; font-size: 1.06rem; border-radius: 13px }
-.guided-intro pre, .kids-exercise pre, .kids-exercise code { font-size: 1.13rem }
-.kids-exercise .choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)) }
-.kids-exercise .choices label { min-height: 63px; border-radius: 14px; border-width: 2px; gap: 11px; padding: 10px }
-.kids-exercise .choices input { width: 22px; height: 22px; flex: 0 0 auto }
-.kids-exercise .choices code { font-weight: 700; overflow-wrap: anywhere }
-.message-code { flex-wrap: nowrap; gap: 0; margin-bottom: 11px }
-.message-code input { width: min(18ch, 53%); min-width: 0; min-height: 50px; font-size: 1.05rem }
-.kids-exercise .zey-feedback, .guided-intro .zey-feedback { border-radius: 15px; background: var(--mint) }
-.zey-feedback:has(.zey-thinking) { background: var(--amber-surface) }
-.work-code.kids-exercise { display: block }
-.kids-exercise .code-work { margin-top: 13px }
-.kids-exercise.work-code .zey-feedback, .kids-exercise.work-code .guided-next { margin-top: 13px }
-.completion { background: var(--game-lilac); border-color: var(--game-hero-line); padding: clamp(22px, 5vw, 42px) }
-.completion-icon { width: 88px; height: 88px; color: var(--amber); background: var(--amber-surface); border: 2px solid var(--amber-line); border-radius: 25px; transform: rotate(-8deg) }
-.completion .zey { margin: 15px auto; width: fit-content }
-.completion .zey-line { font-weight: 700; font-size: 1.1rem }
-.completion .xp { font-size: 1rem }
-@media (max-width: 780px) {
-  .dashboard-grid { grid-template-columns: 1fr; gap: 21px }
-  .hero-art { min-height: 240px }
-  .hero-robot { transform: rotate(-6deg) scale(2.55) }
-}
-@media (max-width: 600px) {
-  .hero { grid-template-columns: 1fr; gap: 0; border-radius: 24px }
-  .hero-art { grid-row: 1; min-height: 165px }
-  .hero-orbit { width: 173px }
-  .hero-robot { transform: rotate(-6deg) scale(1.95) }
-  .hero-star { right: calc(50% - 97px); top: 13%; width: 30px }
-  .hero-sparks { left: calc(50% - 100px); bottom: 15%; width: 28px }
-  .hero-content { padding: 5px 17px 19px }
-  .hero h1 { margin: 7px 0 12px }
-  .hero-start { width: 100%; margin-top: 12px }
-  .adventure .route { padding-left: 39px }
-  .adventure .route::before { left: 15px }
-  .adventure .route li::before { width: 10px; left: -10px }
-  .adventure .route-dot { left: -39px; width: 31px; height: 31px; font-size: 14px }
-  .adventure .lesson-card { grid-template-columns: 44px minmax(0, 1fr); padding: 10px; gap: 6px 9px }
-  .adventure .lesson-icon { width: 44px; height: 44px; border-radius: 13px }
-  .adventure .lesson-icon svg { width: 25px; height: 25px }
-  .adventure .lesson-label strong { font-size: 17px }
-  .guided-intro .primary, .kids-exercise .primary, .completion .primary { width: 100% }
-  .kids-exercise .choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr)) }
-}
-
-.hero-code {
-  position: absolute;
-  z-index: 2;
-  bottom: 13%;
-  right: 13%;
-  padding: 7px 11px;
-  border: 2px solid var(--game-hero-line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--game-purple);
-  font: 700 .95rem/1.3 ui-monospace, monospace;
-  transform: rotate(7deg);
-}
-.adventure .route .current .lesson-card { box-shadow: 0 4px 0 var(--game-track) }
-.adventure .current .status { border: 1px solid var(--game-track) }
-.adventure .route .done::before { border-color: var(--amber) }
-.kids-exercise .choices label:has(:checked) {
-  border-color: var(--game-track);
-  background: var(--mint);
-  box-shadow: inset 0 0 0 1px var(--game-track);
-}
-.kids-exercise .message-code input { border: 2px solid #87d5c5; border-radius: 9px }
-.kids-exercise .message-code { padding-inline: 12px; gap: 4px }
-.kids-exercise .message-output, .kids-exercise .code-work .output { border-left: 4px solid var(--game-track) }
-@media (max-width: 600px) {
-  .hero-code { bottom: 8%; right: calc(50% - 140px); font-size: .8rem }
-  .adventure .dashboard-grid { gap: 17px }
-  .adventure .sidebar { grid-row: 2 }
-  .adventure .progress-panel { padding: 15px }
+@media (max-width: 440px) {
+  .top-inner { flex-wrap: wrap; gap: 2px }
+  .header-right { gap: 8px }
+  .dashboard { padding-top: 15px }
+  .lesson-card { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 3px 9px; padding: 7px }
+  .lesson-icon { height: 42px; width: 42px; grid-row: span 2 }
+  .status { grid-column: 2 }
+  .zey { gap: 8px }
+  .zey-robot { width: 49px; height: 58px; flex-basis: 49px }
+  .builder { grid-template-columns: 1fr }
 }

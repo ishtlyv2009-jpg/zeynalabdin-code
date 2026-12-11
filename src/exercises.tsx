@@ -93,7 +93,7 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
       <code>{exercise.suffix}</code>
     </form>}
     {isMessage && <>
-      <form className="fill-code message-code" onSubmit={event => {event.preventDefault(); if (!passed) execute()}}>
+      <div className="workbench"><form className="fill-code message-code" onSubmit={event => {event.preventDefault(); if (!passed) execute()}}>
         <code>print("</code>
         <input aria-label="Words to show" value={message} placeholder="___" readOnly={!!running || passed}
           spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off"
@@ -102,8 +102,8 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
         <code>")</code>
       </form>
       <div className="output message-output"><span><Terminal size={17}/> Output</span>
-        <pre aria-live="polite">{running || result?.error || result?.output?.trimEnd() || 'Your words will show here.'}</pre>
-      </div>
+        <pre aria-live="polite">{running || result?.error || result?.output || 'Your words will show here.'}</pre>
+      </div></div>
       {!passed && <div className="actions" ref={actions}><button className="primary" disabled={!!running || !message.trim()} onClick={execute}><Play size={18}/> Run</button></div>}
     </>}
     {exercise.kind === 'build' && <div className="builder">
@@ -116,7 +116,7 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
         {!!lines.length && !passed && <button className="text-button reset" onClick={() => edit({lines: []})}>Reset lines</button>}
       </section>
     </div>}
-    {isCode && <div className="code-work">
+    {isCode && <div className="workbench code-work">
       <div className="editor"><label htmlFor="python-code"><CodeXml size={17}/> Python editor</label>
         <textarea id="python-code" value={code} readOnly={!!running || passed} spellCheck={false} autoCapitalize="off" autoComplete="off" autoCorrect="off" placeholder="# Write your code here"
           onChange={event => edit({code: event.target.value})}

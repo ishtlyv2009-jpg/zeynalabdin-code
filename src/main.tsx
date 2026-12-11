@@ -1,11 +1,11 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {createRoot} from 'react-dom/client'
-import {BookOpen, CodeXml, GitBranch, LockKeyhole, MessageCircle, Package, Play, Repeat2, RotateCcw, Sigma, Sparkles, Star, Trophy, Zap, Compass} from 'lucide-react'
+import {BookOpen, CodeXml, GitBranch, LockKeyhole, MessageCircle, Package, Play, Repeat2, RotateCcw, Sigma, Star, Trophy, Zap, Compass} from 'lucide-react'
 import {exerciseKey, exerciseTitle, getExercise, isLesson, lessonIds, lessons, reward, upcoming, type ExerciseKey, type Lesson, type LessonId} from './lessons'
 import {readProgress, saveProgress, unlocked, key as progressKey, type Draft, type Progress} from './progress'
 import {Exercises} from './exercises'
 import {Example} from './example'
-import {Zey, ZeyRobot} from './zey'
+import {Zey, Workshop} from './zey'
 import './style.css'
 
 const icons = [MessageCircle, Package, Sigma, GitBranch, Repeat2]
@@ -46,7 +46,7 @@ function App() {
   function toggleTheme() {
     const theme = dark ? 'light' : 'dark'
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#ffffff' : '#101214')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#fffaf0' : '#161715')
     try { localStorage.setItem('zeynalabdin-code-theme', theme) } catch { /* The theme still applies for this session. */ }
     setDark(!dark)
   }
@@ -122,25 +122,20 @@ function App() {
     : <main className="dashboard adventure">
       <section className="hero">
         <div className="hero-content"><div className="eyebrow"><Compass size={19}/> PYTHON FOUNDATIONS</div>
-          <h1>Code with Zey!</h1>
-          <div className="hero-speech"><strong>Zey</strong><p>Ready to write your first code?</p></div>
+          <h1>Zey’s workshop</h1>
+          <div className="hero-speech"><strong>Zey</strong><p>{hasStarted && next ? 'Ready for the next stop?' : 'Ready to write your first code?'}</p></div>
+          {hasStarted && next && <p className="hero-resume">Up next: <strong>{lessons[next].title}</strong></p>}
           <button className="primary hero-start" onClick={() => next ? open(next) : navigate('mistakes')}>{hasStarted ? 'Continue learning' : 'Start learning'}</button>
         </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="hero-orbit"/><div className="hero-code">print("Hi!")</div>
-          <Star className="hero-star" size={42} fill="currentColor"/>
-          <Sparkles className="hero-sparks" size={39}/>
-          <div className="hero-robot"><ZeyRobot mood="happy"/></div>
-        </div>
+        <Workshop/>
       </section>
       <div className="dashboard-grid">
         <aside className="sidebar"><section className="progress-panel">
-          <div className="eyebrow"><Zap size={16}/> YOUR NEXT STOP</div><h2>{next ? lessons[next].title : 'Keep practicing'}</h2>
-          <p>{next ? lessons[next].topic : 'Pick an exercise to try again.'}</p>
+          <div className="eyebrow"><Star size={17}/> WORKSHOP LOG</div><h2>{completed} of 5 stops</h2>
           <div className="panel-rule"/><div className="progress-caption"><strong>Course progress</strong><span>{completed} / 5</span></div>
           <progress value={completed} max={5} aria-label="Course progress"/>
         </section></aside>
-        <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">Zey’s route</h2><span><BookOpen size={16}/> {completed} of 5 stops</span></div>
+        <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">Workshop map</h2><span><BookOpen size={16}/> {completed} of 5 stops</span></div>
           <ol className="route">{(['hello', 'variables', ...upcoming] as const).map((id, index) => {
             const Icon = icons[index]
             const lesson = isLesson(id) ? lessons[id] : null
@@ -151,7 +146,7 @@ function App() {
             return <li key={id} className={current ? 'current' : done ? 'done' : 'unavailable'}>
               <span className="route-dot" aria-hidden="true">{done ? <Star size={18} fill="currentColor"/> : available ? index + 1 : <LockKeyhole size={15}/>}</span>
               <button className="lesson-card" aria-current={current ? "step" : undefined} disabled={!available} onClick={() => { if (isLesson(id)) open(id) }}>
-                <span className="lesson-icon"><Icon size={23}/></span><span className="lesson-label"><strong>{lesson?.title ?? id}</strong><small>{lesson?.topic ?? ['Work with values and text', 'Make decisions in code', 'Repeat a set of instructions'][index - 2]}</small></span>
+                <span className={`lesson-icon tool-${index}`}><Icon size={28}/></span><span className="lesson-label"><strong>{lesson?.title ?? id}</strong><small>{lesson?.topic ?? ['Work with values and text', 'Make decisions in code', 'Repeat a set of instructions'][index - 2]}</small></span>
                 <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? 'Completed' : current ? (progress.steps[id as LessonId] ? 'Keep going' : 'Next stop') : available ? 'Ready' : index === 1 ? 'Locked' : 'Coming soon'}</span>
               </button>
             </li>

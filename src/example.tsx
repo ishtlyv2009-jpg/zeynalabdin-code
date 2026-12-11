@@ -18,14 +18,15 @@ export function Example({code, feedback, onNext}: {code: string; feedback: strin
       pending.current = null
       setRunning('')
       setError(result.error ?? '')
-      setOutput(result.output?.trimEnd() ?? '')
+      setOutput(result.output ?? '')
     })
     if (pending.current) pending.current = cancel
   }
 
   return <>
-    <div className="code-example"><span><Terminal size={16}/> Python</span><pre>{code}</pre>
-      <div className="example-output"><span>Output</span><pre aria-live="polite">{running || error || output || 'Tap Run to see what happens.'}</pre></div>
+    <div className="workbench">
+      <div className="code-example"><span><Terminal size={16}/> Python</span><pre>{code}</pre></div>
+      <div className="output" aria-busy={!!running}><span>Output</span><pre aria-live="polite">{running || error || output || 'Tap Run to see what happens.'}</pre></div>
     </div>
     {output && <div className="zey-feedback" role="status"><Zey mood="happy"><p>{feedback}</p></Zey></div>}
     <div className="actions"><button className="primary" onClick={output ? onNext : runExample} disabled={!!running}>
