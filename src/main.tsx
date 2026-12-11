@@ -10,6 +10,7 @@ const icons = [Terminal, Braces, Sigma, GitBranch, Repeat2]
 const currentRoute = () => window.location.hash.slice(1)
 
 function App() {
+  const [dark, setDark] = useState(() => document.documentElement.dataset.theme === 'dark')
   const [progress, setProgress] = useState(readProgress)
   const latest = useRef(progress)
   const [route, setRoute] = useState(currentRoute)
@@ -38,6 +39,14 @@ function App() {
     latest.current = next
     saveProgress(next)
     setProgress(next)
+  }
+
+  function toggleTheme() {
+    const theme = dark ? 'light' : 'dark'
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#ffffff' : '#101214')
+    try { localStorage.setItem('zeynalabdin-code-theme', theme) } catch { /* The theme still applies for this session. */ }
+    setDark(!dark)
   }
 
   function navigate(target: string) {
@@ -75,7 +84,9 @@ function App() {
   return <>
     <header className="top"><div className="top-inner">
       <a className="brand" href="#" onClick={event => {event.preventDefault(); navigate('')}}><span className="brand-icon"><CodeXml size={24}/></span><span>Zeynalabdin <b>Code</b></span></a>
-      <div className="header-right"><a className="nav-practice" href="#mistakes" onClick={event => {event.preventDefault(); navigate('mistakes')}}><RotateCcw size={17}/><span>Practice mistakes</span>{progress.mistakes.length > 0 && <b>{progress.mistakes.length}</b>}</a><div className="xp"><Zap size={18} fill="currentColor"/><strong>{xp} XP</strong></div></div>
+      <div className="header-right"><button type="button" className="theme-toggle" aria-pressed={dark} onClick={toggleTheme}>
+        <span className={!dark ? 'selected' : undefined}>Light</span><span aria-hidden="true">/</span><span className={dark ? 'selected' : undefined}>Dark</span>
+      </button><a className="nav-practice" href="#mistakes" onClick={event => {event.preventDefault(); navigate('mistakes')}}><RotateCcw size={17}/><span>Practice mistakes</span>{progress.mistakes.length > 0 && <b>{progress.mistakes.length}</b>}</a><div className="xp"><Zap size={18} fill="currentColor"/><strong>{xp} XP</strong></div></div>
     </div></header>
     {active ? <Lesson key={active} id={active} step={progress.steps[active] ?? 0} progress={progress} saveDraft={saveDraft} goMap={() => navigate('')} open={open}
       move={step => update(state => ({...state, steps: {...state.steps, [active]: step}, resume: state.completed.includes(active) ? state.resume : active}))}
