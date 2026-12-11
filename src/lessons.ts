@@ -1,15 +1,34 @@
-type Guidance = { hints: readonly [string, string] }
+type Guidance = { hints: readonly [string, string]; zey?: { correct: string } }
 type Predict = Guidance & { kind: 'predict'; prompt: string; code: string; options: string[]; answer: number; explanations: string[] }
 type Build = Guidance & { kind: 'build'; prompt: string; lines: string[]; order: number[]; error: string }
 type Code = Guidance & { kind: 'fix' | 'write'; prompt: string; starter: string; rule: Rule }
-export type Exercise = Predict | Build | Code
+type Fill = Guidance & { kind: 'fill'; prompt: string; suffix: string; answer: string; error: string }
+export type Exercise = Predict | Build | Code | Fill
 export type Rule = 'hello' | 'hello-fix' | 'variables' | 'variables-fix' | 'profile'
-type Lesson = { title: string; topic: string; skill: string; explanation: string; example: string; output: string; exercises: Exercise[] }
+export type Lesson = { title: string; topic: string; skill: string; explanation: string; example: string; output: string; exercises: Exercise[]; guide?: { exercises: Record<number, Exercise>; order: number[]; complete: string } }
 
 export const lessons = {
   hello: {
     title: 'Hello, Python!', topic: 'Output with print()', skill: 'Display text with print()',
-    explanation: 'Python reads your program from top to bottom. Use print() to display a value. Put text inside quotation marks to tell Python it is a string.',
+    explanation: 'In Python, print() shows text on the screen. Put the text inside quotes.',
+    guide: {
+      order: [5, 6, 4],
+      complete: 'You just wrote your first Python command!',
+      exercises: {
+        5: {kind: 'predict', prompt: 'What will print("Hi, Zey!") show?', code: 'print("Hi, Zey!")',
+          options: ['"Hi, Zey!"', 'Hi, Zey!', 'print("Hi, Zey!")'], answer: 1,
+          explanations: ['The quotes mark the text. Try the same words without the quotes.', '', 'Look inside the parentheses. Try choosing just the text that print() displays.'],
+          hints: ['Look at the words inside the quotes.', 'print("Hi!") shows Hi!'],
+          zey: {correct: 'Nice! Python shows the text without the quotation marks.'}},
+        6: {kind: 'fill', prompt: 'Which command prints this message?', suffix: '("Welcome!")', answer: 'print',
+          error: 'Type just the command name before the parentheses. Give it another try!',
+          hints: ['Which command did we use to show Hello!?', 'In print("Hi!"), print is the command.'],
+          zey: {correct: 'Exactly! print() displays the text inside the parentheses.'}},
+        4: {kind: 'write', prompt: 'Your turn! Write one line of Python that displays Hello, Zeynalabdin!', starter: '', rule: 'hello',
+          hints: ['Put the greeting inside quotes, then put it between the parentheses.', 'To display Hello, Ada!, write print("Hello, Ada!").'],
+          zey: {correct: 'You got it! Your code displayed Hello, Zeynalabdin!'}},
+      },
+    },
     example: 'print("Hello!")', output: 'Hello!',
     exercises: [
       { kind: 'predict', prompt: 'What will this line display?', code: 'print("Hello!")', options: ['"Hello!"', 'Hello!', 'print'], answer: 1,
@@ -55,7 +74,7 @@ export const lessons = {
 export type LessonId = keyof typeof lessons
 export const lessonIds = Object.keys(lessons) as LessonId[]
 export const reward = 20
-export const exerciseTitle = { predict: 'Predict the output', fix: 'Fix the bug', build: 'Build the code', write: 'Write your code' }
+export const exerciseTitle = { predict: 'Predict the output', fix: 'Fix the bug', fill: 'Fill in the blank', build: 'Build the code', write: 'Write your code' }
 export const upcoming = ['Numbers & Strings', 'If Statements', 'Loops']
 export type ExerciseKey = `${LessonId}:${number}`
 export const exerciseKey = (id: LessonId, step: number): ExerciseKey => `${id}:${step}`
@@ -65,5 +84,6 @@ export function isLesson(value: unknown): value is LessonId {
 export function getExercise(key: string) {
   const [id, step] = key.split(':')
   if (!isLesson(id) || key !== exerciseKey(id, Number(step))) return undefined
-  return lessons[id].exercises[Number(step) - 1] as Exercise | undefined
+  const lesson: Lesson = lessons[id]
+  return lesson.guide?.exercises[Number(step)] ?? lesson.exercises[Number(step) - 1]
 }

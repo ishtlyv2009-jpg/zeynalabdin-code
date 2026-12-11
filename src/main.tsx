@@ -1,9 +1,11 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {createRoot} from 'react-dom/client'
 import {BookOpen, Braces, Check, CircleCheck, Clock3, CodeXml, GitBranch, Lightbulb, LockKeyhole, Play, Repeat2, RotateCcw, Sigma, Terminal, Trophy, Zap} from 'lucide-react'
-import {exerciseKey, exerciseTitle, getExercise, isLesson, lessonIds, lessons, reward, upcoming, type ExerciseKey, type LessonId} from './lessons'
+import {exerciseKey, exerciseTitle, getExercise, isLesson, lessonIds, lessons, reward, upcoming, type ExerciseKey, type Lesson, type LessonId} from './lessons'
 import {readProgress, saveProgress, unlocked, key as progressKey, type Draft, type Progress} from './progress'
 import {Exercises} from './exercises'
+import {Example} from './example'
+import {Zey} from './zey'
 import './style.css'
 
 const icons = [Terminal, Braces, Sigma, GitBranch, Repeat2]
@@ -97,7 +99,7 @@ function App() {
           const steps = {...state.steps}
           delete steps[active]
           const drafts = {...state.drafts}
-          lessons[active].exercises.forEach((_, index) => { delete drafts[exerciseKey(active, index + 1)] })
+          for (const key of Object.keys(drafts)) if (key.startsWith(active + ':')) delete drafts[key as ExerciseKey]
           return {...state, steps, drafts, completed: earned ? [...state.completed, active] : state.completed, resume: state.resume === active ? null : state.resume}
         })
         return earned
@@ -175,13 +177,15 @@ function Lesson({id, step, progress, move, finish, goMap, open, saveDraft}: {
   const finished = useRef(false)
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus({preventScroll: true}) }, [step, earned])
-  const data = lessons[id]
-  const total = data.exercises.length
+  const data: Lesson = lessons[id]
+  const order = data.guide?.order ?? data.exercises.map((_, index) => index + 1)
+  const total = order.length
+  const position = order.indexOf(step) + 1
   const key = exerciseKey(id, step)
-  const exercise = data.exercises[step - 1]
+  const exercise = position ? getExercise(key)! : null
   const next = id === 'hello' ? 'variables' : id === 'variables' ? 'profile' : null
   function advance() {
-    if (step < total) { move(step + 1); window.scrollTo(0, 0); return }
+    if (position < total) { move(order[position]); window.scrollTo(0, 0); return }
     if (finished.current) return
     finished.current = true
     setEarned(finish())
@@ -190,17 +194,23 @@ function Lesson({id, step, progress, move, finish, goMap, open, saveDraft}: {
   return <Page back={goMap}>
     {earned !== null ? <section className="exercise completion complete-motion">
       <div className="completion-icon"><CircleCheck size={43}/></div><h1 ref={heading} tabIndex={-1}>{id === 'profile' ? 'Challenge complete' : 'Lesson complete'}</h1>
+      {data.guide && <><progress className="completion-progress" value={total + 2} max={total + 2} aria-label="Lesson progress"/><Zey mood="happy"><p>{data.guide.complete}</p></Zey></>}
       <p><strong>Skill learned</strong> · {data.skill}</p><div className="xp"><Zap size={18} fill="currentColor"/>{earned ? '+20 XP earned' : '0 XP · Practice complete'}</div>
       <div className="actions">{next && <button className="primary" onClick={() => open(next)}>Next lesson</button>}<button className={next ? 'secondary' : 'primary'} onClick={goMap}>Back to lesson map</button></div>
     </section> : <>
       <div className="lesson-heading"><span className="eyebrow">{data.topic}</span><h1 ref={heading} tabIndex={-1}>{data.title}</h1>
-        <div className="step-caption"><span>{step ? exerciseTitle[exercise.kind] : 'Lesson introduction'}</span><span>{step ? `Exercise ${step} of ${total}` : `${total} ${total === 1 ? 'exercise' : 'exercises'}`}</span></div>
-        <progress value={Math.max(0, step - (progress.drafts[key]?.passed ? 0 : 1))} max={total} aria-label="Exercise progress"/>
+        <div className="step-caption"><span>{exercise ? exerciseTitle[exercise.kind] : 'Lesson introduction'}</span><span>{data.guide ? `Step ${position + 1} of ${total + 2}` : position ? `Exercise ${position} of ${total}` : `${total} ${total === 1 ? 'exercise' : 'exercises'}`}</span></div>
+        <progress value={data.guide ? position + 1 : Math.max(0, position - (progress.drafts[key]?.passed ? 0 : 1))} max={data.guide ? total + 2 : total} aria-label="Lesson progress"/>
       </div>
-      {step === 0 ? <section className="exercise intro"><div><h2><Lightbulb size={23}/> {data.skill}</h2><p>{data.explanation}</p><div className="actions"><button className="primary" onClick={advance}>Start practice</button></div></div>
+      {!exercise && data.guide ? <section className="exercise guided-intro">
+        <Zey><p>{data.explanation}</p></Zey>
+        <Example code={data.example} expected={data.output}/>
+        <div className="actions"><button className="primary" onClick={advance}>Continue</button></div>
+      </section>
+      : !exercise ? <section className="exercise intro"><div><h2><Lightbulb size={23}/> {data.skill}</h2><p>{data.explanation}</p><div className="actions"><button className="primary" onClick={advance}>Start practice</button></div></div>
         <div className="code-example"><span><Terminal size={16}/> Python</span><pre>{data.example}</pre><div className="example-output"><span>Output</span><pre>{data.output}</pre></div></div>
       </section>
-      : <Exercises key={key} exercise={exercise} draft={progress.drafts[key] ?? {}} save={(draft, wrong) => saveDraft(key, draft, false, wrong)} advance={advance} nextLabel={step === total ? 'Finish lesson' : 'Continue'}/>}
+      : <Exercises key={key} exercise={exercise} draft={progress.drafts[key] ?? {}} save={(draft, wrong) => saveDraft(key, draft, false, wrong)} advance={advance} nextLabel={!data.guide && position === total ? 'Finish lesson' : 'Continue'}/>}
     </>}
   </Page>
 }

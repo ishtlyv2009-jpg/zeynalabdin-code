@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {Check, CircleCheck, CodeXml, Lightbulb, Play, Plus, Terminal} from 'lucide-react'
 import {type Exercise} from './lessons'
+import {Zey} from './zey'
 import {type Draft} from './progress'
 import {runPython, type PythonResult, type Running} from './python'
 
@@ -30,6 +31,10 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
   const lines = draft.lines ?? []
   const hints = draft.hints ?? 0
   const passed = !!draft.passed
+  const coach = exercise.zey
+  const failure = result?.error ? 'Check the error in Output, then try again.' : feedback
+  const canCheck = exercise.kind === 'predict' ? draft.choice !== undefined
+    : exercise.kind === 'fill' ? !!draft.fill?.trim() : lines.length > 0
 
   function edit(change: Partial<Draft>) {
     setFeedback('')
@@ -61,11 +66,12 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
 
   function checkSelection() {
     if (exercise.kind === 'predict' && draft.choice !== undefined) check(exercise.explanations[draft.choice] ?? 'Choose an output from the list.')
+    if (exercise.kind === 'fill' && draft.fill?.trim()) check(draft.fill.trim() === exercise.answer ? '' : exercise.error)
     if (exercise.kind === 'build') check(exercise.order.length === lines.length && exercise.order.every((line, i) => line === lines[i]) ? '' : exercise.error)
   }
 
-  return <section className={'exercise exercise-work ' + (isCode ? 'work-code' : '')}>
-    <div className="exercise-brief"><h2>{exercise.prompt}</h2>
+  return <section className={'exercise exercise-work ' + (isCode ? 'work-code' : '') + (coach ? ' coached' : '')}>
+    <div className="exercise-brief">{coach ? <Zey><h2>{exercise.prompt}</h2></Zey> : <h2>{exercise.prompt}</h2>}
       {isCode && <Hints hints={exercise.hints} count={hints} reveal={() => save({...draft, hints: hints + 1})} disabled={!!running || passed}/>}
     </div>
     {exercise.kind === 'predict' && <>
@@ -74,6 +80,15 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
         <label key={option}><input type="radio" name="output" checked={draft.choice === index} disabled={passed} onChange={() => edit({choice: index})}/><code>{option}</code></label>
       )}</fieldset>
     </>}
+    {exercise.kind === 'fill' && <form className="fill-code" onSubmit={event => {
+      event.preventDefault()
+      if (canCheck && !passed) checkSelection()
+    }}>
+      <input aria-label="Missing command" value={draft.fill ?? ''} placeholder="___" readOnly={passed}
+        spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off"
+        onChange={event => edit({fill: event.target.value})}/>
+      <code>{exercise.suffix}</code>
+    </form>}
     {exercise.kind === 'build' && <div className="builder">
       <section aria-label="Your program" className="line-group program"><h3>Your program</h3>
         <ol>{lines.map(line => <li key={line}><button disabled={passed} onClick={() => edit({lines: lines.filter(item => item !== line)})} aria-label={`Remove ${exercise.lines[line]}`}><code>{exercise.lines[line]}</code><span aria-hidden="true">−</span></button></li>)}</ol>
@@ -97,15 +112,19 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
       <div className="actions code-actions" ref={actions}>
         <button className="secondary" disabled={!!running || !code.trim()} onClick={() => execute(false)}><Play size={17}/> Run code</button>
         <button className="primary" disabled={!!running || !code.trim()} onClick={() => execute(true)}><Check size={17}/> Check answer</button>
-        {passed && <button className="primary" disabled={!!running} onClick={advance}>{nextLabel}</button>}
+        {passed && !coach && <button className="primary" disabled={!!running} onClick={advance}>{nextLabel}</button>}
       </div>
       <div className="output"><span><Terminal size={17}/> Output</span><pre aria-live="polite">{running || (result ? [result.output?.replace(/\n$/, ''), result.error].filter(Boolean).join('\n') || 'Program finished without output.' : 'Run your code to see the output.')}</pre></div>
     </div>}
-    {!isCode && <div className="actions">
+    {!isCode && !(coach && passed) && <div className="actions">
       {passed ? <button className="primary" onClick={advance}>{nextLabel}</button>
-        : <button className="primary" disabled={exercise.kind === 'predict' ? draft.choice === undefined : lines.length === 0} onClick={checkSelection}>Check answer</button>}
+        : <button className="primary" disabled={!canCheck} onClick={checkSelection}>{coach ? 'Check' : 'Check answer'}</button>}
     </div>}
-    {(passed || feedback || result?.error) && <div role="status" className={'feedback ' + (passed && !result?.error ? 'correct' : 'incorrect')}>
+    {coach && (passed || failure) && <div role="status" className="zey-feedback">
+      <Zey mood={passed && !failure ? 'happy' : 'thinking'}><p>{failure || coach.correct}</p></Zey>
+    </div>}
+    {coach && passed && <div className="actions guided-next"><button className="primary" disabled={!!running} onClick={advance}>{nextLabel}</button></div>}
+    {!coach && (passed || feedback || result?.error) && <div role="status" className={'feedback ' + (passed && !result?.error ? 'correct' : 'incorrect')}>
       {passed && !result?.error ? <><CircleCheck size={20}/> Correct!</> : <span>{result?.error ? 'Review the error in Output and try again.' : feedback}</span>}
     </div>}
     {!isCode && <Hints hints={exercise.hints} count={hints} reveal={() => save({...draft, hints: hints + 1})} disabled={passed}/>}

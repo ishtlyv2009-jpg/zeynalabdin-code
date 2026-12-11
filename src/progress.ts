@@ -1,6 +1,6 @@
 import {getExercise, isLesson, lessonIds, lessons, type ExerciseKey, type LessonId} from './lessons'
 
-export type Draft = { code?: string; choice?: number; lines?: number[]; hints?: number; passed?: boolean }
+export type Draft = { code?: string; fill?: string; choice?: number; lines?: number[]; hints?: number; passed?: boolean }
 export type Progress = {
   completed: LessonId[]
   steps: Partial<Record<LessonId, number>>
@@ -29,7 +29,9 @@ export function readProgress(): Progress {
     const completed = Array.isArray(saved.completed) ? saved.completed : []
     state.completed = lessonIds.filter(id => completed.includes(id) || (Array.isArray(old) && old.includes(id)))
     for (const [id, step] of Object.entries(object(saved.steps))) {
-      if (isLesson(id) && typeof step === 'number' && Number.isInteger(step) && step >= 0 && step <= lessons[id].exercises.length) state.steps[id] = step
+      if (!isLesson(id) || typeof step !== 'number' || !Number.isInteger(step) || step < 0) continue
+      if (id === 'hello' && step >= 1 && step <= 3) state.steps[id] = step === 1 ? 5 : 6
+      else if (step <= lessons[id].exercises.length || getExercise(`${id}:${step}`)) state.steps[id] = step
     }
     for (const field of ['drafts', 'practiceDrafts'] as const) {
       for (const [id, entry] of Object.entries(object(saved[field]))) {
@@ -38,6 +40,7 @@ export function readProgress(): Progress {
         const draft = object(entry)
         const sanitized: Draft = {}
         if (typeof draft.code === 'string') sanitized.code = draft.code
+        if (typeof draft.fill === 'string') sanitized.fill = draft.fill
         if (typeof draft.choice === 'number') sanitized.choice = draft.choice
         if (exercise.kind === 'build' && Array.isArray(draft.lines)) {
           const length = exercise.lines.length
