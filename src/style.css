@@ -17,6 +17,16 @@
   --action-hover: #065e55;
   --editor-input: #0a2430;
   --focus: #008575;
+  --game-hero: #eee9ff;
+  --game-hero-line: #d8ccff;
+  --game-pool: #c8f5e9;
+  --game-orbit: #b5a0f0;
+  --game-spark: #7452c3;
+  --game-star: #f6c14d;
+  --game-edge: #dce2ed;
+  --game-lilac: #eeeaff;
+  --game-purple: #5f40a9;
+  --game-track: #129281;
   --navy: #102d3b;
   --muted: #526879;
   --teal: #08796f;
@@ -40,6 +50,15 @@
   --action-hover: #06695f;
   --editor-input: #101214;
   --focus: #75e1cb;
+  --game-hero: #242032;
+  --game-hero-line: #46405e;
+  --game-pool: #174039;
+  --game-orbit: #7c68ac;
+  --game-spark: #c1aaff;
+  --game-edge: #3a414c;
+  --game-lilac: #322641;
+  --game-purple: #d2b9ff;
+  --game-track: #7ce1cc;
   --navy: #121b20;
   --muted: #b0c1ca;
   --teal: #76dec9;
@@ -60,7 +79,7 @@ h1, h2, h3, .brand { font-family: Manrope, system-ui, sans-serif; font-weight: 8
 svg { flex-shrink: 0 }
 .top { background: var(--surface); border-bottom: 1px solid var(--line) }
 .top-inner { max-width: 1220px; min-height: 72px; padding: 8px 32px; margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px }
-.brand, .header-right, .nav-practice, .xp, .eyebrow, .hero-meta, .hero-meta span, .status, .text-button, .actions, .feedback { display: flex; align-items: center }
+.brand, .header-right, .nav-practice, .xp, .eyebrow, .status, .text-button, .actions, .feedback { display: flex; align-items: center }
 .brand { gap: 11px; font-size: 20px; letter-spacing: -.6px; min-height: 44px }
 .brand b { color: var(--teal) }
 .brand-icon { width: 37px; height: 37px; border-radius: 10px; display: grid; place-items: center; background: var(--navy); color: #87ebd3; flex-shrink: 0 }
@@ -73,30 +92,9 @@ svg { flex-shrink: 0 }
 .nav-practice b { font-size: 13px; border-radius: 10px; padding: 2px 6px; background: var(--mint); color: var(--teal) }
 .xp { gap: 6px; white-space: nowrap; justify-content: center; color: var(--amber); background: var(--amber-surface); border: 1px solid var(--amber-line); border-radius: 10px; padding: 8px 12px; font-weight: 800; font-size: 14px }
 .dashboard { max-width: 1220px; padding: 32px; margin: auto }
-.hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 24px; background: var(--navy); color: white; min-height: 275px; border: 1px solid #204756 }
-.hero-content { position: relative; z-index: 1; padding: 31px 38px; max-width: 580px }
-.eyebrow { gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--teal) }
-.hero .eyebrow { color: #83ead2 }
-h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); letter-spacing: -.065em; line-height: 1.04; overflow-wrap: anywhere }
+.eyebrow { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; letter-spacing: .095em; text-transform: uppercase; color: var(--teal) }
+h1 { font-size: clamp(2.2rem, 6vw, 3.8rem); letter-spacing: -.055em; line-height: 1.04; overflow-wrap: anywhere }
 h1:focus { outline: none }
-.hero h1 { margin: 12px 0 }
-.hero h1 span { color: #78e4cc }
-.hero p { font-size: 17px; color: #c7dcdf; line-height: 1.5 }
-.hero-meta { gap: 18px; margin-top: 18px; flex-wrap: wrap }
-.hero-meta span { gap: 7px; font-size: 14px; color: #dcebea }
-.hero-meta svg { color: #78ddc9 }
-.hero-art { position: absolute; inset: 0 0 0 44%; background: radial-gradient(ellipse at 56% 48%, #205766 0%, transparent 74%); overflow: hidden }
-.hero-art::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#7ddec65e 1px, transparent 1px); background-size: 18px 18px; mask-image: linear-gradient(90deg, transparent, #000) }
-.chip { position: absolute; top: 50%; left: 55%; transform: translate(-50%, -50%) rotate(-8deg); width: 125px; height: 113px; display: grid; place-items: center; border: 1px solid #65dbbf; border-radius: 18px; color: #9cf3dd; background: #164450; box-shadow: 0 0 0 11px #40ab9a38, 0 0 0 22px #40ab9a20, 0 14px 30px #081f2b80 }
-.trace { position: absolute; border: 2px solid #66c4ae90; border-radius: 13px }
-.trace-a { left: 13%; width: 34%; top: 26%; height: 23%; border-right: 0; border-bottom: 0 }
-.trace-b { left: 60%; right: 13%; top: 31%; height: 22%; border-left: 0; border-bottom: 0 }
-.trace-c { left: 22%; right: 18%; bottom: 18%; height: 30%; border-top: 0 }
-.art-node { position: absolute; width: 10px; height: 10px; background: #a2f2d8; border-radius: 100%; box-shadow: 0 0 0 3px #3c8c80; z-index: 1 }
-.node-a { left: calc(13% - 4px); top: 48% }
-.node-b { right: calc(13% - 4px); top: 52% }
-.node-c { left: calc(22% - 4px); bottom: 46% }
-.node-d { right: calc(18% - 4px); bottom: 46%; background: #ffd585 }
 .dashboard-grid { display: grid; grid-template-columns: minmax(250px, .9fr) minmax(0, 2fr); gap: 32px; margin-top: 28px; align-items: start }
 h2 { font-size: clamp(1.25rem, 3vw, 1.55rem); letter-spacing: -.035em }
 .section-heading { margin-bottom: 13px }
@@ -208,8 +206,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 }
 @media (max-width: 780px) {
   .top-inner, .dashboard, .lesson-page { padding-left: 19px; padding-right: 19px }
   .dashboard-grid { grid-template-columns: 1fr; gap: 20px }
-  .hero-content { padding: 26px 24px }
-  .hero-art { left: 46%; opacity: .55 }
   .exercise.work-code { column-gap: 14px }
 }
 @media (max-width: 600px) {
@@ -222,9 +218,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 }
   .nav-practice svg { display: none }
   .xp { padding: 5px 7px }
   .dashboard, .lesson-page { padding-top: 17px }
-  .hero-art { left: 42%; opacity: .28 }
-  .hero-content { padding: 24px 18px; min-height: 236px }
-  .hero-meta { gap: 8px 13px }
   .intro, .work-code, .builder { grid-template-columns: 1fr }
   .work-code .feedback { grid-column: 1 }
   .editor textarea { min-height: 130px }
@@ -269,57 +262,112 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 }
   .work-code .zey-feedback, .work-code .guided-next { grid-column: 1 }
 }
 
-/* Zey's route and the first adventure use the same light and dark palettes. */
-.adventure {
-  --stop-radius: 24px;
-  --path-color: #159784;
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  background: var(--game-hero);
+  border: 2px solid var(--game-hero-line);
+  border-radius: 32px;
 }
-[data-theme="dark"] .adventure { --path-color: #76dec9 }
-.adventure .hero { min-height: 235px; border-radius: 30px }
-.adventure .hero-content { max-width: 670px }
-.adventure .hero-art .chip {
-  width: 215px;
-  height: 105px;
-  transform: translate(-50%, -50%) rotate(-5deg);
-  padding: 10px;
+.hero-content { z-index: 1; padding: clamp(24px, 5vw, 53px); padding-right: 0 }
+.hero .eyebrow { color: var(--game-purple) }
+.hero h1 { margin: 10px 0 17px; font-size: clamp(2.65rem, 6.8vw, 5rem) }
+.hero-speech {
+  width: fit-content;
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--game-hero-line);
+  border-radius: 17px 17px 17px 5px;
+  padding: 9px 14px 11px;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 700;
 }
-.hero-zey-message { color: #eefcf7; font-size: 17px; font-weight: 800 }
-.adventure .progress-panel { border-radius: var(--stop-radius); background: var(--active-surface) }
-.adventure .continue-main { min-height: 55px; border-radius: 14px; font-size: 17px }
-.adventure .route { gap: 14px; padding-left: 56px }
-.adventure .route::before { border-left: 3px dashed var(--path-color); left: 19px }
-.adventure .route li::before { border-top: 2px solid var(--path-color); width: 20px }
-.adventure .route-dot {
-  left: -55px;
-  width: 38px;
-  height: 38px;
-  border-width: 2px;
-  font: 800 16px Manrope, system-ui, sans-serif;
+.hero-speech strong { color: var(--game-purple); font-size: 14px }
+.hero-start { margin-top: 16px; min-height: 55px; padding-inline: 20px; border-radius: 15px; font-size: 1.08rem; box-shadow: 0 4px 0 #07544c }
+.hero-art { position: relative; min-height: 300px; width: 100%; display: grid; place-items: center }
+.hero-orbit { position: absolute; width: min(75%, 300px); aspect-ratio: 1.24; transform: rotate(-11deg); border: 2px dashed var(--game-orbit); border-radius: 50%; background: var(--game-pool) }
+.hero-robot { z-index: 1; transform: rotate(-6deg) scale(3.23); filter: drop-shadow(0 5px 2px #062b2750) }
+.hero-robot .zey-base { height: 11px; width: 38px }
+.hero-star, .hero-sparks { position: absolute; z-index: 2 }
+.hero-star { color: var(--game-star); top: 16%; right: 19%; transform: rotate(12deg) }
+.hero-sparks { color: var(--game-spark); bottom: 14%; left: 14% }
+
+.dashboard-grid { grid-template-columns: minmax(225px, .75fr) minmax(0, 2fr); gap: 34px }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.section-heading > span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 700 }
+.adventure .progress-panel { border-radius: 23px; background: var(--game-lilac); border-color: var(--game-hero-line) }
+.adventure .progress-panel .eyebrow { color: var(--game-purple) }
+.adventure .route { gap: 13px; padding-left: 55px }
+.adventure .route::before { border-left: 3px dashed var(--game-track); left: 19px }
+.adventure .route li::before { border-top: 2px solid var(--game-track); width: 20px }
+.adventure .route-dot { left: -55px; width: 39px; height: 39px; border-width: 2px; font: 800 16px Manrope, system-ui, sans-serif }
+.adventure .done .route-dot { background: var(--amber-surface); color: var(--amber); border-color: var(--amber-line) }
+.adventure .lesson-card, .review-item {
+  border: 2px solid var(--game-edge);
+  border-radius: 22px;
+  min-height: 88px;
+  padding: 11px 15px;
+  box-shadow: 0 3px 0 var(--game-edge);
 }
-.adventure .lesson-card {
-  min-height: 91px;
-  border-radius: var(--stop-radius);
-  padding: 13px 17px;
-}
-.adventure .current .lesson-card { border: 2px solid var(--path-color) }
-.adventure .lesson-icon { width: 54px; height: 54px; border-radius: 17px }
-.adventure .lesson-icon svg { width: 29px; height: 29px }
+.adventure .current .lesson-card, .adventure .current-challenge { border-color: var(--game-track); background: var(--active-surface) }
+.adventure .lesson-icon { width: 55px; height: 55px; border-radius: 17px }
+.adventure .lesson-icon svg { width: 30px; height: 30px; stroke-width: 2.35 }
+.adventure li:nth-child(3n+1) .lesson-icon { background: var(--mint); color: var(--teal) }
+.adventure li:nth-child(3n+2) .lesson-icon { background: var(--game-lilac); color: var(--game-purple) }
+.adventure li:nth-child(3n) .lesson-icon, .adventure .done .status { background: var(--amber-surface); color: var(--amber) }
 .adventure .lesson-label strong { font-size: 19px }
-.guided-intro, .kids-exercise { border-radius: 23px }
-.guided-intro .zey-line p { font-size: 1.22rem; font-weight: 700 }
-.guided-intro .primary, .kids-exercise .primary { min-height: 54px; min-width: 132px; font-size: 1.05rem; border-radius: 13px }
+.adventure .challenge { border-color: var(--amber-line); box-shadow: 0 3px 0 var(--amber-line) }
+
+.lesson-page { max-width: 850px }
+.lesson-heading { margin-top: 10px }
+.lesson-heading h1 { font-size: clamp(2.05rem, 5.5vw, 3.35rem) }
+.exercise { border: 2px solid var(--game-edge); border-radius: 24px; box-shadow: 0 4px 0 var(--game-edge) }
+.guided-intro > .zey, .kids-exercise .exercise-brief > .zey {
+  background: var(--game-lilac);
+  border-radius: 17px 17px 17px 6px;
+  padding: 10px 12px;
+}
+.zey-line strong { color: var(--game-purple) }
+.guided-intro .zey-line p { font-size: 1.2rem; font-weight: 800 }
+.guided-intro .primary, .kids-exercise .primary, .completion .primary { min-height: 54px; min-width: 132px; font-size: 1.06rem; border-radius: 13px }
 .guided-intro pre, .kids-exercise pre, .kids-exercise code { font-size: 1.13rem }
-.kids-exercise .choices { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-.kids-exercise .choices label { min-height: 62px; border-radius: 13px; gap: 12px; padding: 12px }
+.kids-exercise .choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)) }
+.kids-exercise .choices label { min-height: 63px; border-radius: 14px; border-width: 2px; gap: 11px; padding: 10px }
 .kids-exercise .choices input { width: 22px; height: 22px; flex: 0 0 auto }
-.kids-exercise .choices code { font-weight: 700 }
+.kids-exercise .choices code { font-weight: 700; overflow-wrap: anywhere }
 .message-code { flex-wrap: nowrap; gap: 0; margin-bottom: 11px }
 .message-code input { width: min(18ch, 53%); min-width: 0; min-height: 50px; font-size: 1.05rem }
-.kids-exercise .zey-feedback, .guided-intro .zey-feedback { border-radius: 14px }
-.completion .zey + .xp { margin-top: 15px }
+.kids-exercise .zey-feedback, .guided-intro .zey-feedback { border-radius: 15px; background: var(--mint) }
+.zey-feedback:has(.zey-thinking) { background: var(--amber-surface) }
+.work-code.kids-exercise { display: block }
+.kids-exercise .code-work { margin-top: 13px }
+.kids-exercise.work-code .zey-feedback, .kids-exercise.work-code .guided-next { margin-top: 13px }
+.completion { background: var(--game-lilac); border-color: var(--game-hero-line); padding: clamp(22px, 5vw, 42px) }
+.completion-icon { width: 88px; height: 88px; color: var(--amber); background: var(--amber-surface); border: 2px solid var(--amber-line); border-radius: 25px; transform: rotate(-8deg) }
+.completion .zey { margin: 15px auto; width: fit-content }
+.completion .zey-line { font-weight: 700; font-size: 1.1rem }
+.completion .xp { font-size: 1rem }
+@media (max-width: 780px) {
+  .dashboard-grid { grid-template-columns: 1fr; gap: 21px }
+  .hero-art { min-height: 240px }
+  .hero-robot { transform: rotate(-6deg) scale(2.55) }
+}
 @media (max-width: 600px) {
-  .adventure .hero-content { padding-right: 20px }
-  .adventure .hero-art { left: 52%; opacity: .24 }
+  .hero { grid-template-columns: 1fr; gap: 0; border-radius: 24px }
+  .hero-art { grid-row: 1; min-height: 165px }
+  .hero-orbit { width: 173px }
+  .hero-robot { transform: rotate(-6deg) scale(1.95) }
+  .hero-star { right: calc(50% - 97px); top: 13%; width: 30px }
+  .hero-sparks { left: calc(50% - 100px); bottom: 15%; width: 28px }
+  .hero-content { padding: 5px 17px 19px }
+  .hero h1 { margin: 7px 0 12px }
+  .hero-start { width: 100%; margin-top: 12px }
   .adventure .route { padding-left: 39px }
   .adventure .route::before { left: 15px }
   .adventure .route li::before { width: 10px; left: -10px }
@@ -328,5 +376,6 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 }
   .adventure .lesson-icon { width: 44px; height: 44px; border-radius: 13px }
   .adventure .lesson-icon svg { width: 25px; height: 25px }
   .adventure .lesson-label strong { font-size: 17px }
-  .guided-intro .primary, .kids-exercise .primary { width: 100% }
+  .guided-intro .primary, .kids-exercise .primary, .completion .primary { width: 100% }
+  .kids-exercise .choices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr)) }
 }

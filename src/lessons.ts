@@ -1,4 +1,4 @@
-type Guidance = { hints: readonly [string, string]; zey?: { correct: string; simple?: boolean } }
+type Guidance = { hints: readonly [string, string]; zey?: { correct: string } }
 type Predict = Guidance & { kind: 'predict'; prompt: string; code: string; options: string[]; answer: number; explanations: string[] }
 type Build = Guidance & { kind: 'build'; prompt: string; lines: string[]; order: number[]; error: string }
 type Code = Guidance & { kind: 'fix' | 'write'; prompt: string; starter: string; rule: Rule }
@@ -6,7 +6,7 @@ type Fill = Guidance & { kind: 'fill'; prompt: string; suffix: string; answer: s
 type Message = Guidance & { kind: 'message'; prompt: string; starter: string; rule: Rule }
 export type Exercise = Predict | Build | Code | Fill | Message
 export type Rule = 'hello' | 'hello-fix' | 'print-dog' | 'print-zey' | 'variables' | 'variables-fix' | 'profile'
-export type Lesson = { title: string; topic: string; skill: string; explanation: string; example: string; output: string; exercises: Exercise[]; guide?: { exercises: Record<number, Exercise>; order: number[]; complete: string; afterExample?: string } }
+export type Lesson = { title: string; topic: string; skill: string; celebrate?: string; exampleFeedback?: string; explanation: string; example: string; output: string; exercises: Exercise[]; guide?: { exercises: Record<number, Exercise>; order: number[]; complete: string; afterExample?: string } }
 
 export const lessons = {
   hello: {
@@ -21,13 +21,13 @@ export const lessons = {
           options: ['Cat', 'Dog'], answer: 0,
           explanations: ['', 'Look at the word between the quotes. Try again!'],
           hints: ['Look at the word between the quotes.', 'print("Hi!") shows Hi!'],
-          zey: {simple: true, correct: 'You got it! The word in the quotes is Cat.'}},
-        8: {kind: 'message', prompt: 'Change Cat to Dog. Then tap Run.', starter: 'Cat', rule: 'print-dog',
+          zey: {correct: 'You got it! The word in the quotes is Cat.'}},
+        8: {kind: 'message', prompt: 'Change Cat to Dog. Then tap Try it.', starter: 'Cat', rule: 'print-dog',
           hints: ['Look at the word between the quotes.', 'Type Dog between the quotes.'],
-          zey: {simple: true, correct: 'You changed the word to Dog. That’s what the computer showed!'}},
+          zey: {correct: 'You changed the word to Dog. That’s what the computer showed!'}},
         9: {kind: 'message', prompt: 'Make the computer say Hello, Zey!', starter: '', rule: 'print-zey',
           hints: ['Look at the words between the quotes.', 'Type Hello, Zey! between the quotes.'],
-          zey: {simple: true, correct: 'You made the computer show your own message!'}},
+          zey: {correct: 'You made the computer show your own message!'}},
         5: {kind: 'predict', prompt: 'What will print("Hi, Zey!") show?', code: 'print("Hi, Zey!")',
           options: ['"Hi, Zey!"', 'Hi, Zey!', 'print("Hi, Zey!")'], answer: 1,
           explanations: ['The quotes mark the text. Try the same words without the quotes.', '', 'Look inside the parentheses. Try choosing just the text that print() displays.'],
@@ -58,28 +58,32 @@ export const lessons = {
   },
   variables: {
     title: 'Variables', topic: 'Store and reuse values', skill: 'Assign a value and display it by name',
-    explanation: 'A variable gives a value a name. Write the name on the left of = and the value on the right. Use the variable name without quotes to read its value.',
+    explanation: 'A variable is like a box with a name. Let’s put Ada in a box called name.',
+    exampleFeedback: 'print(name) shows the word stored in name.',
+    celebrate: 'You stored a word in a variable and showed it on the screen!',
     example: 'name = "Ada"\nprint(name)', output: 'Ada',
     exercises: [
-      { kind: 'predict', prompt: 'Which value does this program display?', code: 'score = 10\nprint(score)', options: ['score', '10', '0'], answer: 1,
+      { kind: 'predict', prompt: 'What number will you see?', code: 'score = 10\nprint(score)', options: ['score', '10', '0'], answer: 1,
         explanations: ['score is the variable name. Python looks up the value assigned to it.', '', 'The assignment stores 10 in score, so print(score) displays 10.'],
-        hints: ['Read the value on the right of =.', 'If points = 7, then print(points) displays 7.'] },
+        hints: ['Look at the number after =.', 'If points = 7, then print(points) displays 7.'], zey: {correct: 'Yes! score holds the number 10.'} },
       { kind: 'fix', prompt: 'Fix the second line so it displays Ada using the variable name.', starter: 'name = "Ada"\nprint("name")', rule: 'variables-fix',
-        hints: ['Quotes make Python treat the letters as text.', 'If city = "Baku", then print(city) displays Baku.'] },
+        hints: ['Take the quotes off name in print().', 'If city = "Baku", then print(city) displays Baku.'], zey: {correct: 'You took out the quotes, so Python looked inside the variable.'} },
       { kind: 'build', prompt: 'Build a program that stores the text Python in language and then displays it.', lines: ['print(language)', 'language = "Python"', 'print("language")'], order: [1, 0],
         error: 'Assign language before reading it, then pass language to print without quotes.',
-        hints: ['Put the assignment first, then choose the line that reads the variable.', 'With color = "teal" on the first line, print(color) displays teal.'] },
+        hints: ['Put a word in the box before trying to show it.', 'With color = "teal" on the first line, print(color) displays teal.'], zey: {correct: 'You stored Python first, then showed it!' } },
       { kind: 'write', prompt: 'Create a variable called name with any non-empty text, then display its value using print(name).', starter: '', rule: 'variables',
-        hints: ['Assign a value to name before calling print.', 'With city = "Baku" on the first line, print(city) displays Baku.'] },
+        hints: ['Put a word in name first. Then use print(name).', 'With city = "Baku" on the first line, print(city) displays Baku.'], zey: {correct: 'You chose a name and made the computer show it.'} },
     ],
   },
   profile: {
     title: 'Create a player profile', topic: 'Final challenge', skill: 'Combine text and variables in one line',
-    explanation: 'Use a string for a player’s name and a whole number for their level. A formatted string starts with f before the quote. Inside it, braces insert the value of a variable.',
+    explanation: 'Let’s put a name and level on a player card. Start the message with f and put each variable inside braces.',
+    exampleFeedback: 'The braces put the pet’s name and age into the message.',
+    celebrate: 'You used two variables to make a player card!',
     example: 'pet = "Pixel"\nage = 2\nprint(f"Pet: {pet} | Age: {age}")', output: 'Pet: Pixel | Age: 2',
     exercises: [
       { kind: 'write', prompt: 'Set name to any non-empty text and level to a positive whole number. Display one line in this format: Player: Ada | Level: 3. Use your own name and level values.', starter: '', rule: 'profile',
-        hints: ['Assign both variables first. Include one space on either side of the vertical bar.', 'For food = "Rice" and count = 2, print(f"Food: {food} | Count: {count}") displays Food: Rice | Count: 2.'] },
+        hints: ['Assign both variables first. Include one space on either side of the vertical bar.', 'For food = "Rice" and count = 2, print(f"Food: {food} | Count: {count}") displays Food: Rice | Count: 2.'], zey: {correct: 'Your player card shows the name and level together.'} },
     ],
   },
 } satisfies Record<string, Lesson>

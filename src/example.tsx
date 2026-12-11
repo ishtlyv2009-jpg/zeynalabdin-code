@@ -25,11 +25,11 @@ export function Example({code, feedback, onNext}: {code: string; feedback: strin
 
   return <>
     <div className="code-example"><span><Terminal size={16}/> Python</span><pre>{code}</pre>
-      <div className="example-output"><span>Output</span><pre aria-live="polite">{running || error || output || 'Tap Run to see what happens.'}</pre></div>
+      <div className="example-output"><span>Output</span><pre aria-live="polite">{running || error || output || 'Tap Try it to see what happens.'}</pre></div>
     </div>
     {output && <div className="zey-feedback" role="status"><Zey mood="happy"><p>{feedback}</p></Zey></div>}
     <div className="actions"><button className="primary" onClick={output ? onNext : runExample} disabled={!!running}>
-      {output ? 'Next' : <><Play size={18}/> Run</>}
+      {output ? 'Next' : <><Play size={18}/> Try it</>}
     </button></div>
   </>
 }
