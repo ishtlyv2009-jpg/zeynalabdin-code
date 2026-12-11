@@ -26,7 +26,7 @@ const en = {
   continue: 'Continue learning', start: 'Start learning', log: 'Workshop log',
   stops: (n: number) => `${n} of 5 stops`, courseProgress: 'Course progress', map: 'Workshop map', lessonMap: 'Lesson map',
   completed: 'Completed', keepGoing: 'Keep going', nextStop: 'Next stop', startStop: 'Start', resumeStop: 'Continue', ready: 'Ready',
-  locked: 'Locked', comingSoon: 'Coming soon', challengeComplete: 'Challenge complete!', lessonComplete: 'Lesson complete!',
+  lockedAfter: (title: string) => `Finish ${title} first`, challengeComplete: 'Challenge complete!', lessonComplete: 'Lesson complete!',
   earned: (n: number) => `+${n} XP earned`, practiceComplete: '0 XP · Practice complete', nextLesson: 'Next lesson',
   backMap: 'Back to map', choose: 'Choose an answer', tryExample: 'Try an example',
   step: (n: number, total: number) => `Step ${n} of ${total}`, lessonProgress: 'Lesson progress',
@@ -34,7 +34,7 @@ const en = {
   loading: 'Loading Python…', running: 'Running…', checking: 'Checking…',
   runError: 'Python could not run. Try again.',
   art: 'Zey beside a brass lamp and notebook in a stone workshop in old Baku.',
-  baku: 'Old Baku · Around 1900', stations: ['Workshop', 'School', 'Library', 'Print shop'], upcoming: [['Loops', 'Repeat instructions']],
+  baku: 'Old Baku · Around 1900', stations: ['Workshop', 'School', 'Library', 'Print shop'],
 }
 export type Copy = typeof en
 const az: Copy = {
@@ -46,7 +46,7 @@ const az: Copy = {
   continue: 'Öyrənməyə davam et', start: 'Öyrənməyə başla', log: 'Emalatxana gündəliyi',
   stops: n => `5 dayanacaqdan ${n}`, courseProgress: 'Kursda irəliləyiş', map: 'Emalatxana xəritəsi', lessonMap: 'Dərs xəritəsi',
   completed: 'Bitdi', keepGoing: 'Davam et', nextStop: 'Növbəti dayanacaq', startStop: 'Başla', resumeStop: 'Davam et', ready: 'Hazırdır',
-  locked: 'Bağlıdır', comingSoon: 'Tezliklə', challengeComplete: 'Tapşırıq bitdi!', lessonComplete: 'Dərs bitdi!',
+  lockedAfter: (title: string) => `Əvvəl «${title}» dərsini bitir`, challengeComplete: 'Tapşırıq bitdi!', lessonComplete: 'Dərs bitdi!',
   earned: n => `+${n} XP qazandın`, practiceComplete: '0 XP · Məşq bitdi', nextLesson: 'Növbəti dərs',
   backMap: 'Xəritəyə qayıt', choose: 'Cavab seç', tryExample: 'Nümunəni sına',
   step: (n,total) => `${total} addımdan ${n}-ci`, lessonProgress: 'Dərsdə irəliləyiş',
@@ -54,7 +54,7 @@ const az: Copy = {
   loading: 'Python yüklənir…', running: 'Kod işləyir…', checking: 'Yoxlanılır…',
   runError: 'Python işləmədi. Bir də yoxla.',
   art: 'Zey köhnə Bakının daş emalatxanasında dəftər və mis lampanın yanındadır.',
-  baku: 'Köhnə Bakı · 1900-cü il ətrafı', stations: ['Emalatxana', 'Məktəb', 'Kitabxana', 'Mətbəə'], upcoming: [['Dövrlər', 'Əmrləri təkrarla']],
+  baku: 'Köhnə Bakı · 1900-cü il ətrafı', stations: ['Emalatxana', 'Məktəb', 'Kitabxana', 'Mətbəə'],
 }
 const ru: Copy = {
   language: 'Язык', light: 'Светлая', dark: 'Тёмная', practiceMistakes: 'Работа над ошибками',
@@ -65,7 +65,7 @@ const ru: Copy = {
   continue: 'Продолжить учиться', start: 'Начать учиться', log: 'Дневник мастерской',
   stops: n => `${n} из 5 остановок`, courseProgress: 'Прогресс курса', map: 'Карта мастерской', lessonMap: 'Карта уроков',
   completed: 'Пройдено', keepGoing: 'Продолжить', nextStop: 'Следующая остановка', startStop: 'Начать', resumeStop: 'Продолжить', ready: 'Доступно',
-  locked: 'Закрыто', comingSoon: 'Скоро', challengeComplete: 'Задание пройдено!', lessonComplete: 'Урок пройден!',
+  lockedAfter: (title: string) => `Сначала пройди «${title}»`, challengeComplete: 'Задание пройдено!', lessonComplete: 'Урок пройден!',
   earned: n => `+${n} XP за урок`, practiceComplete: '0 XP · Повторение пройдено', nextLesson: 'Следующий урок',
   backMap: 'Вернуться на карту', choose: 'Выбери ответ', tryExample: 'Попробуй пример',
   step: (n,total) => `Шаг ${n} из ${total}`, lessonProgress: 'Прогресс урока',
@@ -73,7 +73,7 @@ const ru: Copy = {
   loading: 'Python загружается…', running: 'Код выполняется…', checking: 'Проверяем…',
   runError: 'Python не запустился. Попробуй ещё раз.',
   art: 'Зей рядом с латунной лампой и блокнотом в каменной мастерской старого Баку.',
-  baku: 'Старый Баку · Около 1900 года', stations: ['Мастерская', 'Школа', 'Библиотека', 'Типография'], upcoming: [['Циклы', 'Повторяй команды']],
+  baku: 'Старый Баку · Около 1900 года', stations: ['Мастерская', 'Школа', 'Библиотека', 'Типография'],
 }
 export const copy = {en, az, ru}
 
@@ -82,15 +82,17 @@ const lessonText: Record<Exclude<Language, 'en'>, Record<LessonId, LessonText>> 
   az: {
     hello: ['Salam, Python!', 'print() ilə mətn göstər', 'Gəl kompüterə Hi! dedirdək.', 'print() sözləri ekranda göstərir!', 'Artıq print() ilə bir söz və ya bütöv mesaj göstərə bilərsən!'],
     variables: ['Dəyişənlər', 'Dəyərləri saxla və işlət', 'Dəyişən adı olan qutu kimidir. Ada sözünü name adlı qutuya qoyaq.', 'print(name) name-də saxlanan sözü göstərir.', 'Sözü dəyişəndə saxladın və ekranda göstərdin!'],
-    numbers: ['Ədədlər və mətn', 'Ədədlər və sözlərlə işlə', 'Python ədədlərlə hesablaya bilir. Dırnaq içindəki mətnə sətir deyilir.', 'Ədədlərin cəmi 5-dir. Mətn parçaları birləşib 23 olur.', 'Ədədləri toplaya, mətnləri birləşdirə və ədədi mətnə çevirə bilirsən!'],
-    conditions: ['Şərt əmrləri', 'Kodda seçim et', 'Mətbəədə əvvəlcə kağızı yoxlayıram. Python da şərti yoxlaya bilir. Bunun üçün if yaz.', 'Kağızımız var, buna görə Python if altındakı sətri işlədib Print göstərir.', 'Python-a şərti yoxlamağı və nə edəcəyini seçməyi öyrətdin!'],
+    numbers: ['Ədədlər və mətn', 'Ədədlər və sözlərlə işlə', 'Python ədədlərlə hesablaya bilir. Dırnaq içindəki mətnə sətir deyilir.', 'Ədədlərin cəmi 5-dir. Mətn parçaları birləşib 23 olur.', 'Ədədləri toplaya, mətnləri birləşdirə və təkrarlaya bilirsən!'],
+    conditions: ['Şərt əmrləri', 'Kodda seçim et', 'Açarım varsa, qapını aça bilərəm. Python şərti if ilə yoxlayır. Şərt doğrudursa, altdakı sətri işlədir.', 'Açarım var! has_key dəyəri True olduğu üçün Python Door opens göstərir.', 'Python-a şərti yoxlamağı və nə edəcəyini seçməyi öyrətdin!'],
+    loops: ['Dövrlər', 'Əmri təkrarla', 'Hər karta eyni möhürü vururam. Python da əmri təkrarlaya bilir. for və range(3) altdakı sətri üç dəfə işlədir.', 'Stamp! üç dəfə göründü, hər təkrarda bir dəfə.', 'Python-a əmri dövrlə təkrarlamağı öyrətdin!'],
     profile: ['Oyunçu kartı yarat', 'Son sınaq', 'Oyunçu kartına ad və səviyyə yazaq. Mesajı f ilə başlat və dəyişənləri fiqurlu mötərizələrə qoy.', 'Fiqurlu mötərizələr heyvanın adını və yaşını mesaja qoyur.', 'İki dəyişənlə oyunçu kartı düzəldə bilərsən!'],
   },
   ru: {
     hello: ['Привет, Python!', 'Покажи текст с print()', 'Давай попросим компьютер сказать Hi!', 'Команда print() показывает слова на экране!', 'Теперь ты умеешь показывать слово или целое сообщение с помощью print()!'],
     variables: ['Переменные', 'Сохраняй и используй значения', 'Переменная — как коробка с именем. Положим слово Ada в коробку name.', 'Команда print(name) показывает слово из переменной name.', 'Ты сохранил слово в переменной и показал его на экране!'],
-    numbers: ['Числа и строки', 'Работай с числами и словами', 'Python умеет считать. Текст в кавычках называется строкой.', 'Числа складываются в 5, а строки соединяются в 23.', 'Ты умеешь складывать числа, соединять строки и превращать число в текст!'],
-    conditions: ['Условия', 'Научи код выбирать', 'В типографии я сначала проверяю, есть ли бумага. Python тоже умеет проверять условие. Для этого есть if.', 'Бумага есть, поэтому Python выполняет строку под if и показывает Print.', 'Ты помог мне научить Python проверять условие и выбирать, что делать дальше!'],
+    numbers: ['Числа и строки', 'Работай с числами и словами', 'Python умеет считать. Текст в кавычках называется строкой.', 'Числа складываются в 5, а строки соединяются в 23.', 'Ты умеешь складывать числа, соединять и повторять строки!'],
+    conditions: ['Условия', 'Научи код выбирать', 'Я могу открыть дверь, если у меня есть ключ. Python проверяет условие с помощью if. Если условие верно, Python выполняет строку под ним.', 'Ключ у меня! Значение has_key равно True, поэтому Python показывает Door opens.', 'Ты помог мне научить Python проверять условие и выбирать, что делать дальше!'],
+    loops: ['Циклы', 'Повторяй команду', 'Я ставлю одинаковый штамп на каждую карточку. Python тоже умеет повторять действия. for с range(3) выполняет строку под ним три раза.', 'Stamp! появилось три раза, по одному на каждый повтор.', 'Ты научил Python повторять команду с помощью цикла!'],
     profile: ['Создай карточку игрока', 'Последнее испытание', 'Запишем имя и уровень на карточку игрока. Начни сообщение с f и поставь переменные в фигурные скобки.', 'Фигурные скобки вставляют в сообщение имя и возраст питомца.', 'Ты умеешь делать карточку игрока с двумя переменными!'],
   },
 }
@@ -102,7 +104,7 @@ export function localLesson(id: LessonId, language: Language) {
 }
 
 type QuestionText = readonly [explanation: string, prompt: string, hint: string, correct: string]
-type ActiveQuestion = 'hello:7' | 'hello:8' | 'hello:9' | 'variables:1' | 'variables:2' | 'variables:3' | 'variables:4' | `numbers:${1 | 2 | 3 | 4 | 5}` | `conditions:${1 | 2 | 3 | 4 | 5}` | 'profile:1'
+type ActiveQuestion = 'hello:7' | 'hello:8' | 'hello:9' | 'variables:1' | 'variables:2' | 'variables:3' | 'variables:4' | `numbers:${1 | 2 | 3 | 4 | 5}` | `conditions:${1 | 2 | 3 | 4 | 5}` | `loops:${1 | 2 | 3 | 4}` | 'profile:1'
 const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, QuestionText>> = {
   az: {
     'hello:7': ['print() dırnaq işarələri arasındakı sözləri göstərir.', 'Ekranda nə görəcəksən?', 'Dırnaq işarələri arasındakı sözə bax. İşarələr ekranda görünmür.', 'Düzdür! print() Cat sözünü dırnaq işarələri olmadan göstərir.'],
@@ -122,6 +124,10 @@ const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, Quest
     'conditions:3': ['İki dəyərin eyni olub-olmadığını yoxlamaq üçün == yazıram.', 'Hansı şərt düz 2 vərəq olduğunu yoxlayır?', 'Sağında 2 olan iki bərabərlik işarəsini axtar.', 'Düzdür! paper == 2 kağızın sayının düz 2 olub-olmadığını yoxlayır.'],
     'conditions:4': ['Şərt ödənməyəndə nə edəcəyini else altında yaz.', 'Qutu boş olanda Python nə göstərəcək?', '0, 0-dan böyük deyil. else altındakı sətrə bax.', 'Düzdür! Kağız yoxdur, buna görə else Python-a Wait göstərməyi deyir.'],
     'conditions:5': ['Əvvəlində boşluq olmayan sətir hər iki yoldan sonra işləyə bilər.', 'Python hansı sözləri hansı sırayla göstərəcək?', 'Son print() hər iki yoldan kənardadır. O həmişə işləyir.', 'Əla! Python Print seçir, sonra son sətri işlədib End göstərir.'],
+    'loops:1': ['range(2) ilə Python girintili sətri iki dəfə işlədir.', 'Hi! neçə dəfə görünəcək?', 'range() içindəki ədədə bax.', 'Düzdür! range(3) üç təkrar edir.'],
+    'loops:2': ['Təkrar sayını dəyişmək üçün range() içindəki ədədi dəyişirəm.', 'Hansı kod beş təkrar edir?', 'Təkrar sayını mötərizənin içində yaz.', 'Düzdür! range(5) beş təkrar edir.'],
+    'loops:3': ['Yalnız girintili sətir təkrarlanır. Dövrdən sonrakı sətir bir dəfə işləyir.', 'Hansı söz iki dəfə görünür?', 'Sağa çəkilmiş print() sətrini tap.', 'Düzdür! Tap! təkrarlanır. Done! dövrdən sonra bir dəfə görünür.'],
+    'loops:4': ['Birinci təkrarın nömrəsi 0-dır. range(2) ilə növbəti nömrə 1-dir.', 'Hansı ədədlər hansı sırada görünəcək?', '0-dan başla və üç təkrar say.', 'Əla! Üç təkrarın nömrəsi 0, 1 və 2-dir.'],
     'profile:1': ['f ilə başlayan mesajda fiqurlu mötərizələr dəyişənin dəyərini göstərir.', 'Oyunçu kartında nə görünəcək?', 'Mötərizələrin yerinə dəyərlər gəlir. İki nöqtə və boşluq qalır.', 'Düzdür! Zey və 3 görünür. Aralarında iki nöqtə qalır.'],
   },
   ru: {
@@ -142,6 +148,10 @@ const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, Quest
     'conditions:3': ['Я пишу ==, когда хочу проверить, равны ли два значения.', 'Как проверить, что листов ровно 2?', 'Найди два знака равенства, а справа от них число 2.', 'Верно! paper == 2 проверяет, равно ли число листов двум.'],
     'conditions:4': ['После else напиши, что делать, если условие неверно.', 'Что покажет Python, когда коробка пуста?', '0 не больше 0. Посмотри на строку под else.', 'Верно! Бумаги нет, поэтому срабатывает else и появляется Wait.'],
     'conditions:5': ['Строка без отступа может выполниться после любой из двух веток.', 'Что покажет Python и в каком порядке?', 'Последний print() стоит вне обеих веток. Он срабатывает всегда.', 'Отлично! Python показывает Print, а затем доходит до последней строки и показывает End.'],
+    'loops:1': ['С range(2) Python выполняет строку с отступом два раза.', 'Сколько раз появится Hi!?', 'Посмотри на число внутри range().', 'Верно! range(3) задаёт три повтора.'],
+    'loops:2': ['Чтобы изменить число повторов, я меняю число внутри range().', 'Какой код задаёт пять повторов?', 'Поставь число повторов в скобки.', 'Верно! range(5) задаёт пять повторов.'],
+    'loops:3': ['Повторяется только строка с отступом. Строка после цикла выполняется один раз.', 'Какое слово появится два раза?', 'Найди строку print() с отступом вправо.', 'Точно! Tap! повторяется. Done! появляется один раз после цикла.'],
+    'loops:4': ['Первый повтор имеет номер 0. С range(2) следующий номер — 1.', 'Какие числа появятся и в каком порядке?', 'Начни с 0 и отсчитай три повтора.', 'Отлично! Номера трёх повторов — 0, 1 и 2.'],
     'profile:1': ['Если сообщение начинается с f, фигурные скобки подставляют значение переменной.', 'Что покажет карточка игрока?', 'Вместо скобок появятся значения. Двоеточие и пробел останутся.', 'Верно! Появятся Zey и 3, а между ними останется двоеточие.'],
   },
 }

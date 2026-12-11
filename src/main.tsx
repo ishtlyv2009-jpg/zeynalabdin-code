@@ -1,8 +1,8 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {createRoot} from 'react-dom/client'
 import {BookOpen, CodeXml, GitBranch, LockKeyhole, MessageCircle, Package, Play, Repeat2, RotateCcw, Sigma, Star, Trophy, Zap, Compass} from 'lucide-react'
-import {exerciseKey, isLesson, lessonIds, lessons, reward, upcoming, type ExerciseKey, type LessonId} from './lessons'
-import {readProgress, saveProgress, unlocked, key as progressKey, type Draft, type Progress} from './progress'
+import {course, exerciseKey, isLesson, lessonIds, lessons, reward, type ExerciseKey, type LessonId} from './lessons'
+import {readProgress, saveProgress, prerequisite, unlocked, key as progressKey, type Draft, type Progress} from './progress'
 import {Exercises} from './exercises'
 import {Example} from './example'
 import {Zey, Workshop, Station} from './zey'
@@ -76,9 +76,9 @@ function App() {
   const active = isLesson(route) && unlocked(route, progress.completed) ? route : null
   const practiceKey = route.startsWith('mistakes/') ? route.slice(9) as ExerciseKey : null
   const practiceExercise = practiceKey && localQuestion(practiceKey, language)
-  const next = progress.resume && unlocked(progress.resume, progress.completed) && !progress.completed.includes(progress.resume)
+  const completed = course.filter(id => progress.completed.includes(id)).length
+  const next = progress.resume && (progress.resume !== 'profile' || completed === course.length) && unlocked(progress.resume, progress.completed) && !progress.completed.includes(progress.resume)
     ? progress.resume : lessonIds.find(id => unlocked(id, progress.completed) && !progress.completed.includes(id))
-  const completed = progress.completed.filter(id => id !== 'profile').length
   const xp = progress.completed.length * reward
   const hasStarted = !!progress.resume || progress.completed.length > 0 || Object.values(progress.steps).some(Boolean)
 
@@ -152,8 +152,8 @@ function App() {
       <div className="dashboard-grid">
         <aside className="sidebar"><section className="progress-panel">
           <div className="eyebrow"><Star size={17}/> {t.log}</div><h2>{t.stops(completed)}</h2>
-          <div className="panel-rule"/><div className="progress-caption"><strong>{t.courseProgress}</strong><span>{completed} / 5</span></div>
-          <progress value={completed} max={5} aria-label={t.courseProgress}/>
+          <div className="panel-rule"/><div className="progress-caption"><strong>{t.courseProgress}</strong><span>{completed} / {course.length}</span></div>
+          <progress value={completed} max={course.length} aria-label={t.courseProgress}/>
         </section></aside>
         <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">{t.map}</h2><span><BookOpen size={16}/> {t.stops(completed)}</span></div>
           <div className="route-board">
@@ -161,28 +161,29 @@ function App() {
             <path d="M38 55 C38 105 62 95 62 155 S38 205 38 255 S62 305 62 355 S38 405 38 455 S62 505 62 555"/>
             <path className="route-stitches" d="M38 55 C38 105 62 95 62 155 S38 205 38 255 S62 305 62 355 S38 405 38 455 S62 505 62 555"/>
           </svg>
-          <ol className="route">{(['hello', 'variables', 'numbers', 'conditions', ...upcoming] as const).map((id, index) => {
+          <ol className="route">{course.map((id, index) => {
             const Icon = icons[index]
-            const lesson = isLesson(id) ? localLesson(id, language) : null
-            const available = isLesson(id) && unlocked(id, progress.completed)
-            const done = isLesson(id) && progress.completed.includes(id)
+            const lesson = localLesson(id, language)
+            const previous = prerequisite(id)
+            const available = unlocked(id, progress.completed)
+            const done = progress.completed.includes(id)
             const current = next === id
             const StatusIcon = done ? Star : available ? Play : LockKeyhole
             return <li key={id} className={current ? 'current' : done ? 'done' : 'unavailable'}>
               <span className="route-dot" aria-hidden="true">{done ? <Star size={18} fill="currentColor"/> : available ? index + 1 : <LockKeyhole size={15}/>}</span>
-              <button className="lesson-card" aria-current={current ? "step" : undefined} disabled={!available} onClick={() => { if (isLesson(id)) open(id) }}>
-                {current && isLesson(id) && stopCallout(id)}
+              <button className="lesson-card" aria-current={current ? "step" : undefined} disabled={!available} onClick={() => open(id)}>
+                {current && stopCallout(id)}
                 <span className={`lesson-icon tool-${index}`}>
                   {stations[index] ? <Station kind={stations[index]}/> : <Icon size={28}/>}
-                </span><span className="lesson-label"><strong>{lesson?.title ?? t.upcoming[index - 4][0]}</strong>{index < 4 && <span className="station-name">{t.stations[index]}</span>}<small>{lesson?.topic ?? t.upcoming[index - 4][1]}</small></span>
-                <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? t.completed : current ? (progress.steps[id as LessonId] ? t.keepGoing : t.nextStop) : available ? t.ready : lesson ? t.locked : t.comingSoon}</span>
+                </span><span className="lesson-label"><strong>{lesson.title}</strong>{index < 4 && <span className="station-name">{t.stations[index]}</span>}<small>{lesson.topic}</small></span>
+                <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? t.completed : current ? (progress.steps[id] ? t.keepGoing : t.nextStop) : available ? t.ready : previous && t.lockedAfter(localLesson(previous, language).title)}</span>
               </button>
             </li>
           })}
           <li className="challenge-stop"><button className={'lesson-card challenge ' + (next === 'profile' ? 'current-challenge' : '')} disabled={!unlocked('profile', progress.completed)} onClick={() => open('profile')}>
             {next === 'profile' && stopCallout('profile')}
             <span className="lesson-icon"><Trophy size={22}/></span><span className="lesson-label"><strong>{localLesson("profile", language).title}</strong><small>{localLesson("profile", language).topic}</small></span>
-            <span className="status">{progress.completed.includes('profile') ? <><Star size={15} fill="currentColor"/> {t.completed}</> : progress.completed.includes('variables') ? <><Play size={15}/> {t.ready}</> : <><LockKeyhole size={15}/> {t.locked}</>}</span>
+            <span className="status">{progress.completed.includes('profile') ? <><Star size={15} fill="currentColor"/> {t.completed}</> : progress.completed.includes('variables') ? <><Play size={15}/> {t.ready}</> : <><LockKeyhole size={15}/> {t.lockedAfter(localLesson('variables', language).title)}</>}</span>
           </button></li></ol></div>
         </section>
       </div>
@@ -210,7 +211,8 @@ function Lesson({language, id, step, progress, move, finish, goMap, open, saveDr
   const position = order.indexOf(step) + 1
   const key = exerciseKey(id, step)
   const exercise = position ? localQuestion(key, language)! : null
-  const next = id === 'hello' ? 'variables' : id === 'variables' ? 'numbers' : id === 'numbers' ? 'conditions' : id === 'conditions' && !progress.completed.includes('profile') ? 'profile' : null
+  const courseIndex = course.findIndex(lesson => lesson === id)
+  const next = courseIndex < 0 ? undefined : course[courseIndex + 1] ?? (!progress.completed.includes('profile') ? 'profile' : undefined)
   function advance() {
     if (position < total) { move(order[position]); window.scrollTo(0, 0); return }
     if (finished.current) return

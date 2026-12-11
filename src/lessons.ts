@@ -90,8 +90,8 @@ export const lessons = {
     explanation: 'Python can do math with numbers. Text in quotes is called a string.',
     example: 'print(2 + 3)\nprint("2" + "3")',
     exampleFeedback: 'The numbers add up to 5. The strings join to make 23.',
-    celebrate: 'You can add numbers, join strings and turn a number into text!',
-    order: [1, 2, 3, 4, 5],
+    celebrate: 'You can add numbers, join strings and repeat text!',
+    order: [1, 2, 3, 4],
     questions: {
       1: {
         prompt: 'What will Python show?', code: 'print(4 + 2)',
@@ -132,11 +132,11 @@ export const lessons = {
   },
   conditions: {
     title: 'If Statements', topic: 'Make decisions in code',
-    explanation: 'At the print shop, I check the paper first. Python can check a rule too. Use if to run a line only when the rule is true.',
-    example: 'paper = 3\nif paper > 0:\n    print("Print")',
-    exampleFeedback: 'We have paper, so Python runs the line under if and shows Print.',
+    explanation: 'I can open the door if I have the key. Python uses if to check a rule. If the rule is true, Python runs the line underneath.',
+    example: 'has_key = True\nif has_key:\n    print("Door opens")',
+    exampleFeedback: 'I have the key! has_key is True, so Python shows Door opens.',
     celebrate: 'You helped me give Python a rule and choose what happens next!',
-    order: [1, 2, 3, 4, 5],
+    order: [1, 2, 3, 4],
     questions: {
       1: {
         prompt: 'What will Python show?', code: 'paper = 2\nif paper > 0:\n    print("Print")',
@@ -175,6 +175,44 @@ export const lessons = {
       },
     },
   },
+  loops: {
+    title: 'Loops', topic: 'Repeat a command',
+    explanation: 'I stamp each card the same way. Python can repeat an action too. for with range(3) runs the line underneath three times.',
+    example: 'for stamp in range(3):\n    print("Stamp!")',
+    exampleFeedback: 'Stamp! appeared three times, once for each turn.',
+    celebrate: 'You taught Python to repeat a command with a loop!',
+    order: [1, 2, 3, 4],
+    questions: {
+      1: {
+        prompt: 'How many times will Hi! appear?', code: 'for turn in range(3):\n    print("Hi!")',
+        options: ['1', '2', '4', '3', '0', '6'], answer: 3,
+        hint: 'Look at the number inside range().',
+        correct: 'Yes! range(3) gives the loop three turns.',
+        example: 'for turn in range(2):\n    print("Tap!")', explanation: 'With range(2), Python runs the indented line twice.',
+      },
+      2: {
+        prompt: 'Which one gives the loop five turns?', code: '',
+        options: ['range(5)', 'range(4)', 'range(3)', 'range(2)', 'range(0)', 'range(1)'], answer: 0,
+        hint: 'Put the number of turns inside the parentheses.',
+        correct: 'Right! range(5) gives the loop five turns.',
+        example: 'for turn in range(4):\n    print("Tap!")', explanation: 'To change the number of turns, I change the number inside range().',
+      },
+      3: {
+        prompt: 'Which word appears twice?', code: 'for turn in range(2):\n    print("Tap!")\nprint("Done!")',
+        options: ['Done!', 'turn', 'Tap! Done!', 'range', 'for', 'Tap!'], answer: 5,
+        hint: 'Look for the print() line that is shifted to the right.',
+        correct: 'Exactly! Tap! repeats. Done! appears once after the loop.',
+        example: 'for turn in range(2):\n    print("Hi!")\nprint("Bye!")', explanation: 'Only the indented line repeats. The line after the loop runs once.',
+      },
+      4: {
+        prompt: 'Which numbers appear, in order?', code: 'for turn in range(3):\n    print(turn)',
+        options: ['1\n2\n3', '0\n1\n2', '0\n1\n2\n3', '3\n2\n1', '3\n3\n3', '0\n0\n0'], answer: 1,
+        hint: 'Start at 0 and count out three turns.',
+        correct: 'Well done! The three turns are numbered 0, 1, and 2.',
+        example: 'for turn in range(2):\n    print(turn)', explanation: 'The first turn is numbered 0. With range(2), the next is 1.',
+      },
+    },
+  },
   profile: {
     title: 'Create a player profile', topic: 'Final challenge',
     explanation: 'Let’s put a name and level on a player card. Start the message with f and put each variable inside braces.',
@@ -196,7 +234,7 @@ export const lessons = {
 export type LessonId = keyof typeof lessons
 export const lessonIds = Object.keys(lessons) as LessonId[]
 export const reward = 20
-export const upcoming = ['Loops']
+export const course = ['hello', 'variables', 'numbers', 'conditions', 'loops'] as const
 export type ExerciseKey = `${LessonId}:${number}`
 export const exerciseKey = (id: LessonId, step: number): ExerciseKey => `${id}:${step}`
 export function isLesson(value: unknown): value is LessonId {

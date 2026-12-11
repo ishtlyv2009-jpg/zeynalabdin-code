@@ -1,4 +1,4 @@
-import {getExercise, isLesson, lessonIds, lessons, type ExerciseKey, type LessonId} from './lessons'
+import {course, getExercise, isLesson, lessonIds, lessons, type ExerciseKey, type LessonId} from './lessons'
 
 export type Draft = { choice?: number; passed?: boolean }
 export type Progress = {
@@ -35,6 +35,7 @@ export function readProgress(): Progress {
         // Keep prior exercises available for review; resume at the matching new activity.
         state.steps[id] = step === 1 || step === 5 ? 7 : step === 4 ? 9 : 8
       }
+      else if ((id === 'numbers' || id === 'conditions') && step === 5) state.steps[id] = 4
       else if (step === 0 || lessons[id].order.includes(step)) state.steps[id] = step
     }
     // Older drafts refer to a different answer set. Preserve their lesson position and XP.
@@ -57,6 +58,11 @@ export function saveProgress(state: Progress) {
   try { localStorage.setItem(key, JSON.stringify(state)) } catch { /* Keep in-memory progress. */ }
 }
 
+export function prerequisite(id: LessonId): LessonId | undefined {
+  return id === 'profile' ? 'variables' : course[course.findIndex(lesson => lesson === id) - 1]
+}
+
 export function unlocked(id: LessonId, completed: LessonId[]) {
-  return completed.includes(id) || id === 'hello' || completed.includes(id === 'variables' ? 'hello' : id === 'conditions' ? 'numbers' : 'variables')
+  const previous = prerequisite(id)
+  return completed.includes(id) || !previous || completed.includes(previous)
 }
