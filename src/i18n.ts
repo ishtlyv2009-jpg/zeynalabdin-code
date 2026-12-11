@@ -34,7 +34,7 @@ const en = {
   loading: 'Loading Python…', running: 'Running…', checking: 'Checking…',
   runError: 'Python could not run. Try again.',
   art: 'Zey on a toy workbench with blocks, a desk lamp and a tiny screen that says Hi!',
-  upcoming: [['Numbers & Strings', 'Work with values and text'], ['If Statements', 'Make decisions in code'], ['Loops', 'Repeat instructions']],
+  upcoming: [['If Statements', 'Make decisions in code'], ['Loops', 'Repeat instructions']],
 }
 export type Copy = typeof en
 const az: Copy = {
@@ -54,7 +54,7 @@ const az: Copy = {
   loading: 'Python yüklənir…', running: 'Kod işləyir…', checking: 'Yoxlanılır…',
   runError: 'Python işləmədi. Bir də yoxla.',
   art: 'Zey oyuncaq masanın üstündədir. Yanında kublar, lampa və Hi! yazılan balaca ekran var.',
-  upcoming: [['Ədədlər və mətn', 'Ədədlər və sözlərlə işlə'], ['Şərt əmrləri', 'Kodda seçim et'], ['Dövrlər', 'Əmrləri təkrarla']],
+  upcoming: [['Şərt əmrləri', 'Kodda seçim et'], ['Dövrlər', 'Əmrləri təkrarla']],
 }
 const ru: Copy = {
   language: 'Язык', light: 'Светлая', dark: 'Тёмная', practiceMistakes: 'Работа над ошибками',
@@ -73,7 +73,7 @@ const ru: Copy = {
   loading: 'Python загружается…', running: 'Код выполняется…', checking: 'Проверяем…',
   runError: 'Python не запустился. Попробуй ещё раз.',
   art: 'Зей на игрушечном верстаке. Рядом кубики, лампа и маленький экран с надписью Hi!',
-  upcoming: [['Числа и строки', 'Работай с числами и словами'], ['Условия', 'Научи код выбирать'], ['Циклы', 'Повторяй команды']],
+  upcoming: [['Условия', 'Научи код выбирать'], ['Циклы', 'Повторяй команды']],
 }
 export const copy = {en, az, ru}
 
@@ -82,11 +82,13 @@ const lessonText: Record<Exclude<Language, 'en'>, Record<LessonId, LessonText>> 
   az: {
     hello: ['Salam, Python!', 'print() ilə mətn göstər', 'Gəl kompüterə Hi! dedirdək.', 'print() sözləri ekranda göstərir!', 'Artıq print() ilə bir söz və ya bütöv mesaj göstərə bilərsən!'],
     variables: ['Dəyişənlər', 'Dəyərləri saxla və işlət', 'Dəyişən adı olan qutu kimidir. Ada sözünü name adlı qutuya qoyaq.', 'print(name) name-də saxlanan sözü göstərir.', 'Sözü dəyişəndə saxladın və ekranda göstərdin!'],
+    numbers: ['Ədədlər və mətn', 'Ədədlər və sözlərlə işlə', 'Python ədədlərlə hesablaya bilir. Dırnaq içindəki mətnə sətir deyilir.', 'Ədədlərin cəmi 5-dir. Mətn parçaları birləşib 23 olur.', 'Ədədləri toplaya, mətnləri birləşdirə və ədədi mətnə çevirə bilirsən!'],
     profile: ['Oyunçu kartı yarat', 'Son sınaq', 'Oyunçu kartına ad və səviyyə yazaq. Mesajı f ilə başlat və dəyişənləri fiqurlu mötərizələrə qoy.', 'Fiqurlu mötərizələr heyvanın adını və yaşını mesaja qoyur.', 'İki dəyişənlə oyunçu kartı düzəldə bilərsən!'],
   },
   ru: {
     hello: ['Привет, Python!', 'Покажи текст с print()', 'Давай попросим компьютер сказать Hi!', 'Команда print() показывает слова на экране!', 'Теперь ты умеешь показывать слово или целое сообщение с помощью print()!'],
     variables: ['Переменные', 'Сохраняй и используй значения', 'Переменная — как коробка с именем. Положим слово Ada в коробку name.', 'Команда print(name) показывает слово из переменной name.', 'Ты сохранил слово в переменной и показал его на экране!'],
+    numbers: ['Числа и строки', 'Работай с числами и словами', 'Python умеет считать. Текст в кавычках называется строкой.', 'Числа складываются в 5, а строки соединяются в 23.', 'Ты умеешь складывать числа, соединять строки и превращать число в текст!'],
     profile: ['Создай карточку игрока', 'Последнее испытание', 'Запишем имя и уровень на карточку игрока. Начни сообщение с f и поставь переменные в фигурные скобки.', 'Фигурные скобки вставляют в сообщение имя и возраст питомца.', 'Ты умеешь делать карточку игрока с двумя переменными!'],
   },
 }
@@ -98,7 +100,7 @@ export function localLesson(id: LessonId, language: Language) {
 }
 
 type QuestionText = readonly [explanation: string, prompt: string, hint: string, correct: string]
-type ActiveQuestion = 'hello:7' | 'hello:8' | 'hello:9' | 'variables:1' | 'variables:2' | 'variables:3' | 'variables:4' | 'profile:1'
+type ActiveQuestion = 'hello:7' | 'hello:8' | 'hello:9' | 'variables:1' | 'variables:2' | 'variables:3' | 'variables:4' | `numbers:${1 | 2 | 3 | 4 | 5}` | 'profile:1'
 const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, QuestionText>> = {
   az: {
     'hello:7': ['print() dırnaq işarələri arasındakı sözləri göstərir.', 'Ekranda nə görəcəksən?', 'Dırnaq işarələri arasındakı sözə bax. İşarələr ekranda görünmür.', 'Düzdür! print() Cat sözünü dırnaq işarələri olmadan göstərir.'],
@@ -108,6 +110,11 @@ const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, Quest
     'variables:2': ['Dəyəri göstərmək üçün dəyişənin adını dırnaq işarəsi olmadan yaz.', 'Hansı sətir Ada sözünü göstərir?', 'Dəyişənin içindəkini görmək üçün name adını dırnaq işarəsi olmadan yaz.', 'Düzdür! print(name) name-dəki dəyəri oxuyur.'],
     'variables:3': ['Adı sola, dəyəri isə sağa yaz.', 'Hansı sətir Python sözünü language-də saxlayır?', '= işarəsindən əvvəl language, sonra isə "Python" yaz.', 'Tam düzdür! language addır, "Python" isə dəyərdir.'],
     'variables:4': ['Dəyişənə yeni dəyər verəndə köhnə dəyər silinir.', 'İndi ekranda nə görəcəksən?', 'İkinci sətir eyni qutuya yeni söz qoyur.', 'Düzdür! name-də indi Zey var. Yeni dəyər Ada-nı əvəz etdi.'],
+    'numbers:1': ['Ədədlər üçün + toplamaq deməkdir.', 'Python nə göstərəcək?', 'Dırnaq işarəsi yoxdur. İki ədədi topla.', 'Düzdür! 4 üstəgəl 2, 6 edir.'],
+    'numbers:2': ['Dırnaq içindəki yazı ədədə oxşasa da, mətn sətiridir.', 'Hansı dəyər mətn sətiridir?', 'Dırnaq işarələri arasındakı dəyəri tap.', 'Düzdür! "6" dırnaq içində olduğu üçün mətndir.'],
+    'numbers:3': ['Mətn sətirləri üçün + onları birləşdirir.', 'Ekranda nə görəcəksən?', 'Sözləri verilən sırada birləşdir. Python boşluq artırmır.', 'Düzdür! İki sətir birləşib ToyBox olur.'],
+    'numbers:4': ['Mətn sətirini ədədə vuranda mətn təkrarlanır.', 'Ekranda nə görəcəksən?', 'Ha sözünü üç dəfə yan-yana yaz.', 'Düzdür! Python Ha sözünü boşluqsuz üç dəfə təkrarlayır.'],
+    'numbers:5': ['Ədədi başqa mətnlə birləşdirməzdən əvvəl str() ilə mətnə çevir.', 'Hansı sətir Level 3 göstərir?', '3-ü mətnə çevirmək üçün str(level) yaz. Level sözündən sonra boşluq saxla.', 'Əla! str(level) 3-ü mətnə çevirir. Python onu "Level " ilə birləşdirə bilir.'],
     'profile:1': ['f ilə başlayan mesajda fiqurlu mötərizələr dəyişənin dəyərini göstərir.', 'Oyunçu kartında nə görünəcək?', 'Mötərizələrin yerinə dəyərlər gəlir. İki nöqtə və boşluq qalır.', 'Düzdür! Zey və 3 görünür. Aralarında iki nöqtə qalır.'],
   },
   ru: {
@@ -118,6 +125,11 @@ const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, Quest
     'variables:2': ['Чтобы показать значение переменной, напиши её имя без кавычек.', 'Какая строка покажет Ada?', 'Напиши name без кавычек, чтобы заглянуть внутрь переменной.', 'Верно! print(name) читает значение из переменной name.'],
     'variables:3': ['Напиши имя слева, а значение справа.', 'Какая строка сохранит Python в language?', 'Выбери строку, где language стоит до =, а "Python" после.', 'Точно! language — имя переменной, а "Python" — её значение.'],
     'variables:4': ['Новое значение заменяет старое.', 'Что появится на экране теперь?', 'Вторая строка кладёт новое слово в ту же коробку.', 'Верно! В name теперь хранится Zey. Новое значение заменило Ada.'],
+    'numbers:1': ['Между числами + означает сложение.', 'Что покажет Python?', 'Кавычек нет. Сложи два числа.', 'Верно! 4 плюс 2 равно 6.'],
+    'numbers:2': ['Строка — это текст в кавычках, даже если он похож на число.', 'Какое значение — строка?', 'Найди значение в кавычках.', 'Верно! "6" — текст, потому что он в кавычках.'],
+    'numbers:3': ['Между строками + соединяет текст.', 'Что появится на экране?', 'Соедини слова по порядку. Python не добавляет пробел.', 'Точно! Две строки соединяются в ToyBox.'],
+    'numbers:4': ['Если умножить строку на число, текст повторится.', 'Что появится на экране?', 'Напиши Ha три раза подряд.', 'Верно! Python повторяет Ha три раза без пробелов.'],
+    'numbers:5': ['Команда str() превращает число в текст, чтобы его можно было соединить с другой строкой.', 'Какая строка покажет Level 3?', 'Напиши str(level), чтобы превратить 3 в текст. Сохрани пробел после Level.', 'Отлично! str(level) превращает 3 в текст, и Python соединяет его с "Level ".'],
     'profile:1': ['Если сообщение начинается с f, фигурные скобки подставляют значение переменной.', 'Что покажет карточка игрока?', 'Вместо скобок появятся значения. Двоеточие и пробел останутся.', 'Верно! Появятся Zey и 3, а между ними останется двоеточие.'],
   },
 }

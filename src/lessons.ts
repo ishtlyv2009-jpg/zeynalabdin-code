@@ -85,6 +85,51 @@ export const lessons = {
       },
     },
   },
+  numbers: {
+    title: 'Numbers & Strings', topic: 'Work with values and text',
+    explanation: 'Python can do math with numbers. Text in quotes is called a string.',
+    example: 'print(2 + 3)\nprint("2" + "3")',
+    exampleFeedback: 'The numbers add up to 5. The strings join to make 23.',
+    celebrate: 'You can add numbers, join strings and turn a number into text!',
+    order: [1, 2, 3, 4, 5],
+    questions: {
+      1: {
+        prompt: 'What will Python show?', code: 'print(4 + 2)',
+        options: ['42', '4', '2', '8', '6', '4 + 2'], answer: 4,
+        hint: 'There are no quotes, so add the two numbers.',
+        correct: 'Right! 4 plus 2 is 6.',
+        example: 'print(1 + 3)', explanation: 'With numbers, + means add.',
+      },
+      2: {
+        prompt: 'Which value is a string?', code: '',
+        options: ['6', '"6"', '3 + 3', '7', '2 * 3', '60'], answer: 1,
+        hint: 'Look for the value inside quotes.',
+        correct: 'Yes! "6" is text because it has quotes.',
+        example: 'print("Cat")', explanation: 'A string is text inside quotes, even if it looks like a number.',
+      },
+      3: {
+        prompt: 'What will you see?', code: 'print("Toy" + "Box")',
+        options: ['Toy Box', 'BoxToy', 'Toy', 'ToyBox', 'Toy+Box', 'Box'], answer: 3,
+        hint: 'Join the words in order. Python does not add a space.',
+        correct: 'Exactly! The two strings join to make ToyBox.',
+        example: 'print("Sun" + "day")', explanation: 'With strings, + joins text together.',
+      },
+      4: {
+        prompt: 'What will you see?', code: 'print("Ha" * 3)',
+        options: ['HaHaHa', 'Ha3', 'HaHa', '3Ha', 'Ha Ha Ha', 'Ha'], answer: 0,
+        hint: 'Write Ha three times in a row.',
+        correct: 'Right! Python repeats Ha three times without spaces.',
+        example: 'print("Yo" * 2)', explanation: 'A string times a number repeats the text.',
+      },
+      5: {
+        prompt: 'Which line shows Level 3?', code: 'level = 3',
+        options: ['print("Level " + level)', 'print("Level " + "level")', 'print("Level")', 'print(str(level))', 'print("Level" + str(level))', 'print("Level " + str(level))'], answer: 5,
+        hint: 'Use str(level) to turn 3 into text. Keep the space after Level.',
+        correct: 'Great! str(level) turns 3 into text, so Python can join it with "Level ".',
+        example: 'print("Age " + str(8))', explanation: 'Use str() to turn a number into text before joining it with another string.',
+      },
+    },
+  },
   profile: {
     title: 'Create a player profile', topic: 'Final challenge',
     explanation: 'Let’s put a name and level on a player card. Start the message with f and put each variable inside braces.',
@@ -106,7 +151,7 @@ export const lessons = {
 export type LessonId = keyof typeof lessons
 export const lessonIds = Object.keys(lessons) as LessonId[]
 export const reward = 20
-export const upcoming = ['Numbers & Strings', 'If Statements', 'Loops']
+export const upcoming = ['If Statements', 'Loops']
 export type ExerciseKey = `${LessonId}:${number}`
 export const exerciseKey = (id: LessonId, step: number): ExerciseKey => `${id}:${step}`
 export function isLesson(value: unknown): value is LessonId {

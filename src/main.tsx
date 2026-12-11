@@ -161,7 +161,7 @@ function App() {
             <path d="M38 55 C38 105 62 95 62 155 S38 205 38 255 S62 305 62 355 S38 405 38 455 S62 505 62 555"/>
             <path className="route-stitches" d="M38 55 C38 105 62 95 62 155 S38 205 38 255 S62 305 62 355 S38 405 38 455 S62 505 62 555"/>
           </svg>
-          <ol className="route">{(['hello', 'variables', ...upcoming] as const).map((id, index) => {
+          <ol className="route">{(['hello', 'variables', 'numbers', ...upcoming] as const).map((id, index) => {
             const Icon = icons[index]
             const lesson = isLesson(id) ? localLesson(id, language) : null
             const available = isLesson(id) && unlocked(id, progress.completed)
@@ -176,8 +176,8 @@ function App() {
                   {toyIcons[index]
                     ? <img src={import.meta.env.BASE_URL + `workshop/${toyIcons[index]}.webp`} width={56} height={56} alt="" loading="lazy"/>
                     : <Icon size={28}/>}
-                </span><span className="lesson-label"><strong>{lesson?.title ?? t.upcoming[index - 2][0]}</strong><small>{lesson?.topic ?? t.upcoming[index - 2][1]}</small></span>
-                <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? t.completed : current ? (progress.steps[id as LessonId] ? t.keepGoing : t.nextStop) : available ? t.ready : index === 1 ? t.locked : t.comingSoon}</span>
+                </span><span className="lesson-label"><strong>{lesson?.title ?? t.upcoming[index - 3][0]}</strong><small>{lesson?.topic ?? t.upcoming[index - 3][1]}</small></span>
+                <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? t.completed : current ? (progress.steps[id as LessonId] ? t.keepGoing : t.nextStop) : available ? t.ready : lesson ? t.locked : t.comingSoon}</span>
               </button>
             </li>
           })}
@@ -212,7 +212,7 @@ function Lesson({language, id, step, progress, move, finish, goMap, open, saveDr
   const position = order.indexOf(step) + 1
   const key = exerciseKey(id, step)
   const exercise = position ? localQuestion(key, language)! : null
-  const next = id === 'hello' ? 'variables' : id === 'variables' ? 'profile' : null
+  const next = id === 'hello' ? 'variables' : id === 'variables' ? 'numbers' : id === 'numbers' && !progress.completed.includes('profile') ? 'profile' : null
   function advance() {
     if (position < total) { move(order[position]); window.scrollTo(0, 0); return }
     if (finished.current) return
