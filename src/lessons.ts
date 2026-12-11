@@ -1,49 +1,69 @@
-export const lessons = [
-  { id: 'hello', title: 'Hello, Python!', description: 'Write your first line of Python and make it speak.', icon: 'terminal' },
-  { id: 'variables', title: 'Variables', description: 'Give your data a name and use it in your code.', icon: 'variable' },
-  { id: 'types', title: 'Numbers & Strings', description: 'Work with numbers and text in Python.', icon: 'types' },
-  { id: 'if', title: 'If Statements', description: 'Teach your code to make decisions.', icon: 'branch' },
-  { id: 'loops', title: 'Loops', description: 'Repeat actions without repeating yourself.', icon: 'loop' },
-] as const
+type Guidance = { hints: readonly [string, string] }
+type Predict = Guidance & { kind: 'predict'; prompt: string; code: string; options: string[]; answer: number; explanations: string[] }
+type Build = Guidance & { kind: 'build'; prompt: string; lines: string[]; order: number[]; error: string }
+type Code = Guidance & { kind: 'fix' | 'write'; prompt: string; starter: string; rule: Rule }
+export type Exercise = Predict | Build | Code
+export type Rule = 'hello' | 'hello-fix' | 'variables' | 'variables-fix' | 'profile'
+type Lesson = { title: string; topic: string; skill: string; explanation: string; example: string; output: string; exercises: Exercise[] }
 
-export const content = {
+export const lessons = {
   hello: {
-    explanation: 'Python runs instructions one at a time. Use print() to display something in the output. Put text inside quotes so Python knows it is a string.',
-    example: 'print("Hello!")',
-    exampleOutput: 'Hello!',
-    question: 'What does this line display?',
-    snippet: 'print("Hello!")',
-    options: ['"Hello!"', 'Hello!', 'print'],
-    answer: 1,
-    choiceHint: 'Python uses the quotes to mark the text. What is inside them?',
-    fillPrompt: 'Fill in the missing function name to display the text.',
-    before: '',
-    after: '("Hello!")',
-    fillAnswer: 'print',
-    fillHint: 'Use the function that displays a value in the output.',
-    challenge: 'Write Python code that displays exactly Hello, Zeynalabdin!',
-    starter: '# Write your code here\n',
-    codeHint: 'Put the exact greeting inside quotes and pass it to print().',
+    title: 'Hello, Python!', topic: 'Output with print()', skill: 'Display text with print()',
+    explanation: 'Python reads your program from top to bottom. Use print() to display a value. Put text inside quotation marks to tell Python it is a string.',
+    example: 'print("Hello!")', output: 'Hello!',
+    exercises: [
+      { kind: 'predict', prompt: 'What will this line display?', code: 'print("Hello!")', options: ['"Hello!"', 'Hello!', 'print'], answer: 1,
+        explanations: ['Quotation marks mark the start and end of the string. They are missing from the output.', '', 'print is the function name. The text inside its parentheses is the value it displays.'],
+        hints: ['Look at the text between the quotation marks.', 'print("Hi!") displays Hi!'] },
+      { kind: 'fix', prompt: 'The function name is misspelled. Fix the line so it displays Hello!', starter: 'prnt("Hello!")', rule: 'hello-fix',
+        hints: ['Look at the letters before the opening parenthesis.', 'To display Hi!, use print("Hi!").'] },
+      { kind: 'build', prompt: 'Build a program that displays First on one line and Second on the next. Select the lines in order.', lines: ['print("Second")', 'print("First")'], order: [1, 0],
+        error: 'Python runs the top line first. Put the command that displays First above the one that displays Second.',
+        hints: ['Which line displays First?', 'To display A before B, place print("A") above print("B").'] },
+      { kind: 'write', prompt: 'Write Python code that displays exactly Hello, Zeynalabdin!', starter: '', rule: 'hello',
+        hints: ['Pass the greeting as a quoted string to print().', 'To display Hello, Ada!, write print("Hello, Ada!").'] },
+    ],
   },
   variables: {
-    explanation: 'A variable is a name for a value. Put the name on the left of = and the value on the right. To print its value, pass the name to print() without quotes.',
-    example: 'name = "Ada"\nprint(name)',
-    exampleOutput: 'Ada',
-    question: 'What value is stored in the variable score?',
-    snippet: 'score = 10',
-    options: ['score', '10', '0'],
-    answer: 1,
-    choiceHint: 'Look to the right of the equals sign.',
-    fillPrompt: 'Fix the second line so it displays the value Ada.',
-    before: 'name = "Ada"\n',
-    after: '',
-    fillAnswer: 'print(name)',
-    fillHint: 'Pass name to print() without quotes, so Python reads the variable.',
-    challenge: 'Create a variable called name, assign it any non-empty text, then display its value using print(name).',
-    starter: '# Create and print your variable\n',
-    codeHint: 'Try assigning quoted text to name on the first line, then write print(name) on the next.',
+    title: 'Variables', topic: 'Store and reuse values', skill: 'Assign a value and display it by name',
+    explanation: 'A variable gives a value a name. Write the name on the left of = and the value on the right. Use the variable name without quotes to read its value.',
+    example: 'name = "Ada"\nprint(name)', output: 'Ada',
+    exercises: [
+      { kind: 'predict', prompt: 'Which value does this program display?', code: 'score = 10\nprint(score)', options: ['score', '10', '0'], answer: 1,
+        explanations: ['score is the variable name. Python looks up the value assigned to it.', '', 'The assignment stores 10 in score, so print(score) displays 10.'],
+        hints: ['Read the value on the right of =.', 'If points = 7, then print(points) displays 7.'] },
+      { kind: 'fix', prompt: 'Fix the second line so it displays Ada using the variable name.', starter: 'name = "Ada"\nprint("name")', rule: 'variables-fix',
+        hints: ['Quotes make Python treat the letters as text.', 'If city = "Baku", then print(city) displays Baku.'] },
+      { kind: 'build', prompt: 'Build a program that stores the text Python in language and then displays it.', lines: ['print(language)', 'language = "Python"', 'print("language")'], order: [1, 0],
+        error: 'Assign language before reading it, then pass language to print without quotes.',
+        hints: ['Put the assignment first, then choose the line that reads the variable.', 'With color = "teal" on the first line, print(color) displays teal.'] },
+      { kind: 'write', prompt: 'Create a variable called name with any non-empty text, then display its value using print(name).', starter: '', rule: 'variables',
+        hints: ['Assign a value to name before calling print.', 'With city = "Baku" on the first line, print(city) displays Baku.'] },
+    ],
   },
-} as const
+  profile: {
+    title: 'Create a player profile', topic: 'Final challenge', skill: 'Combine text and variables in one line',
+    explanation: 'Use a string for a player’s name and a whole number for their level. A formatted string starts with f before the quote. Inside it, braces insert the value of a variable.',
+    example: 'pet = "Pixel"\nage = 2\nprint(f"Pet: {pet} | Age: {age}")', output: 'Pet: Pixel | Age: 2',
+    exercises: [
+      { kind: 'write', prompt: 'Set name to any non-empty text and level to a positive whole number. Display one line in this format: Player: Ada | Level: 3. Use your own name and level values.', starter: '', rule: 'profile',
+        hints: ['Assign both variables first. Include one space on either side of the vertical bar.', 'For food = "Rice" and count = 2, print(f"Food: {food} | Count: {count}") displays Food: Rice | Count: 2.'] },
+    ],
+  },
+} satisfies Record<string, Lesson>
 
-export type LessonId = keyof typeof content
+export type LessonId = keyof typeof lessons
+export const lessonIds = Object.keys(lessons) as LessonId[]
 export const reward = 20
+export const exerciseTitle = { predict: 'Predict the output', fix: 'Fix the bug', build: 'Build the code', write: 'Write your code' }
+export const upcoming = ['Numbers & Strings', 'If Statements', 'Loops']
+export type ExerciseKey = `${LessonId}:${number}`
+export const exerciseKey = (id: LessonId, step: number): ExerciseKey => `${id}:${step}`
+export function isLesson(value: unknown): value is LessonId {
+  return typeof value === 'string' && Object.hasOwn(lessons, value)
+}
+export function getExercise(key: string) {
+  const [id, step] = key.split(':')
+  if (!isLesson(id) || key !== exerciseKey(id, Number(step))) return undefined
+  return lessons[id].exercises[Number(step) - 1] as Exercise | undefined
+}

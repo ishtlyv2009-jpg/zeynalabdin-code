@@ -1,48 +1,111 @@
-import React, {useEffect, useRef, useState} from 'react'
+import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {createRoot} from 'react-dom/client'
-import {ArrowLeft, BookOpen, Braces, Check, ChevronRight, CircleCheck, Clock3, CodeXml, CornerDownRight, GitBranch, LockKeyhole, Play, Repeat2, Sigma, Terminal, Zap} from 'lucide-react'
-import {content, lessons, reward, type LessonId} from './lessons'
+import {BookOpen, Braces, Check, CircleCheck, Clock3, CodeXml, GitBranch, Lightbulb, LockKeyhole, Play, Repeat2, RotateCcw, Sigma, Terminal, Trophy, Zap} from 'lucide-react'
+import {exerciseKey, exerciseTitle, getExercise, isLesson, lessonIds, lessons, reward, upcoming, type ExerciseKey, type LessonId} from './lessons'
+import {readProgress, saveProgress, unlocked, key as progressKey, type Draft, type Progress} from './progress'
+import {Exercises} from './exercises'
 import './style.css'
 
-const storageKey = 'zeynalabdin-code-progress'
-const icons = {terminal: Terminal, variable: Braces, types: Sigma, branch: GitBranch, loop: Repeat2}
-const readProgress = (): LessonId[] => {
-  try {
-    const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
-    return Array.isArray(value) ? (['hello', 'variables'] as const).filter(id => value.includes(id)) : []
-  } catch { return [] }
-}
+const icons = [Terminal, Braces, Sigma, GitBranch, Repeat2]
+const currentRoute = () => window.location.hash.slice(1)
 
 function App() {
-  const [completed, setCompleted] = useState(readProgress)
-  const [active, setActive] = useState<LessonId | null>(null)
-  const open = (id: LessonId | null) => { setActive(id); window.scrollTo(0, 0) }
+  const [progress, setProgress] = useState(readProgress)
+  const latest = useRef(progress)
+  const [route, setRoute] = useState(currentRoute)
   useEffect(() => {
-    const sync = (event: StorageEvent) => { if (event.key === storageKey) setCompleted(readProgress()) }
-    window.addEventListener('storage', sync)
-    return () => window.removeEventListener('storage', sync)
+    const onRoute = () => { setRoute(currentRoute()); window.scrollTo(0, 0) }
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== progressKey) return
+      latest.current = readProgress()
+      setProgress(latest.current)
+    }
+    window.addEventListener('hashchange', onRoute)
+    window.addEventListener('storage', onStorage)
+    return () => {
+      window.removeEventListener('hashchange', onRoute)
+      window.removeEventListener('storage', onStorage)
+    }
   }, [])
-  function finish(id: LessonId) {
-    const current = Array.from(new Set([...readProgress(), ...completed]))
-    if (current.includes(id)) return false
-    const next = [...current, id]
-    try { localStorage.setItem(storageKey, JSON.stringify(next)) } catch { /* Keep this session usable. */ }
-    setCompleted(next)
-    return true
+
+  function update(action: (state: Progress) => Progress) {
+    const current = latest.current
+    const saved = readProgress()
+    const completed = lessonIds.filter(id => current.completed.includes(id) || saved.completed.includes(id))
+    const next = action({...current, completed})
+    latest.current = next
+    saveProgress(next)
+    setProgress(next)
   }
-  const next = completed.includes('hello') ? completed.includes('variables') ? null : lessons[1] : lessons[0]
+
+  function navigate(target: string) {
+    if (currentRoute() !== target) window.location.hash = target
+    setRoute(target)
+    window.scrollTo(0, 0)
+  }
+
+  function open(id: LessonId) {
+    if (!progress.completed.includes(id)) update(state => ({...state, resume: id}))
+    navigate(id)
+  }
+
+  const active = isLesson(route) && unlocked(route, progress.completed) ? route : null
+  const practiceKey = route.startsWith('mistakes/') ? route.slice(9) as ExerciseKey : null
+  const practiceExercise = practiceKey && getExercise(practiceKey)
+  const next = progress.resume && unlocked(progress.resume, progress.completed) && !progress.completed.includes(progress.resume)
+    ? progress.resume : lessonIds.find(id => unlocked(id, progress.completed) && !progress.completed.includes(id))
+  const completed = progress.completed.filter(id => id !== 'profile').length
+  const xp = progress.completed.length * reward
+
+  function saveDraft(key: ExerciseKey, draft: Draft, practice: boolean, wrong = false) {
+    update(state => {
+      const field = practice ? 'practiceDrafts' : 'drafts'
+      const mistakes = practice && draft.passed ? state.mistakes.filter(item => item !== key)
+        : wrong && !state.mistakes.includes(key) ? [...state.mistakes, key] : state.mistakes
+      const practiceDrafts = !practice && wrong && !state.mistakes.includes(key) ? {...state.practiceDrafts, [key]: {}} : state.practiceDrafts
+      return {...state, practiceDrafts, [field]: {...state[field], [key]: draft}, mistakes}
+    })
+  }
 
   return <>
     <header className="top"><div className="top-inner">
-      <button className="brand" onClick={() => open(null)} aria-label="Zeynalabdin Code, course map"><span className="brand-icon"><CodeXml size={23}/></span><span>Zeynalabdin <b>Code</b></span></button>
-      <div className="header-right"><div className="mini-progress"><span>Course progress <strong>{completed.length}/5</strong></span><progress value={completed.length} max={5} aria-label="Course progress"/></div><div className="xp"><Zap size={17} fill="currentColor"/><strong>{completed.length * reward} XP</strong></div></div>
+      <a className="brand" href="#" onClick={event => {event.preventDefault(); navigate('')}}><span className="brand-icon"><CodeXml size={24}/></span><span>Zeynalabdin <b>Code</b></span></a>
+      <div className="header-right"><a className="nav-practice" href="#mistakes" onClick={event => {event.preventDefault(); navigate('mistakes')}}><RotateCcw size={17}/><span>Practice mistakes</span>{progress.mistakes.length > 0 && <b>{progress.mistakes.length}</b>}</a><div className="xp"><Zap size={18} fill="currentColor"/><strong>{xp} XP</strong></div></div>
     </div></header>
-    {active ? <Lesson key={active} id={active} finish={finish} open={open}/> : <main className="dashboard">
+    {active ? <Lesson key={active} id={active} step={progress.steps[active] ?? 0} progress={progress} saveDraft={saveDraft} goMap={() => navigate('')} open={open}
+      move={step => update(state => ({...state, steps: {...state.steps, [active]: step}, resume: state.completed.includes(active) ? state.resume : active}))}
+      finish={() => {
+        let earned = false
+        update(state => {
+          earned = !state.completed.includes(active)
+          const steps = {...state.steps}
+          delete steps[active]
+          const drafts = {...state.drafts}
+          lessons[active].exercises.forEach((_, index) => { delete drafts[exerciseKey(active, index + 1)] })
+          return {...state, steps, drafts, completed: earned ? [...state.completed, active] : state.completed, resume: state.resume === active ? null : state.resume}
+        })
+        return earned
+      }}/>
+    : practiceKey && practiceExercise ? <Page back={() => navigate('mistakes')} backLabel="Practice mistakes" key={practiceKey}>
+      <div className="lesson-heading"><span className="eyebrow">{lessons[practiceKey.split(':')[0] as LessonId].title}</span><h1>{exerciseTitle[practiceExercise.kind]}</h1></div>
+      <Exercises exercise={practiceExercise} draft={progress.practiceDrafts[practiceKey] ?? {}} save={(draft, wrong) => saveDraft(practiceKey, draft, true, wrong)}
+        advance={() => {saveDraft(practiceKey, {}, true); navigate('mistakes')}} nextLabel="Back to practice"/>
+    </Page>
+    : route === 'mistakes' ? <Page back={() => navigate('')}>
+      <div className="lesson-heading"><span className="eyebrow">Review</span><h1>Practice mistakes</h1><p>Retry an exercise here to clear it from your list.</p></div>
+      <section className="exercise mistake-list">
+        {progress.mistakes.length === 0 ? <p className="empty"><CircleCheck size={23}/> No mistakes to practice yet.</p> : progress.mistakes.map(id => {
+          const [lesson, step] = id.split(':') as [LessonId, string]
+          return <button className="review-item" key={id} onClick={() => navigate('mistakes/' + id)}><RotateCcw size={20}/><span><strong>{exerciseTitle[getExercise(id)!.kind]}</strong><small>{lessons[lesson].title} · Exercise {step}</small></span><span>Practice</span></button>
+        })}
+      </section>
+    </Page>
+    : <main className="dashboard">
       <section className="hero">
-        <div className="hero-content"><div className="eyebrow"><BookOpen size={15}/> LEARNING PATH</div>
-          <h1>Python Foundations<span>.</span></h1>
-          <p>From your first line of code to the building blocks of Python. One small step at a time.</p>
-          <div className="hero-meta"><span><BookOpen size={17}/> 5 lessons</span><span><Clock3 size={17}/> 3–5 min per lesson</span></div>
+        <div className="hero-content"><div className="eyebrow"><BookOpen size={17}/> LEARNING PATH</div>
+          <h1>Python<br/>Foundations<span>.</span></h1>
+          <p>Learn to write Python one short exercise at a time.</p>
+          <div className="hero-meta"><span><Clock3 size={17}/> 3–5 min per lesson</span><span><BookOpen size={17}/> {completed} of 5 lessons complete</span></div>
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="art-node node-a"/><div className="art-node node-b"/><div className="art-node node-c"/><div className="art-node node-d"/>
@@ -51,142 +114,79 @@ function App() {
         </div>
       </section>
       <div className="dashboard-grid">
-        <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">Lesson map</h2><span>{completed.length} of 5 complete</span></div>
-          <ol className="route">{lessons.map((lesson, index) => {
-            const Icon = icons[lesson.icon]
-            const done = index < 2 && completed.includes(lesson.id as LessonId)
-            const current = next?.id === lesson.id
-            const available = current || done
-            const status = done ? 'Completed' : current ? 'Ready to start' : index === 1 ? 'Locked' : 'Coming soon'
-            return <li key={lesson.id} className={current ? 'current' : done ? 'done' : 'unavailable'}>
-              <span className="route-dot" aria-hidden="true">{done ? <Check size={15}/> : String(index + 1).padStart(2, '0')}</span>
-              <button className="lesson-card" disabled={!available} onClick={() => open(lesson.id as LessonId)}>
-                <span className="lesson-icon"><Icon size={23}/></span>
-                <span className="lesson-label"><strong>{lesson.title}</strong><small>{lesson.description}</small></span>
-                <span className="status">{index === 1 && !available && <LockKeyhole size={12}/ >}{status}</span>
-                {available && <ChevronRight size={18} className="card-chevron"/>}
+        <aside className="sidebar"><section className="progress-panel">
+          <div className="eyebrow"><Zap size={15}/> CURRENT TOPIC</div><h2>{next ? lessons[next].title : 'Practice your skills'}</h2>
+          <p>{next ? lessons[next].topic : 'Revisit a lesson or retry an exercise.'}</p>
+          <button className="primary continue-main" onClick={() => next ? open(next) : navigate('mistakes')}>Continue learning</button>
+          <div className="panel-rule"/><div className="progress-caption"><strong>Course progress</strong><span>{completed} / 5</span></div>
+          <progress value={completed} max={5} aria-label="Course progress"/>
+        </section></aside>
+        <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">Lesson map</h2></div>
+          <ol className="route">{(['hello', 'variables', ...upcoming] as const).map((id, index) => {
+            const Icon = icons[index]
+            const lesson = isLesson(id) ? lessons[id] : null
+            const available = isLesson(id) && unlocked(id, progress.completed)
+            const done = isLesson(id) && progress.completed.includes(id)
+            const current = next === id
+            const StatusIcon = done ? CircleCheck : available ? Play : index === 1 ? LockKeyhole : Clock3
+            return <li key={id} className={current ? 'current' : done ? 'done' : 'unavailable'}>
+              <span className="route-dot" aria-hidden="true">{done ? <Check size={16}/> : index + 1}</span>
+              <button className="lesson-card" disabled={!available} onClick={() => { if (isLesson(id)) open(id) }}>
+                <span className="lesson-icon"><Icon size={23}/></span><span className="lesson-label"><strong>{lesson?.title ?? id}</strong><small>{lesson?.topic ?? ['Work with values and text', 'Make decisions in code', 'Repeat a set of instructions'][index - 2]}</small></span>
+                <span className="status"><StatusIcon size={15}/>{done ? 'Completed' : available ? (progress.steps[id as LessonId] ? 'In progress' : 'Ready') : index === 1 ? 'Locked' : 'Coming soon'}</span>
               </button>
             </li>
           })}</ol>
+          <button className={'lesson-card challenge ' + (next === 'profile' ? 'current-challenge' : '')} disabled={!unlocked('profile', progress.completed)} onClick={() => open('profile')}>
+            <span className="lesson-icon"><Trophy size={22}/></span><span className="lesson-label"><strong>Create a player profile</strong><small>Final challenge</small></span>
+            <span className="status">{progress.completed.includes('profile') ? <><CircleCheck size={15}/> Completed</> : progress.completed.includes('variables') ? <><Play size={15}/> Ready</> : <><LockKeyhole size={15}/> Locked</>}</span>
+          </button>
         </section>
-        <aside className="sidebar"><h2>Your progress</h2><div className="progress-panel"><div className="progress-top"><div className="progress-icon"><Zap size={22}/></div><div><strong>{completed.length * reward} XP</strong><small>Total experience</small></div></div><div className="panel-rule"/><div className="progress-caption"><strong>Course completion</strong><span>{Math.round(completed.length / 5 * 100)}%</span></div><progress value={completed.length} max={5} aria-label="Course completion"/><small>{completed.length} of 5 lessons completed</small></div>
-          <div className="tip"><CornerDownRight size={21}/><div><strong>{next ? 'Up next' : 'Practice anytime'}</strong><p>{next ? next.title : 'Revisit either lesson while new topics are in development.'}</p>{next && <button className="text-button" onClick={() => open(next.id)}>Start lesson</button>}</div></div>
-        </aside>
       </div>
-      <footer><CodeXml size={16}/> Zeynalabdin Code <span>Python Foundations</span></footer>
     </main>}
   </>
 }
 
-type Feedback = { ok: boolean; text: string }
+function Page({children, back, backLabel = 'Lesson map'}: {children: ReactNode; back: () => void; backLabel?: string}) {
+  return <main className="lesson-page enter"><button className="back text-button" onClick={back}>{backLabel}</button>{children}</main>
+}
 
-function Lesson({id, finish, open}: {id: LessonId; finish: (id: LessonId) => boolean; open: (id: LessonId | null) => void}) {
-  const data = content[id]
-  const lesson = lessons[id === 'hello' ? 0 : 1]
-  const [step, setStep] = useState(0)
-  const [selected, setSelected] = useState<number | null>(null)
-  const [fill, setFill] = useState(id === 'variables' ? 'print("name")' : '')
-  const [code, setCode] = useState<string>(data.starter)
-  const [output, setOutput] = useState('')
-  const [feedback, setFeedback] = useState<Feedback | null>(null)
-  const [running, setRunning] = useState('')
-  const [earned, setEarned] = useState(false)
-  const worker = useRef<Worker | null>(null)
-  const timeout = useRef<number | undefined>(undefined)
+function Lesson({id, step, progress, move, finish, goMap, open, saveDraft}: {
+  id: LessonId; step: number; progress: Progress; move: (step: number) => void; finish: () => boolean; goMap: () => void; open: (id: LessonId) => void;
+  saveDraft: (key: ExerciseKey, draft: Draft, practice: boolean, wrong?: boolean) => void;
+}) {
+  const [earned, setEarned] = useState<boolean | null>(null)
+  const finished = useRef(false)
   const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => { heading.current?.focus() }, [step])
-  useEffect(() => () => {
-    worker.current?.terminate()
-    clearTimeout(timeout.current)
-  }, [])
-
+  useEffect(() => { heading.current?.focus({preventScroll: true}) }, [step, earned])
+  const data = lessons[id]
+  const total = data.exercises.length
+  const key = exerciseKey(id, step)
+  const exercise = data.exercises[step - 1]
+  const next = id === 'hello' ? 'variables' : id === 'variables' ? 'profile' : null
   function advance() {
-    if (step === 3) setEarned(finish(id))
-    setFeedback(null)
-    setStep(step + 1)
+    if (step < total) { move(step + 1); window.scrollTo(0, 0); return }
+    if (finished.current) return
+    finished.current = true
+    setEarned(finish())
+    window.scrollTo(0, 0)
   }
-
-  function runCode() {
-    setFeedback(null)
-    setOutput('')
-    setRunning('Loading Python…')
-    function settle(result: { passed?: boolean; output?: string; error?: string }) {
-      clearTimeout(timeout.current)
-      setRunning('')
-      setOutput([result.output?.replace(/\n$/, ''), result.error].filter(Boolean).join('\n'))
-      setFeedback(result.passed ? {ok: true, text: 'Correct! Your code passed.'} : {ok: false, text: data.codeHint})
-    }
-    function stop(message: string) {
-      worker.current?.terminate()
-      worker.current = null
-      settle({error: message})
-    }
-    try {
-      const instance = worker.current ?? new Worker(new URL('./python.worker.ts', import.meta.url), {type: 'module'})
-      worker.current = instance
-      instance.onmessage = ({data: result}) => {
-        if (result.ready) {
-          setRunning('Running…')
-          clearTimeout(timeout.current)
-          timeout.current = window.setTimeout(() => stop('Execution timed out after 4 seconds.'), 4000)
-        } else {
-          settle(result)
-          if (result.error) {
-            instance.terminate()
-            worker.current = null
-          }
-        }
-      }
-      instance.onerror = () => stop('Python could not start. Try running your code again.')
-      timeout.current = window.setTimeout(() => stop('Python took too long to load. Try again.'), 35000)
-      instance.postMessage({code, lesson: id})
-    } catch {
-      stop('Python could not start. Try running your code again.')
-    }
-  }
-
-  return <main className="lesson-page">
-    <button className="back text-button" onClick={() => open(null)}><ArrowLeft size={17}/> Lesson map</button>
-    {step === 4 ? <section className="exercise completion">
-      <div className="completion-icon"><CircleCheck size={40}/></div>
-      <h1 ref={heading} tabIndex={-1}>Lesson complete</h1><p>You finished {lesson.title}</p>
-      <div className="xp"><Zap size={17} fill="currentColor"/>{earned ? '+20 XP earned' : 'Practice complete'}</div>
-      <div className="actions">{id === 'hello' && <button className="primary" onClick={() => open('variables')}>Continue to Variables</button>}<button className={id === 'hello' ? 'secondary' : 'primary'} onClick={() => open(null)}>Back to lesson map</button></div>
+  return <Page back={goMap}>
+    {earned !== null ? <section className="exercise completion complete-motion">
+      <div className="completion-icon"><CircleCheck size={43}/></div><h1 ref={heading} tabIndex={-1}>{id === 'profile' ? 'Challenge complete' : 'Lesson complete'}</h1>
+      <p><strong>Skill learned</strong> · {data.skill}</p><div className="xp"><Zap size={18} fill="currentColor"/>{earned ? '+20 XP earned' : '0 XP · Practice complete'}</div>
+      <div className="actions">{next && <button className="primary" onClick={() => open(next)}>Next lesson</button>}<button className={next ? 'secondary' : 'primary'} onClick={goMap}>Back to lesson map</button></div>
     </section> : <>
-      <div className="lesson-heading"><div className="eyebrow"><BookOpen size={15}/> PYTHON FOUNDATIONS</div><h1>{lesson.title}</h1><div className="step-caption"><span>{['Learn', 'Quick check', 'Fill in the code', 'Write your code'][step]}</span><span>Step {step + 1} of 4</span></div><progress value={step + 1} max={4} aria-label="Lesson steps"/></div>
-      <section className="exercise">
-        {step === 0 && <>
-          <h2 ref={heading} tabIndex={-1}>{id === 'hello' ? 'Say hello with Python' : 'Store a value in a variable'}</h2><p>{data.explanation}</p>
-          <div className="code-example"><span><Terminal size={15}/> Python</span><pre>{data.example}</pre><div className="example-output"><span>Output</span><pre>{data.exampleOutput}</pre></div></div>
-          <div className="actions"><button className="primary" onClick={advance}>Start practice</button></div>
-        </>}
-        {step === 1 && <>
-          <h2 ref={heading} tabIndex={-1}>{data.question}</h2><pre className="snippet">{data.snippet}</pre>
-          <fieldset className="choices" aria-label={data.question}>{data.options.map((option, index) => <label key={option}><input type="radio" name="answer" checked={selected === index} disabled={feedback?.ok} onChange={() => {setSelected(index);setFeedback(null)}}/><code>{option}</code></label>)}</fieldset>
-          <div className="actions">{feedback?.ok ? <button className="primary" onClick={advance}>Continue</button> : <button className="primary" disabled={selected === null} onClick={() => setFeedback(selected === data.answer ? {ok:true,text:'Correct!'} : {ok:false,text:data.choiceHint})}>Check answer</button>}</div>
-        </>}
-        {step === 2 && <>
-          <h2 ref={heading} tabIndex={-1}>{data.fillPrompt}</h2>
-          <form onSubmit={event => {
-            event.preventDefault()
-            if (feedback?.ok) { advance(); return }
-            const answer = id === 'hello' ? fill.trim() : fill.trim().replace(/^print\s*\(\s*name\s*\)$/, 'print(name)')
-            setFeedback(answer === data.fillAnswer ? {ok:true,text:'Correct!'} : {ok:false,text:data.fillHint})
-          }}>
-            <div className="fill-box">{data.before && <div>{data.before.trimEnd()}</div>}<input aria-label={id === 'hello' ? 'Missing function name' : 'Corrected second line'} spellCheck={false} autoCapitalize="off" autoComplete="off" placeholder="…" value={fill} readOnly={feedback?.ok} onChange={event => {setFill(event.target.value);setFeedback(null)}}/>{data.after}</div>
-            <div className="actions"><button className="primary" disabled={!fill.trim()}>{feedback?.ok ? 'Continue' : 'Check answer'}</button></div>
-          </form>
-        </>}
-        {step === 3 && <>
-          <h2 ref={heading} tabIndex={-1}>Put it into practice</h2><p>{data.challenge}</p>
-          <div className="editor-grid"><div className="editor"><label htmlFor="python-code"><CodeXml size={16}/> Python editor</label><textarea id="python-code" value={code} disabled={!!running} spellCheck={false} autoCapitalize="off" autoComplete="off" onChange={event => {setCode(event.target.value);setFeedback(null);setOutput('')}}/></div>
-          <div className="output"><span><Terminal size={16}/> Output</span><pre aria-live="polite">{output || (running || 'Run your code to see the output.')}</pre></div></div>
-          <div className="actions"><button className="primary" disabled={!!running || !code.trim()} onClick={runCode}><Play size={16} fill="currentColor"/>{running || 'Run code'}</button>{feedback?.ok && <button className="secondary" onClick={advance}>Finish lesson</button>}</div>
-        </>}
-        {feedback && <div role="status" className={'feedback ' + (feedback.ok ? 'correct' : 'incorrect')}>{feedback.ok && <CircleCheck size={18}/>}<span>{feedback.ok ? '' : 'Try again. '}{feedback.text}</span></div>}
+      <div className="lesson-heading"><span className="eyebrow">{data.topic}</span><h1 ref={heading} tabIndex={-1}>{data.title}</h1>
+        <div className="step-caption"><span>{step ? exerciseTitle[exercise.kind] : 'Lesson introduction'}</span><span>{step ? `Exercise ${step} of ${total}` : `${total} ${total === 1 ? 'exercise' : 'exercises'}`}</span></div>
+        <progress value={Math.max(0, step - (progress.drafts[key]?.passed ? 0 : 1))} max={total} aria-label="Exercise progress"/>
+      </div>
+      {step === 0 ? <section className="exercise intro"><div><h2><Lightbulb size={23}/> {data.skill}</h2><p>{data.explanation}</p><div className="actions"><button className="primary" onClick={advance}>Start practice</button></div></div>
+        <div className="code-example"><span><Terminal size={16}/> Python</span><pre>{data.example}</pre><div className="example-output"><span>Output</span><pre>{data.output}</pre></div></div>
       </section>
+      : <Exercises key={key} exercise={exercise} draft={progress.drafts[key] ?? {}} save={(draft, wrong) => saveDraft(key, draft, false, wrong)} advance={advance} nextLabel={step === total ? 'Finish lesson' : 'Continue'}/>}
     </>}
-  </main>
+  </Page>
 }
 
 createRoot(document.getElementById('root')!).render(<App/>)
