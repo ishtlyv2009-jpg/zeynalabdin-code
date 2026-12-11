@@ -21,9 +21,11 @@ function App() {
       setProgress(latest.current)
     }
     window.addEventListener('hashchange', onRoute)
+    window.addEventListener('popstate', onRoute)
     window.addEventListener('storage', onStorage)
     return () => {
       window.removeEventListener('hashchange', onRoute)
+      window.removeEventListener('popstate', onRoute)
       window.removeEventListener('storage', onStorage)
     }
   }, [])
@@ -39,7 +41,10 @@ function App() {
   }
 
   function navigate(target: string) {
-    if (currentRoute() !== target) window.location.hash = target
+    if (currentRoute() !== target) {
+      const url = target ? '#' + target : window.location.pathname + window.location.search
+      window.history.pushState(null, '', url)
+    }
     setRoute(target)
     window.scrollTo(0, 0)
   }
