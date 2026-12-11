@@ -36,7 +36,7 @@ export function Exercises({t, exercise, draft, save, advance, nextLabel}: Props)
     {(passed || wrong) && <div role="status" className="zey-feedback">
       <Zey mood={passed ? 'happy' : 'thinking'}><p>{passed ? exercise.correct : `${exercise.hint} ${t.tryAgain}`}</p></Zey>
     </div>}
-    <div className="actions">
+    <div className="actions answer-actions">
       {passed ? <button className="primary" onClick={advance}>{nextLabel}</button>
         : <button className="primary" disabled={draft.choice === undefined} onClick={check}>{t.check}</button>}
     </div>

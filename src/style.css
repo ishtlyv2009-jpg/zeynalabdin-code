@@ -364,3 +364,84 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
 }
 .top-inner { flex-wrap: wrap }
 .header-right { min-width: 0 }
+
+/* Each stop sits on its own raised platform along the same trail. */
+.route-board { position: relative; isolation: isolate }
+.route-trail { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--toy-base); pointer-events: none }
+.route-trail path { fill: none; stroke: currentColor; stroke-width: 17px; stroke-linecap: round; vector-effect: non-scaling-stroke }
+.route-trail .route-stitches { color: var(--surface); stroke-width: 2px; stroke-dasharray: 3 9 }
+.toy-workshop .route { grid-template-columns: minmax(0, 1fr); gap: 19px; padding: 34px 0 12px }
+.toy-workshop .route::before { content: none }
+.toy-workshop .route li { width: min(79%, 388px); justify-self: center; translate: -9% 0 }
+.toy-workshop .route li:nth-child(even) { translate: 9% 0 }
+.toy-workshop .route .lesson-card {
+  position: relative;
+  grid-template-columns: 65px minmax(0, 1fr);
+  align-items: center;
+  align-content: center;
+  min-height: 92px;
+  gap: 2px 9px;
+  padding: 11px 27px 12px 12px;
+  border-radius: 21px;
+}
+.toy-workshop .route .lesson-icon { grid-row: span 2; justify-self: center; margin: 0 }
+.toy-workshop .route .status { grid-column: 2 }
+.toy-workshop .route-dot { left: auto; right: 7px; top: 7px; width: 24px; height: 24px; font-size: .8rem }
+.toy-workshop .route .challenge { margin-top: 0; border-style: dashed }
+.toy-workshop .route .current-challenge { background: var(--mint); border-color: var(--teal) }
+.stop-callout {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(100% + 3px);
+  right: 17px;
+  padding: 3px 11px;
+  border-radius: 11px 11px 3px 11px;
+  background: var(--toy-yellow);
+  color: #35280f;
+  font-size: .87rem;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #ad853b;
+}
+.toy-workshop .route .current, .toy-workshop .route .challenge-stop:has(.stop-callout) { margin-top: 19px }
+.lesson-meter { display: flex; align-items: center; gap: 11px; color: var(--muted); font-size: .88rem; font-weight: 900 }
+.lesson-meter progress { flex: 1; min-width: 0; height: 11px }
+.lesson-meter span { white-space: nowrap }
+.choices label {
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--toy-base);
+  min-height: 63px;
+}
+.choices { gap: 13px }
+.choices label:has(:checked) { box-shadow: 0 4px 0 var(--action); border-color: var(--teal) }
+.choices label:has(input:enabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--toy-base) }
+.answer-actions { padding-top: 9px }
+.answer-actions .primary { min-width: min(100%, 185px) }
+@media (max-width: 700px) {
+  .answer-actions {
+    position: sticky;
+    z-index: 2;
+    bottom: 0;
+    padding-bottom: max(5px, env(safe-area-inset-bottom));
+    background: var(--surface);
+  }
+  .toy-workshop .route li { width: 87%; translate: -6% 0 }
+  .toy-workshop .route li:nth-child(even) { translate: 6% 0 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choices label { transition: transform .12s, box-shadow .12s }
+  .completion-icon { animation: star-pop .52s ease-out both }
+  .xp-award { animation: award-pop .38s .14s ease-out both }
+  @keyframes star-pop {
+    0% { opacity: .4; transform: scale(.68) rotate(-23deg) }
+    65% { transform: scale(1.12) rotate(5deg) }
+    100% { opacity: 1; transform: scale(1) rotate(-7deg) }
+  }
+  @keyframes award-pop {
+    from { opacity: .4; transform: translateY(7px) }
+    to { opacity: 1; transform: translateY(0) }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choices label:has(input:enabled):active { transform: none }
+}

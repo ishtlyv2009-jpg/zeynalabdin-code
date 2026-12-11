@@ -82,6 +82,10 @@ function App() {
   const xp = progress.completed.length * reward
   const hasStarted = !!progress.resume || progress.completed.length > 0 || Object.values(progress.steps).some(Boolean)
 
+  const stopCallout = (id: LessonId) => (
+    <span className="stop-callout">{progress.resume === id || progress.steps[id] ? t.resumeStop : t.startStop}</span>
+  )
+
   function saveDraft(key: ExerciseKey, draft: Draft, practice: boolean, wrong = false) {
     update(state => {
       const field = practice ? 'practiceDrafts' : 'drafts'
@@ -152,6 +156,11 @@ function App() {
           <progress value={completed} max={5} aria-label={t.courseProgress}/>
         </section></aside>
         <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">{t.map}</h2><span><BookOpen size={16}/> {t.stops(completed)}</span></div>
+          <div className="route-board">
+          <svg className="route-trail" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M38 55 C38 105 62 95 62 155 S38 205 38 255 S62 305 62 355 S38 405 38 455 S62 505 62 555"/>
+            <path className="route-stitches" d="M38 55 C38 105 62 95 62 155 S38 205 38 255 S62 305 62 355 S38 405 38 455 S62 505 62 555"/>
+          </svg>
           <ol className="route">{(['hello', 'variables', ...upcoming] as const).map((id, index) => {
             const Icon = icons[index]
             const lesson = isLesson(id) ? localLesson(id, language) : null
@@ -162,6 +171,7 @@ function App() {
             return <li key={id} className={current ? 'current' : done ? 'done' : 'unavailable'}>
               <span className="route-dot" aria-hidden="true">{done ? <Star size={18} fill="currentColor"/> : available ? index + 1 : <LockKeyhole size={15}/>}</span>
               <button className="lesson-card" aria-current={current ? "step" : undefined} disabled={!available} onClick={() => { if (isLesson(id)) open(id) }}>
+                {current && isLesson(id) && stopCallout(id)}
                 <span className={`lesson-icon tool-${index}`}>
                   {toyIcons[index]
                     ? <img src={import.meta.env.BASE_URL + `workshop/${toyIcons[index]}.webp`} width={56} height={56} alt="" loading="lazy"/>
@@ -170,11 +180,12 @@ function App() {
                 <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? t.completed : current ? (progress.steps[id as LessonId] ? t.keepGoing : t.nextStop) : available ? t.ready : index === 1 ? t.locked : t.comingSoon}</span>
               </button>
             </li>
-          })}</ol>
-          <button className={'lesson-card challenge ' + (next === 'profile' ? 'current-challenge' : '')} disabled={!unlocked('profile', progress.completed)} onClick={() => open('profile')}>
+          })}
+          <li className="challenge-stop"><button className={'lesson-card challenge ' + (next === 'profile' ? 'current-challenge' : '')} disabled={!unlocked('profile', progress.completed)} onClick={() => open('profile')}>
+            {next === 'profile' && stopCallout('profile')}
             <span className="lesson-icon"><Trophy size={22}/></span><span className="lesson-label"><strong>{localLesson("profile", language).title}</strong><small>{localLesson("profile", language).topic}</small></span>
             <span className="status">{progress.completed.includes('profile') ? <><Star size={15} fill="currentColor"/> {t.completed}</> : progress.completed.includes('variables') ? <><Play size={15}/> {t.ready}</> : <><LockKeyhole size={15}/> {t.locked}</>}</span>
-          </button>
+          </button></li></ol></div>
         </section>
       </div>
     </main>}
@@ -214,12 +225,11 @@ function Lesson({language, id, step, progress, move, finish, goMap, open, saveDr
       <div className="completion-icon"><Star size={44} fill="currentColor"/></div>
       <h1 ref={heading} tabIndex={-1}>{id === 'profile' ? t.challengeComplete : t.lessonComplete}</h1>
       <Zey mood="happy"><p>{data.celebrate}</p></Zey>
-      <div className="xp"><Zap size={18} fill="currentColor"/>{earned ? t.earned(reward) : t.practiceComplete}</div>
+      <div className={earned ? "xp xp-award" : "xp"}><Zap size={18} fill="currentColor"/>{earned ? t.earned(reward) : t.practiceComplete}</div>
       <div className="actions"><button className="primary" onClick={next ? () => open(next) : goMap}>{next ? t.nextLesson : t.backMap}</button></div>
     </section> : <>
       <div className="lesson-heading"><span className="eyebrow">{data.topic}</span><h1 ref={heading} tabIndex={-1}>{data.title}</h1>
-        <div className="step-caption"><span>{exercise ? t.choose : t.tryExample}</span><span>{t.step(position + 1, stepCount)}</span></div>
-        <progress value={position + 1} max={stepCount} aria-label={t.lessonProgress}/>
+        <div className="lesson-meter"><progress value={position + 1} max={stepCount} aria-label={t.lessonProgress}/><span>{t.step(position + 1, stepCount)}</span></div>
       </div>
       {!exercise ? <section className="exercise guided-intro">
         <Zey><p>{data.explanation}</p></Zey>
