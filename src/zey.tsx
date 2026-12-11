@@ -1,4 +1,4 @@
-import type {ReactNode} from 'react'
+import {useEffect, useRef, useState, type ReactNode} from 'react'
 
 type Mood = 'neutral' | 'thinking' | 'happy'
 type StationKind = 'workshop' | 'school' | 'library' | 'press'
@@ -6,15 +6,30 @@ type StationKind = 'workshop' | 'school' | 'library' | 'press'
 const art = import.meta.env.BASE_URL + 'workshop/'
 
 export function Workshop({alt}: {alt: string}) {
+  const [greeted, setGreeted] = useState(false)
+  const greeting = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(greeting.current), [])
+
   return <div className="toy-scene">
-    <img className="workshop-art" src={art + 'taghiyev-workshop.webp'}
-      width={560} height={560} alt={alt} fetchPriority="high"/>
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcSet={art + 'taghiyev-standing.webp'}/>
+      <img className="workshop-art"
+        src={art + (greeted ? 'taghiyev-idle.webp' : 'taghiyev-greeting.webp')}
+        width={320} height={460} alt={alt} fetchPriority="high" onLoad={() => {
+          if (!greeted && greeting.current === undefined) {
+            greeting.current = window.setTimeout(() => setGreeted(true), 1400)
+          }
+        }}/>
+    </picture>
   </div>
 }
 
 function ZeyPortrait({mood}: {mood: Mood}) {
-  return <img className={`zey-portrait zey-${mood}`} src={art + `taghiyev-${mood}.webp`}
-    width={192} height={192} alt=""/>
+  const still = art + `taghiyev-${mood}.webp`
+  return <picture key={mood} className={`zey-portrait zey-${mood}`}>
+    <source media="(prefers-reduced-motion: reduce)" srcSet={still}/>
+    <img src={art + `taghiyev-${mood}-motion.webp`} width={192} height={192} alt=""/>
+  </picture>
 }
 
 export function Station({kind}: {kind: StationKind}) {

@@ -475,8 +475,79 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
   --notebook-rule: #bd8b5d45;
 }
 .toy-workshop .hero, [data-theme="dark"] .toy-workshop .hero {
+  position: relative;
+  isolation: isolate;
   background: var(--limestone);
   box-shadow: 0 6px 0 var(--toy-base);
+  min-height: clamp(380px, 54vw, 550px);
+}
+.toy-workshop .hero::before, .toy-workshop .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.toy-workshop .hero::before {
+  background: url('/workshop/baku-room-day.webp') center 66% / cover;
+}
+.toy-workshop .hero::after {
+  background: linear-gradient(90deg, #f8e4c8 0%, #f8e4c8ee 31%, #f8e4c8b0 45%, transparent 68%);
+}
+[data-theme="dark"] .toy-workshop .hero::before {
+  background-image: url('/workshop/baku-room-night.webp');
+}
+[data-theme="dark"] .toy-workshop .hero::after {
+  background: linear-gradient(90deg, #211914 0%, #211914f5 31%, #211914bb 45%, transparent 68%);
+}
+.toy-scene { align-items: end; padding: 20px 8% 0 0 }
+.toy-scene picture { width: 100%; display: block }
+.toy-scene::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(72px, 31%, 170px);
+  height: 20px;
+  bottom: 6px;
+  left: 46%;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #2e1c14a6;
+  filter: blur(8px);
+  pointer-events: none;
+}
+.toy-scene .workshop-art {
+  width: auto;
+  height: clamp(340px, 48vw, 510px);
+  max-height: none;
+  max-width: 100%;
+  margin-inline: auto;
+  object-position: bottom;
+  filter: drop-shadow(4px 5px 5px #33201262);
+}
+[data-theme="dark"] .toy-scene .workshop-art {
+  filter: brightness(.77) sepia(.15) drop-shadow(4px 5px 6px #0008);
+}
+.zey-portrait img { display: block; width: 100%; height: 100%; object-fit: contain }
+@media (max-width: 700px) {
+  .toy-workshop .hero { min-height: 0 }
+  .toy-workshop .hero::before {
+    background-color: #f8e4c8;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% clamp(224px, 64vw, 330px);
+  }
+  [data-theme="dark"] .toy-workshop .hero::before { background-color: #211914 }
+  .toy-workshop .hero::after {
+    background: linear-gradient(180deg, transparent clamp(173px, 51vw, 270px), #f8e4c8 clamp(224px, 64vw, 330px));
+  }
+  [data-theme="dark"] .toy-workshop .hero::after {
+    background: linear-gradient(180deg, transparent clamp(173px, 51vw, 270px), #211914 clamp(224px, 64vw, 330px));
+  }
+  .toy-scene { padding: 12px 0 0 }
+  .toy-scene::after { left: 50%; height: 13px; width: 27% }
+  .toy-scene .workshop-art { height: clamp(185px, 54vw, 290px) }
+  .hero-content { padding: 12px 17px 19px }
 }
 .toy-scene::before { content: none }
 .baku-date { color: var(--muted); font-weight: 800; margin-block: 4px 14px }
