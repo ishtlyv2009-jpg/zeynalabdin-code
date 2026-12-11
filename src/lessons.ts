@@ -130,6 +130,51 @@ export const lessons = {
       },
     },
   },
+  conditions: {
+    title: 'If Statements', topic: 'Make decisions in code',
+    explanation: 'At the print shop, I check the paper first. Python can check a rule too. Use if to run a line only when the rule is true.',
+    example: 'paper = 3\nif paper > 0:\n    print("Print")',
+    exampleFeedback: 'We have paper, so Python runs the line under if and shows Print.',
+    celebrate: 'You helped me give Python a rule and choose what happens next!',
+    order: [1, 2, 3, 4, 5],
+    questions: {
+      1: {
+        prompt: 'What will Python show?', code: 'paper = 2\nif paper > 0:\n    print("Print")',
+        options: ['Paper', '2', 'Print', '0', 'True', 'False'], answer: 2,
+        hint: 'We have 2 sheets. Is 2 greater than 0?',
+        correct: 'Exactly! We have paper, so Python shows Print.',
+        example: 'if 3 > 1:\n    print("Yes")', explanation: 'I use > to check if the number on the left is bigger.',
+      },
+      2: {
+        prompt: 'Which lines will show Done?', code: '',
+        options: ['if 2 < 1:\n    print("Done")', 'if 2 > 3:\n    print("Done")', 'if 1 > 1:\n    print("Done")', 'if 3 < 2:\n    print("Done")', 'if 2 > 1:\n    print("Done")', 'if 0 > 1:\n    print("Done")'], answer: 4,
+        hint: 'Find the one true rule. Read > as “greater than.”',
+        correct: 'Right! 2 is greater than 1, so Python shows Done.',
+        example: 'if 1 > 2:\n    print("Yes")\nprint("End")', explanation: 'If the rule is false, Python skips the indented line.',
+      },
+      3: {
+        prompt: 'Which rule checks for exactly 2 sheets?', code: 'paper = 2',
+        options: ['paper == 2', 'paper > 2', 'paper < 2', 'paper == 0', 'paper > 0', 'paper == 3'], answer: 0,
+        hint: 'Look for two equals signs with 2 on the right.',
+        correct: 'Yes! paper == 2 asks if paper is exactly 2.',
+        example: 'if 4 == 4:\n    print("Same")', explanation: 'I use == to ask if two values are the same.',
+      },
+      4: {
+        prompt: 'What will Python show when the box is empty?', code: 'paper = 0\nif paper > 0:\n    print("Print")\nelse:\n    print("Wait")',
+        options: ['Print', '0', 'Print Wait', 'True', 'Paper', 'Wait'], answer: 5,
+        hint: '0 is not greater than 0. Look at the line under else.',
+        correct: 'Yes! We have no paper, so else tells Python to show Wait.',
+        example: 'if 1 > 2:\n    print("Yes")\nelse:\n    print("No")', explanation: 'Use else for what should happen when the rule is false.',
+      },
+      5: {
+        prompt: 'What will Python show, in order?', code: 'paper = 2\nif paper > 0:\n    print("Print")\nelse:\n    print("Wait")\nprint("End")',
+        options: ['End', 'Print\nEnd', 'Wait\nEnd', 'Print\nWait', 'End\nPrint', 'Print'], answer: 1,
+        hint: 'The last print() is outside both paths. It always runs.',
+        correct: 'Great work! Python chooses Print, then runs the last line and shows End.',
+        example: 'if 1 == 2:\n    print("Yes")\nelse:\n    print("No")\nprint("Done")', explanation: 'A line without spaces at the start can run after either path.',
+      },
+    },
+  },
   profile: {
     title: 'Create a player profile', topic: 'Final challenge',
     explanation: 'Let’s put a name and level on a player card. Start the message with f and put each variable inside braces.',
@@ -151,7 +196,7 @@ export const lessons = {
 export type LessonId = keyof typeof lessons
 export const lessonIds = Object.keys(lessons) as LessonId[]
 export const reward = 20
-export const upcoming = ['If Statements', 'Loops']
+export const upcoming = ['Loops']
 export type ExerciseKey = `${LessonId}:${number}`
 export const exerciseKey = (id: LessonId, step: number): ExerciseKey => `${id}:${step}`
 export function isLesson(value: unknown): value is LessonId {

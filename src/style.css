@@ -445,3 +445,63 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
 @media (prefers-reduced-motion: reduce) {
   .choices label:has(input:enabled):active { transform: none }
 }
+
+/* Limestone, wood, and paper carry the workshop palette between screens. */
+:root {
+  --page: #fcf5e7;
+  --surface: #fff9eb;
+  --ink: #292521;
+  --muted: #635246;
+  --line: #d4bda2;
+  --line-bold: #9c785e;
+  --sage: #f1e4cd;
+  --toy-base: #c49a72;
+  --toy-tile: #fff0d8;
+  --toy-shadow: #51331c30;
+  --limestone: #ecd4b1;
+  --notebook-rule: #ba815551;
+}
+[data-theme="dark"] {
+  --page: #1c1816;
+  --surface: #2c241e;
+  --ink: #fff3e1;
+  --muted: #e0cbb3;
+  --line: #695444;
+  --line-bold: #a48168;
+  --sage: #3c2e25;
+  --toy-base: #76543c;
+  --toy-tile: #34281f;
+  --limestone: #4a382c;
+  --notebook-rule: #bd8b5d45;
+}
+.toy-workshop .hero, [data-theme="dark"] .toy-workshop .hero {
+  background: var(--limestone);
+  box-shadow: 0 6px 0 var(--toy-base);
+}
+.toy-scene::before { content: none }
+.toy-scene .workshop-art { border-radius: 20px; object-fit: cover }
+.baku-date { color: var(--muted); font-weight: 800; margin-block: 4px 14px }
+.route-board {
+  border-radius: 26px;
+  border: 1px solid var(--line);
+  background: repeating-linear-gradient(30deg, transparent 0 24px, var(--notebook-rule) 25px 26px),
+    repeating-linear-gradient(150deg, transparent 0 24px, var(--notebook-rule) 25px 26px), var(--limestone);
+  box-shadow: inset 0 3px 8px var(--toy-shadow);
+}
+.toy-workshop .route .lesson-icon:has(.station-art) {
+  width: 63px;
+  height: 65px;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+.lesson-icon:has(.station-art)::after { content: none }
+.station-art { width: 100%; height: 100%; filter: drop-shadow(1px 4px 2px var(--toy-shadow)) }
+.station-name { display: block; color: var(--muted); font-size: .8rem; font-weight: 900 }
+.exercise {
+  border-radius: 7px 20px 20px 7px;
+  border-inline-start: 6px solid var(--toy-base);
+  background: linear-gradient(to bottom, transparent 31px, var(--notebook-rule) 32px, transparent 33px) 0 0 / 100% 33px, var(--surface);
+  box-shadow: 0 5px 0 var(--toy-base), 0 9px 15px var(--toy-shadow);
+}
+.choices code { white-space: pre-wrap; line-height: 1.35 }

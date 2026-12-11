@@ -5,12 +5,12 @@ import {exerciseKey, isLesson, lessonIds, lessons, reward, upcoming, type Exerci
 import {readProgress, saveProgress, unlocked, key as progressKey, type Draft, type Progress} from './progress'
 import {Exercises} from './exercises'
 import {Example} from './example'
-import {Zey, Workshop} from './zey'
+import {Zey, Workshop, Station} from './zey'
 import {copy, isLanguage, languages, localLesson, localQuestion, readLanguage, saveLanguage, type Language} from './i18n'
 import './style.css'
 
 const icons = [MessageCircle, Package, Sigma, GitBranch, Repeat2]
-const toyIcons = ['speech', 'storage', null, 'branch']
+const stations = ['workshop', 'school', 'library', 'press'] as const
 const currentRoute = () => window.location.hash.slice(1)
 
 function App() {
@@ -142,7 +142,7 @@ function App() {
     : <main className="dashboard toy-workshop">
       <section className="hero">
         <div className="hero-content"><div className="eyebrow"><Compass size={19}/> {t.course}</div>
-          <h1>{t.workshop}</h1>
+          <h1>{t.workshop}</h1><p className="baku-date">{t.baku}</p>
           <div className="hero-speech"><strong>Zey</strong><p>{hasStarted && next ? t.readyNext : t.readyFirst}</p></div>
           {hasStarted && next && <p className="hero-resume">{t.upNext}: <strong>{localLesson(next, language).title}</strong></p>}
           <button className="primary hero-start" onClick={() => next ? open(next) : navigate('mistakes')}>{hasStarted ? t.continue : t.start}</button>
@@ -161,7 +161,7 @@ function App() {
             <path d="M38 55 C38 105 62 95 62 155 S38 205 38 255 S62 305 62 355 S38 405 38 455 S62 505 62 555"/>
             <path className="route-stitches" d="M38 55 C38 105 62 95 62 155 S38 205 38 255 S62 305 62 355 S38 405 38 455 S62 505 62 555"/>
           </svg>
-          <ol className="route">{(['hello', 'variables', 'numbers', ...upcoming] as const).map((id, index) => {
+          <ol className="route">{(['hello', 'variables', 'numbers', 'conditions', ...upcoming] as const).map((id, index) => {
             const Icon = icons[index]
             const lesson = isLesson(id) ? localLesson(id, language) : null
             const available = isLesson(id) && unlocked(id, progress.completed)
@@ -173,10 +173,8 @@ function App() {
               <button className="lesson-card" aria-current={current ? "step" : undefined} disabled={!available} onClick={() => { if (isLesson(id)) open(id) }}>
                 {current && isLesson(id) && stopCallout(id)}
                 <span className={`lesson-icon tool-${index}`}>
-                  {toyIcons[index]
-                    ? <img src={import.meta.env.BASE_URL + `workshop/${toyIcons[index]}.webp`} width={56} height={56} alt="" loading="lazy"/>
-                    : <Icon size={28}/>}
-                </span><span className="lesson-label"><strong>{lesson?.title ?? t.upcoming[index - 3][0]}</strong><small>{lesson?.topic ?? t.upcoming[index - 3][1]}</small></span>
+                  {stations[index] ? <Station kind={stations[index]}/> : <Icon size={28}/>}
+                </span><span className="lesson-label"><strong>{lesson?.title ?? t.upcoming[index - 4][0]}</strong>{index < 4 && <span className="station-name">{t.stations[index]}</span>}<small>{lesson?.topic ?? t.upcoming[index - 4][1]}</small></span>
                 <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? t.completed : current ? (progress.steps[id as LessonId] ? t.keepGoing : t.nextStop) : available ? t.ready : lesson ? t.locked : t.comingSoon}</span>
               </button>
             </li>
@@ -212,7 +210,7 @@ function Lesson({language, id, step, progress, move, finish, goMap, open, saveDr
   const position = order.indexOf(step) + 1
   const key = exerciseKey(id, step)
   const exercise = position ? localQuestion(key, language)! : null
-  const next = id === 'hello' ? 'variables' : id === 'variables' ? 'numbers' : id === 'numbers' && !progress.completed.includes('profile') ? 'profile' : null
+  const next = id === 'hello' ? 'variables' : id === 'variables' ? 'numbers' : id === 'numbers' ? 'conditions' : id === 'conditions' && !progress.completed.includes('profile') ? 'profile' : null
   function advance() {
     if (position < total) { move(order[position]); window.scrollTo(0, 0); return }
     if (finished.current) return

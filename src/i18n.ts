@@ -33,8 +33,8 @@ const en = {
   next: 'Next', check: 'Check', output: 'Output', run: 'Run', runHint: 'Tap Run to see what happens.',
   loading: 'Loading Python…', running: 'Running…', checking: 'Checking…',
   runError: 'Python could not run. Try again.',
-  art: 'Zey on a toy workbench with blocks, a desk lamp and a tiny screen that says Hi!',
-  upcoming: [['If Statements', 'Make decisions in code'], ['Loops', 'Repeat instructions']],
+  art: 'Zey beside a brass lamp and notebook in a stone workshop in old Baku.',
+  baku: 'Old Baku · Around 1900', stations: ['Workshop', 'School', 'Library', 'Print shop'], upcoming: [['Loops', 'Repeat instructions']],
 }
 export type Copy = typeof en
 const az: Copy = {
@@ -53,8 +53,8 @@ const az: Copy = {
   next: 'İrəli', check: 'Yoxla', output: 'Nəticə', run: 'İşə sal', runHint: 'Nə olacağını görmək üçün «İşə sal» düyməsinə toxun.',
   loading: 'Python yüklənir…', running: 'Kod işləyir…', checking: 'Yoxlanılır…',
   runError: 'Python işləmədi. Bir də yoxla.',
-  art: 'Zey oyuncaq masanın üstündədir. Yanında kublar, lampa və Hi! yazılan balaca ekran var.',
-  upcoming: [['Şərt əmrləri', 'Kodda seçim et'], ['Dövrlər', 'Əmrləri təkrarla']],
+  art: 'Zey köhnə Bakının daş emalatxanasında dəftər və mis lampanın yanındadır.',
+  baku: 'Köhnə Bakı · 1900-cü il ətrafı', stations: ['Emalatxana', 'Məktəb', 'Kitabxana', 'Mətbəə'], upcoming: [['Dövrlər', 'Əmrləri təkrarla']],
 }
 const ru: Copy = {
   language: 'Язык', light: 'Светлая', dark: 'Тёмная', practiceMistakes: 'Работа над ошибками',
@@ -72,8 +72,8 @@ const ru: Copy = {
   next: 'Дальше', check: 'Проверить', output: 'Вывод', run: 'Запустить', runHint: 'Нажми «Запустить» и посмотри, что получится.',
   loading: 'Python загружается…', running: 'Код выполняется…', checking: 'Проверяем…',
   runError: 'Python не запустился. Попробуй ещё раз.',
-  art: 'Зей на игрушечном верстаке. Рядом кубики, лампа и маленький экран с надписью Hi!',
-  upcoming: [['Условия', 'Научи код выбирать'], ['Циклы', 'Повторяй команды']],
+  art: 'Зей рядом с латунной лампой и блокнотом в каменной мастерской старого Баку.',
+  baku: 'Старый Баку · Около 1900 года', stations: ['Мастерская', 'Школа', 'Библиотека', 'Типография'], upcoming: [['Циклы', 'Повторяй команды']],
 }
 export const copy = {en, az, ru}
 
@@ -83,12 +83,14 @@ const lessonText: Record<Exclude<Language, 'en'>, Record<LessonId, LessonText>> 
     hello: ['Salam, Python!', 'print() ilə mətn göstər', 'Gəl kompüterə Hi! dedirdək.', 'print() sözləri ekranda göstərir!', 'Artıq print() ilə bir söz və ya bütöv mesaj göstərə bilərsən!'],
     variables: ['Dəyişənlər', 'Dəyərləri saxla və işlət', 'Dəyişən adı olan qutu kimidir. Ada sözünü name adlı qutuya qoyaq.', 'print(name) name-də saxlanan sözü göstərir.', 'Sözü dəyişəndə saxladın və ekranda göstərdin!'],
     numbers: ['Ədədlər və mətn', 'Ədədlər və sözlərlə işlə', 'Python ədədlərlə hesablaya bilir. Dırnaq içindəki mətnə sətir deyilir.', 'Ədədlərin cəmi 5-dir. Mətn parçaları birləşib 23 olur.', 'Ədədləri toplaya, mətnləri birləşdirə və ədədi mətnə çevirə bilirsən!'],
+    conditions: ['Şərt əmrləri', 'Kodda seçim et', 'Mətbəədə əvvəlcə kağızı yoxlayıram. Python da şərti yoxlaya bilir. Bunun üçün if yaz.', 'Kağızımız var, buna görə Python if altındakı sətri işlədib Print göstərir.', 'Python-a şərti yoxlamağı və nə edəcəyini seçməyi öyrətdin!'],
     profile: ['Oyunçu kartı yarat', 'Son sınaq', 'Oyunçu kartına ad və səviyyə yazaq. Mesajı f ilə başlat və dəyişənləri fiqurlu mötərizələrə qoy.', 'Fiqurlu mötərizələr heyvanın adını və yaşını mesaja qoyur.', 'İki dəyişənlə oyunçu kartı düzəldə bilərsən!'],
   },
   ru: {
     hello: ['Привет, Python!', 'Покажи текст с print()', 'Давай попросим компьютер сказать Hi!', 'Команда print() показывает слова на экране!', 'Теперь ты умеешь показывать слово или целое сообщение с помощью print()!'],
     variables: ['Переменные', 'Сохраняй и используй значения', 'Переменная — как коробка с именем. Положим слово Ada в коробку name.', 'Команда print(name) показывает слово из переменной name.', 'Ты сохранил слово в переменной и показал его на экране!'],
     numbers: ['Числа и строки', 'Работай с числами и словами', 'Python умеет считать. Текст в кавычках называется строкой.', 'Числа складываются в 5, а строки соединяются в 23.', 'Ты умеешь складывать числа, соединять строки и превращать число в текст!'],
+    conditions: ['Условия', 'Научи код выбирать', 'В типографии я сначала проверяю, есть ли бумага. Python тоже умеет проверять условие. Для этого есть if.', 'Бумага есть, поэтому Python выполняет строку под if и показывает Print.', 'Ты помог мне научить Python проверять условие и выбирать, что делать дальше!'],
     profile: ['Создай карточку игрока', 'Последнее испытание', 'Запишем имя и уровень на карточку игрока. Начни сообщение с f и поставь переменные в фигурные скобки.', 'Фигурные скобки вставляют в сообщение имя и возраст питомца.', 'Ты умеешь делать карточку игрока с двумя переменными!'],
   },
 }
@@ -100,7 +102,7 @@ export function localLesson(id: LessonId, language: Language) {
 }
 
 type QuestionText = readonly [explanation: string, prompt: string, hint: string, correct: string]
-type ActiveQuestion = 'hello:7' | 'hello:8' | 'hello:9' | 'variables:1' | 'variables:2' | 'variables:3' | 'variables:4' | `numbers:${1 | 2 | 3 | 4 | 5}` | 'profile:1'
+type ActiveQuestion = 'hello:7' | 'hello:8' | 'hello:9' | 'variables:1' | 'variables:2' | 'variables:3' | 'variables:4' | `numbers:${1 | 2 | 3 | 4 | 5}` | `conditions:${1 | 2 | 3 | 4 | 5}` | 'profile:1'
 const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, QuestionText>> = {
   az: {
     'hello:7': ['print() dırnaq işarələri arasındakı sözləri göstərir.', 'Ekranda nə görəcəksən?', 'Dırnaq işarələri arasındakı sözə bax. İşarələr ekranda görünmür.', 'Düzdür! print() Cat sözünü dırnaq işarələri olmadan göstərir.'],
@@ -115,6 +117,11 @@ const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, Quest
     'numbers:3': ['Mətn sətirləri üçün + onları birləşdirir.', 'Ekranda nə görəcəksən?', 'Sözləri verilən sırada birləşdir. Python boşluq artırmır.', 'Düzdür! İki sətir birləşib ToyBox olur.'],
     'numbers:4': ['Mətn sətirini ədədə vuranda mətn təkrarlanır.', 'Ekranda nə görəcəksən?', 'Ha sözünü üç dəfə yan-yana yaz.', 'Düzdür! Python Ha sözünü boşluqsuz üç dəfə təkrarlayır.'],
     'numbers:5': ['Ədədi başqa mətnlə birləşdirməzdən əvvəl str() ilə mətnə çevir.', 'Hansı sətir Level 3 göstərir?', '3-ü mətnə çevirmək üçün str(level) yaz. Level sözündən sonra boşluq saxla.', 'Əla! str(level) 3-ü mətnə çevirir. Python onu "Level " ilə birləşdirə bilir.'],
+    'conditions:1': ['Soldakı ədədin daha böyük olub-olmadığını yoxlamaq üçün > yazıram.', 'Python nə göstərəcək?', '2 vərəqimiz var. 2, 0-dan böyükdür?', 'Düzdür! Kağız var, Python Print göstərir.'],
+    'conditions:2': ['Şərt ödənməsə, Python içəri çəkilmiş sətri keçəcək.', 'Hansı sətirlər Done göstərəcək?', 'Doğru şərti tap. > «böyükdür» deməkdir.', 'Düzdür! 2, 1-dən böyükdür, buna görə Python Done göstərir.'],
+    'conditions:3': ['İki dəyərin eyni olub-olmadığını yoxlamaq üçün == yazıram.', 'Hansı şərt düz 2 vərəq olduğunu yoxlayır?', 'Sağında 2 olan iki bərabərlik işarəsini axtar.', 'Düzdür! paper == 2 kağızın sayının düz 2 olub-olmadığını yoxlayır.'],
+    'conditions:4': ['Şərt ödənməyəndə nə edəcəyini else altında yaz.', 'Qutu boş olanda Python nə göstərəcək?', '0, 0-dan böyük deyil. else altındakı sətrə bax.', 'Düzdür! Kağız yoxdur, buna görə else Python-a Wait göstərməyi deyir.'],
+    'conditions:5': ['Əvvəlində boşluq olmayan sətir hər iki yoldan sonra işləyə bilər.', 'Python hansı sözləri hansı sırayla göstərəcək?', 'Son print() hər iki yoldan kənardadır. O həmişə işləyir.', 'Əla! Python Print seçir, sonra son sətri işlədib End göstərir.'],
     'profile:1': ['f ilə başlayan mesajda fiqurlu mötərizələr dəyişənin dəyərini göstərir.', 'Oyunçu kartında nə görünəcək?', 'Mötərizələrin yerinə dəyərlər gəlir. İki nöqtə və boşluq qalır.', 'Düzdür! Zey və 3 görünür. Aralarında iki nöqtə qalır.'],
   },
   ru: {
@@ -130,6 +137,11 @@ const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, Quest
     'numbers:3': ['Между строками + соединяет текст.', 'Что появится на экране?', 'Соедини слова по порядку. Python не добавляет пробел.', 'Точно! Две строки соединяются в ToyBox.'],
     'numbers:4': ['Если умножить строку на число, текст повторится.', 'Что появится на экране?', 'Напиши Ha три раза подряд.', 'Верно! Python повторяет Ha три раза без пробелов.'],
     'numbers:5': ['Команда str() превращает число в текст, чтобы его можно было соединить с другой строкой.', 'Какая строка покажет Level 3?', 'Напиши str(level), чтобы превратить 3 в текст. Сохрани пробел после Level.', 'Отлично! str(level) превращает 3 в текст, и Python соединяет его с "Level ".'],
+    'conditions:1': ['Я ставлю >, чтобы проверить, больше ли число слева.', 'Что покажет Python?', 'У нас 2 листа. 2 больше 0?', 'Верно! Бумага есть, и Python покажет Print.'],
+    'conditions:2': ['Если условие неверно, Python пропускает строку с отступом.', 'Какие строки покажут Done?', 'Найди верное условие. Знак > читается «больше».', 'Верно! 2 больше 1, поэтому Python покажет Done.'],
+    'conditions:3': ['Я пишу ==, когда хочу проверить, равны ли два значения.', 'Как проверить, что листов ровно 2?', 'Найди два знака равенства, а справа от них число 2.', 'Верно! paper == 2 проверяет, равно ли число листов двум.'],
+    'conditions:4': ['После else напиши, что делать, если условие неверно.', 'Что покажет Python, когда коробка пуста?', '0 не больше 0. Посмотри на строку под else.', 'Верно! Бумаги нет, поэтому срабатывает else и появляется Wait.'],
+    'conditions:5': ['Строка без отступа может выполниться после любой из двух веток.', 'Что покажет Python и в каком порядке?', 'Последний print() стоит вне обеих веток. Он срабатывает всегда.', 'Отлично! Python показывает Print, а затем доходит до последней строки и показывает End.'],
     'profile:1': ['Если сообщение начинается с f, фигурные скобки подставляют значение переменной.', 'Что покажет карточка игрока?', 'Вместо скобок появятся значения. Двоеточие и пробел останутся.', 'Верно! Появятся Zey и 3, а между ними останется двоеточие.'],
   },
 }

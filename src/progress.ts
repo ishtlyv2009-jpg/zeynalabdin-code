@@ -58,5 +58,5 @@ export function saveProgress(state: Progress) {
 }
 
 export function unlocked(id: LessonId, completed: LessonId[]) {
-  return completed.includes(id) || id === 'hello' || completed.includes(id === 'variables' ? 'hello' : 'variables')
+  return completed.includes(id) || id === 'hello' || completed.includes(id === 'variables' ? 'hello' : id === 'conditions' ? 'numbers' : 'variables')
 }
