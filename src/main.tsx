@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {createRoot} from 'react-dom/client'
-import {BookOpen, Braces, Check, CircleCheck, Clock3, CodeXml, GitBranch, Lightbulb, LockKeyhole, Play, Repeat2, RotateCcw, Sigma, Terminal, Trophy, Zap} from 'lucide-react'
+import {BookOpen, Braces, Check, CircleCheck, Clock3, CodeXml, GitBranch, Lightbulb, LockKeyhole, Play, Repeat2, RotateCcw, Sigma, Terminal, Trophy, Zap, Compass} from 'lucide-react'
 import {exerciseKey, exerciseTitle, getExercise, isLesson, lessonIds, lessons, reward, upcoming, type ExerciseKey, type Lesson, type LessonId} from './lessons'
 import {readProgress, saveProgress, unlocked, key as progressKey, type Draft, type Progress} from './progress'
 import {Exercises} from './exercises'
@@ -114,32 +114,32 @@ function App() {
       <section className="exercise mistake-list">
         {progress.mistakes.length === 0 ? <p className="empty"><CircleCheck size={23}/> No mistakes to practice yet.</p> : progress.mistakes.map(id => {
           const [lesson, step] = id.split(':') as [LessonId, string]
-          return <button className="review-item" key={id} onClick={() => navigate('mistakes/' + id)}><RotateCcw size={20}/><span><strong>{exerciseTitle[getExercise(id)!.kind]}</strong><small>{lessons[lesson].title} · Exercise {step}</small></span><span>Practice</span></button>
+          return <button className="review-item" key={id} onClick={() => navigate('mistakes/' + id)}><RotateCcw size={20}/><span><strong>{exerciseTitle[getExercise(id)!.kind]}</strong><small>{lessons[lesson].title} · {getExercise(id)?.kind === 'message' ? 'Python practice' : 'Exercise ' + step}</small></span><span>Practice</span></button>
         })}
       </section>
     </Page>
-    : <main className="dashboard">
+    : <main className="dashboard adventure">
       <section className="hero">
-        <div className="hero-content"><div className="eyebrow"><BookOpen size={17}/> LEARNING PATH</div>
+        <div className="hero-content"><div className="eyebrow"><Compass size={19}/> ZEY’S PYTHON ADVENTURE</div>
           <h1>Python<br/>Foundations<span>.</span></h1>
-          <p>Learn to write Python one short exercise at a time.</p>
+          <p>Travel with Zey and make the computer do new things.</p>
           <div className="hero-meta"><span><Clock3 size={17}/> 3–5 min per lesson</span><span><BookOpen size={17}/> {completed} of 5 lessons complete</span></div>
         </div>
         <div className="hero-art" aria-hidden="true">
           <div className="art-node node-a"/><div className="art-node node-b"/><div className="art-node node-c"/><div className="art-node node-d"/>
           <div className="trace trace-a"/><div className="trace trace-b"/><div className="trace trace-c"/>
-          <div className="chip"><Terminal size={65} strokeWidth={1.6}/></div>
+          <div className="chip"><Zey><span className="hero-zey-message">Ready, explorer?</span></Zey></div>
         </div>
       </section>
       <div className="dashboard-grid">
         <aside className="sidebar"><section className="progress-panel">
-          <div className="eyebrow"><Zap size={15}/> CURRENT TOPIC</div><h2>{next ? lessons[next].title : 'Practice your skills'}</h2>
+          <div className="eyebrow"><Zap size={15}/> YOUR NEXT STOP</div><h2>{next ? lessons[next].title : 'Practice your skills'}</h2>
           <p>{next ? lessons[next].topic : 'Revisit a lesson or retry an exercise.'}</p>
           <button className="primary continue-main" onClick={() => next ? open(next) : navigate('mistakes')}>Continue learning</button>
           <div className="panel-rule"/><div className="progress-caption"><strong>Course progress</strong><span>{completed} / 5</span></div>
           <progress value={completed} max={5} aria-label="Course progress"/>
         </section></aside>
-        <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">Lesson map</h2></div>
+        <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">Zey’s route</h2></div>
           <ol className="route">{(['hello', 'variables', ...upcoming] as const).map((id, index) => {
             const Icon = icons[index]
             const lesson = isLesson(id) ? lessons[id] : null
@@ -178,8 +178,10 @@ function Lesson({id, step, progress, move, finish, goMap, open, saveDraft}: {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus({preventScroll: true}) }, [step, earned])
   const data: Lesson = lessons[id]
+  const kidGuide = data.guide?.afterExample
   const order = data.guide?.order ?? data.exercises.map((_, index) => index + 1)
   const total = order.length
+  const stepCount = total + (kidGuide ? 1 : 2)
   const position = order.indexOf(step) + 1
   const key = exerciseKey(id, step)
   const exercise = position ? getExercise(key)! : null
@@ -194,23 +196,22 @@ function Lesson({id, step, progress, move, finish, goMap, open, saveDraft}: {
   return <Page back={goMap}>
     {earned !== null ? <section className="exercise completion complete-motion">
       <div className="completion-icon"><CircleCheck size={43}/></div><h1 ref={heading} tabIndex={-1}>{id === 'profile' ? 'Challenge complete' : 'Lesson complete'}</h1>
-      {data.guide && <><progress className="completion-progress" value={total + 2} max={total + 2} aria-label="Lesson progress"/><Zey mood="happy"><p>{data.guide.complete}</p></Zey></>}
-      <p><strong>Skill learned</strong> · {data.skill}</p><div className="xp"><Zap size={18} fill="currentColor"/>{earned ? '+20 XP earned' : '0 XP · Practice complete'}</div>
+      {data.guide && <><progress className="completion-progress" value={stepCount} max={stepCount} aria-label="Lesson progress"/><Zey mood="happy"><p>{data.guide.complete}</p></Zey></>}
+      {!kidGuide && <p><strong>Skill learned</strong> · {data.skill}</p>}<div className="xp"><Zap size={18} fill="currentColor"/>{earned ? '+20 XP earned' : '0 XP · Practice complete'}</div>
       <div className="actions">{next && <button className="primary" onClick={() => open(next)}>Next lesson</button>}<button className={next ? 'secondary' : 'primary'} onClick={goMap}>Back to lesson map</button></div>
     </section> : <>
       <div className="lesson-heading"><span className="eyebrow">{data.topic}</span><h1 ref={heading} tabIndex={-1}>{data.title}</h1>
-        <div className="step-caption"><span>{exercise ? exerciseTitle[exercise.kind] : 'Lesson introduction'}</span><span>{data.guide ? `Step ${position + 1} of ${total + 2}` : position ? `Exercise ${position} of ${total}` : `${total} ${total === 1 ? 'exercise' : 'exercises'}`}</span></div>
-        <progress value={data.guide ? position + 1 : Math.max(0, position - (progress.drafts[key]?.passed ? 0 : 1))} max={data.guide ? total + 2 : total} aria-label="Lesson progress"/>
+        <div className="step-caption"><span>{exercise ? exerciseTitle[exercise.kind] : 'Lesson introduction'}</span><span>{data.guide ? `Step ${position + 1} of ${stepCount}` : position ? `Exercise ${position} of ${total}` : `${total} ${total === 1 ? 'exercise' : 'exercises'}`}</span></div>
+        <progress value={data.guide ? position + 1 : Math.max(0, position - (progress.drafts[key]?.passed ? 0 : 1))} max={data.guide ? stepCount : total} aria-label="Lesson progress"/>
       </div>
       {!exercise && data.guide ? <section className="exercise guided-intro">
         <Zey><p>{data.explanation}</p></Zey>
-        <Example code={data.example} expected={data.output}/>
-        <div className="actions"><button className="primary" onClick={advance}>Continue</button></div>
+        <Example code={data.example} feedback={kidGuide ?? data.output} onNext={advance}/>
       </section>
       : !exercise ? <section className="exercise intro"><div><h2><Lightbulb size={23}/> {data.skill}</h2><p>{data.explanation}</p><div className="actions"><button className="primary" onClick={advance}>Start practice</button></div></div>
         <div className="code-example"><span><Terminal size={16}/> Python</span><pre>{data.example}</pre><div className="example-output"><span>Output</span><pre>{data.output}</pre></div></div>
       </section>
-      : <Exercises key={key} exercise={exercise} draft={progress.drafts[key] ?? {}} save={(draft, wrong) => saveDraft(key, draft, false, wrong)} advance={advance} nextLabel={!data.guide && position === total ? 'Finish lesson' : 'Continue'}/>}
+      : <Exercises key={key} exercise={exercise} draft={progress.drafts[key] ?? {}} save={(draft, wrong) => saveDraft(key, draft, false, wrong)} advance={advance} nextLabel={kidGuide ? 'Next' : !data.guide && position === total ? 'Finish lesson' : 'Continue'}/>}
     </>}
   </Page>
 }

@@ -30,7 +30,10 @@ export function readProgress(): Progress {
     state.completed = lessonIds.filter(id => completed.includes(id) || (Array.isArray(old) && old.includes(id)))
     for (const [id, step] of Object.entries(object(saved.steps))) {
       if (!isLesson(id) || typeof step !== 'number' || !Number.isInteger(step) || step < 0) continue
-      if (id === 'hello' && step >= 1 && step <= 3) state.steps[id] = step === 1 ? 5 : 6
+      if (id === 'hello' && step >= 1 && step <= 6) {
+        // Keep prior exercises available for review; resume at the matching new activity.
+        state.steps[id] = step === 1 || step === 5 ? 7 : step === 4 ? 9 : 8
+      }
       else if (step <= lessons[id].exercises.length || getExercise(`${id}:${step}`)) state.steps[id] = step
     }
     for (const field of ['drafts', 'practiceDrafts'] as const) {

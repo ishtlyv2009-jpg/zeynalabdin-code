@@ -268,3 +268,65 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 }
   .zey { gap: 9px }
   .work-code .zey-feedback, .work-code .guided-next { grid-column: 1 }
 }
+
+/* Zey's route and the first adventure use the same light and dark palettes. */
+.adventure {
+  --stop-radius: 24px;
+  --path-color: #159784;
+}
+[data-theme="dark"] .adventure { --path-color: #76dec9 }
+.adventure .hero { min-height: 235px; border-radius: 30px }
+.adventure .hero-content { max-width: 670px }
+.adventure .hero-art .chip {
+  width: 215px;
+  height: 105px;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  padding: 10px;
+}
+.hero-zey-message { color: #eefcf7; font-size: 17px; font-weight: 800 }
+.adventure .progress-panel { border-radius: var(--stop-radius); background: var(--active-surface) }
+.adventure .continue-main { min-height: 55px; border-radius: 14px; font-size: 17px }
+.adventure .route { gap: 14px; padding-left: 56px }
+.adventure .route::before { border-left: 3px dashed var(--path-color); left: 19px }
+.adventure .route li::before { border-top: 2px solid var(--path-color); width: 20px }
+.adventure .route-dot {
+  left: -55px;
+  width: 38px;
+  height: 38px;
+  border-width: 2px;
+  font: 800 16px Manrope, system-ui, sans-serif;
+}
+.adventure .lesson-card {
+  min-height: 91px;
+  border-radius: var(--stop-radius);
+  padding: 13px 17px;
+}
+.adventure .current .lesson-card { border: 2px solid var(--path-color) }
+.adventure .lesson-icon { width: 54px; height: 54px; border-radius: 17px }
+.adventure .lesson-icon svg { width: 29px; height: 29px }
+.adventure .lesson-label strong { font-size: 19px }
+.guided-intro, .kids-exercise { border-radius: 23px }
+.guided-intro .zey-line p { font-size: 1.22rem; font-weight: 700 }
+.guided-intro .primary, .kids-exercise .primary { min-height: 54px; min-width: 132px; font-size: 1.05rem; border-radius: 13px }
+.guided-intro pre, .kids-exercise pre, .kids-exercise code { font-size: 1.13rem }
+.kids-exercise .choices { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+.kids-exercise .choices label { min-height: 62px; border-radius: 13px; gap: 12px; padding: 12px }
+.kids-exercise .choices input { width: 22px; height: 22px; flex: 0 0 auto }
+.kids-exercise .choices code { font-weight: 700 }
+.message-code { flex-wrap: nowrap; gap: 0; margin-bottom: 11px }
+.message-code input { width: min(18ch, 53%); min-width: 0; min-height: 50px; font-size: 1.05rem }
+.kids-exercise .zey-feedback, .guided-intro .zey-feedback { border-radius: 14px }
+.completion .zey + .xp { margin-top: 15px }
+@media (max-width: 600px) {
+  .adventure .hero-content { padding-right: 20px }
+  .adventure .hero-art { left: 52%; opacity: .24 }
+  .adventure .route { padding-left: 39px }
+  .adventure .route::before { left: 15px }
+  .adventure .route li::before { width: 10px; left: -10px }
+  .adventure .route-dot { left: -39px; width: 31px; height: 31px; font-size: 14px }
+  .adventure .lesson-card { grid-template-columns: 44px minmax(0, 1fr); padding: 10px; gap: 6px 9px }
+  .adventure .lesson-icon { width: 44px; height: 44px; border-radius: 13px }
+  .adventure .lesson-icon svg { width: 25px; height: 25px }
+  .adventure .lesson-label strong { font-size: 17px }
+  .guided-intro .primary, .kids-exercise .primary { width: 100% }
+}

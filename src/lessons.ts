@@ -1,20 +1,33 @@
-type Guidance = { hints: readonly [string, string]; zey?: { correct: string } }
+type Guidance = { hints: readonly [string, string]; zey?: { correct: string; simple?: boolean } }
 type Predict = Guidance & { kind: 'predict'; prompt: string; code: string; options: string[]; answer: number; explanations: string[] }
 type Build = Guidance & { kind: 'build'; prompt: string; lines: string[]; order: number[]; error: string }
 type Code = Guidance & { kind: 'fix' | 'write'; prompt: string; starter: string; rule: Rule }
 type Fill = Guidance & { kind: 'fill'; prompt: string; suffix: string; answer: string; error: string }
-export type Exercise = Predict | Build | Code | Fill
-export type Rule = 'hello' | 'hello-fix' | 'variables' | 'variables-fix' | 'profile'
-export type Lesson = { title: string; topic: string; skill: string; explanation: string; example: string; output: string; exercises: Exercise[]; guide?: { exercises: Record<number, Exercise>; order: number[]; complete: string } }
+type Message = Guidance & { kind: 'message'; prompt: string; starter: string; rule: Rule }
+export type Exercise = Predict | Build | Code | Fill | Message
+export type Rule = 'hello' | 'hello-fix' | 'print-dog' | 'print-zey' | 'variables' | 'variables-fix' | 'profile'
+export type Lesson = { title: string; topic: string; skill: string; explanation: string; example: string; output: string; exercises: Exercise[]; guide?: { exercises: Record<number, Exercise>; order: number[]; complete: string; afterExample?: string } }
 
 export const lessons = {
   hello: {
     title: 'Hello, Python!', topic: 'Output with print()', skill: 'Display text with print()',
-    explanation: 'In Python, print() shows text on the screen. Put the text inside quotes.',
+    explanation: 'Let’s make the computer say Hi!',
     guide: {
-      order: [5, 6, 4],
-      complete: 'You just wrote your first Python command!',
+      order: [7, 8, 9],
+      afterExample: 'print() shows words on the screen.',
+      complete: 'You made the computer show your own message!',
       exercises: {
+        7: {kind: 'predict', prompt: 'What will you see?', code: 'print("Cat")',
+          options: ['Cat', 'Dog'], answer: 0,
+          explanations: ['', 'Look at the word between the quotes. Try again!'],
+          hints: ['Look at the word between the quotes.', 'print("Hi!") shows Hi!'],
+          zey: {simple: true, correct: 'You got it! The word in the quotes is Cat.'}},
+        8: {kind: 'message', prompt: 'Change Cat to Dog. Then tap Run.', starter: 'Cat', rule: 'print-dog',
+          hints: ['Look at the word between the quotes.', 'Type Dog between the quotes.'],
+          zey: {simple: true, correct: 'You changed the word to Dog. That’s what the computer showed!'}},
+        9: {kind: 'message', prompt: 'Make the computer say Hello, Zey!', starter: '', rule: 'print-zey',
+          hints: ['Look at the words between the quotes.', 'Type Hello, Zey! between the quotes.'],
+          zey: {simple: true, correct: 'You made the computer show your own message!'}},
         5: {kind: 'predict', prompt: 'What will print("Hi, Zey!") show?', code: 'print("Hi, Zey!")',
           options: ['"Hi, Zey!"', 'Hi, Zey!', 'print("Hi, Zey!")'], answer: 1,
           explanations: ['The quotes mark the text. Try the same words without the quotes.', '', 'Look inside the parentheses. Try choosing just the text that print() displays.'],
@@ -29,7 +42,7 @@ export const lessons = {
           zey: {correct: 'You got it! Your code displayed Hello, Zeynalabdin!'}},
       },
     },
-    example: 'print("Hello!")', output: 'Hello!',
+    example: 'print("Hi!")', output: 'Hi!',
     exercises: [
       { kind: 'predict', prompt: 'What will this line display?', code: 'print("Hello!")', options: ['"Hello!"', 'Hello!', 'print'], answer: 1,
         explanations: ['Quotation marks mark the start and end of the string. They are missing from the output.', '', 'print is the function name. The text inside its parentheses is the value it displays.'],
@@ -74,7 +87,7 @@ export const lessons = {
 export type LessonId = keyof typeof lessons
 export const lessonIds = Object.keys(lessons) as LessonId[]
 export const reward = 20
-export const exerciseTitle = { predict: 'Predict the output', fix: 'Fix the bug', fill: 'Fill in the blank', build: 'Build the code', write: 'Write your code' }
+export const exerciseTitle = { predict: 'Predict the output', fix: 'Fix the bug', fill: 'Fill in the blank', message: 'Make it speak', build: 'Build the code', write: 'Write your code' }
 export const upcoming = ['Numbers & Strings', 'If Statements', 'Loops']
 export type ExerciseKey = `${LessonId}:${number}`
 export const exerciseKey = (id: LessonId, step: number): ExerciseKey => `${id}:${step}`

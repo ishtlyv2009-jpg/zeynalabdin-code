@@ -1,26 +1,35 @@
 import {useEffect, useRef, useState} from 'react'
 import {Play, Terminal} from 'lucide-react'
 import {runPython, type Running} from './python'
+import {Zey} from './zey'
 
-export function Example({code, expected}: {code: string; expected: string}) {
-  const [output, setOutput] = useState(expected)
+export function Example({code, feedback, onNext}: {code: string; feedback: string; onNext: () => void}) {
+  const [output, setOutput] = useState('')
+  const [error, setError] = useState('')
   const [running, setRunning] = useState<Running | ''>('')
   const pending = useRef<(() => void) | null>(null)
   useEffect(() => () => {pending.current?.()}, [])
 
-  function tryExample() {
+  function runExample() {
     if (pending.current) return
+    setError('')
     pending.current = () => {}
     const cancel = runPython(code, undefined, setRunning, result => {
       pending.current = null
       setRunning('')
-      setOutput(result.error ?? result.output?.trimEnd() ?? '')
+      setError(result.error ?? '')
+      setOutput(result.output?.trimEnd() ?? '')
     })
     if (pending.current) pending.current = cancel
   }
 
-  return <div className="code-example"><span><Terminal size={16}/> Python</span><pre>{code}</pre>
-    <div className="example-output"><span>Output</span><pre aria-live="polite">{running || output}</pre></div>
-    <div className="actions"><button className="secondary" onClick={tryExample} disabled={!!running}><Play size={16}/> Try it</button></div>
-  </div>
+  return <>
+    <div className="code-example"><span><Terminal size={16}/> Python</span><pre>{code}</pre>
+      <div className="example-output"><span>Output</span><pre aria-live="polite">{running || error || output || 'Tap Run to see what happens.'}</pre></div>
+    </div>
+    {output && <div className="zey-feedback" role="status"><Zey mood="happy"><p>{feedback}</p></Zey></div>}
+    <div className="actions"><button className="primary" onClick={output ? onNext : runExample} disabled={!!running}>
+      {output ? 'Next' : <><Play size={18}/> Run</>}
+    </button></div>
+  </>
 }

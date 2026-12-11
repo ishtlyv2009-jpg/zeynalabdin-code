@@ -31,6 +31,8 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
   const lines = draft.lines ?? []
   const hints = draft.hints ?? 0
   const passed = !!draft.passed
+  const isMessage = exercise.kind === 'message'
+  const message = isMessage ? draft.fill ?? exercise.starter : ''
   const coach = exercise.zey
   const failure = result?.error ? 'Check the error in Output, then try again.' : feedback
   const canCheck = exercise.kind === 'predict' ? draft.choice !== undefined
@@ -48,13 +50,15 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
   }
 
   function execute(grade: boolean) {
-    if (pending.current || !isCode || !code.trim()) return
+    if (pending.current || (isMessage ? !message.trim() : !isCode || !code.trim())) return
     if (document.activeElement instanceof HTMLTextAreaElement) document.activeElement.blur()
     setFeedback('')
     setResult(null)
     // Set the guard before the Worker can report a synchronous startup failure.
     pending.current = () => {}
-    const cancel = runPython(code, grade ? exercise.rule : undefined, setRunning, answer => {
+    const source = isMessage ? `print(${JSON.stringify(message)})` : code
+    const rule = (isCode || isMessage) && grade ? exercise.rule : undefined
+    const cancel = runPython(source, rule, setRunning, answer => {
       pending.current = null
       setRunning('')
       setResult(answer)
@@ -70,7 +74,7 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
     if (exercise.kind === 'build') check(exercise.order.length === lines.length && exercise.order.every((line, i) => line === lines[i]) ? '' : exercise.error)
   }
 
-  return <section className={'exercise exercise-work ' + (isCode ? 'work-code' : '') + (coach ? ' coached' : '')}>
+  return <section className={'exercise exercise-work ' + (isCode ? 'work-code' : '') + (coach ? ' coached' : '') + (coach?.simple ? ' kids-exercise' : '')}>
     <div className="exercise-brief">{coach ? <Zey><h2>{exercise.prompt}</h2></Zey> : <h2>{exercise.prompt}</h2>}
       {isCode && <Hints hints={exercise.hints} count={hints} reveal={() => save({...draft, hints: hints + 1})} disabled={!!running || passed}/>}
     </div>
@@ -89,6 +93,20 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
         onChange={event => edit({fill: event.target.value})}/>
       <code>{exercise.suffix}</code>
     </form>}
+    {isMessage && <>
+      <form className="fill-code message-code" onSubmit={event => {event.preventDefault(); if (!passed) execute(true)}}>
+        <code>print("</code>
+        <input aria-label="Words to show" value={message} placeholder="___" readOnly={!!running || passed}
+          spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off"
+          onFocus={event => event.currentTarget.select()}
+          onChange={event => edit({fill: event.target.value})}/>
+        <code>")</code>
+      </form>
+      <div className="output message-output"><span><Terminal size={17}/> Output</span>
+        <pre aria-live="polite">{running || result?.error || result?.output?.trimEnd() || 'Your words will show here.'}</pre>
+      </div>
+      {!passed && <div className="actions"><button className="primary" disabled={!!running || !message.trim()} onClick={() => execute(true)}><Play size={18}/> Run</button></div>}
+    </>}
     {exercise.kind === 'build' && <div className="builder">
       <section aria-label="Your program" className="line-group program"><h3>Your program</h3>
         <ol>{lines.map(line => <li key={line}><button disabled={passed} onClick={() => edit({lines: lines.filter(item => item !== line)})} aria-label={`Remove ${exercise.lines[line]}`}><code>{exercise.lines[line]}</code><span aria-hidden="true">−</span></button></li>)}</ol>
@@ -116,7 +134,7 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
       </div>
       <div className="output"><span><Terminal size={17}/> Output</span><pre aria-live="polite">{running || (result ? [result.output?.replace(/\n$/, ''), result.error].filter(Boolean).join('\n') || 'Program finished without output.' : 'Run your code to see the output.')}</pre></div>
     </div>}
-    {!isCode && !(coach && passed) && <div className="actions">
+    {!isCode && !isMessage && !(coach && passed) && <div className="actions">
       {passed ? <button className="primary" onClick={advance}>{nextLabel}</button>
         : <button className="primary" disabled={!canCheck} onClick={checkSelection}>{coach ? 'Check' : 'Check answer'}</button>}
     </div>}
@@ -127,7 +145,7 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
     {!coach && (passed || feedback || result?.error) && <div role="status" className={'feedback ' + (passed && !result?.error ? 'correct' : 'incorrect')}>
       {passed && !result?.error ? <><CircleCheck size={20}/> Correct!</> : <span>{result?.error ? 'Review the error in Output and try again.' : feedback}</span>}
     </div>}
-    {!isCode && <Hints hints={exercise.hints} count={hints} reveal={() => save({...draft, hints: hints + 1})} disabled={passed}/>}
+    {!isCode && !coach?.simple && <Hints hints={exercise.hints} count={hints} reveal={() => save({...draft, hints: hints + 1})} disabled={passed}/>}
   </section>
 }
 

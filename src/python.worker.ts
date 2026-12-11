@@ -52,6 +52,10 @@ if rule in ("hello", "hello-fix"):
     expected = "Hello, Zeynalabdin!" if rule == "hello" else "Hello!"
     if result != expected:
         feedback = f'The program should display exactly {expected!r} on one line. Check the punctuation, spaces and output.'
+elif rule == "print-dog" and result != "Dog":
+    feedback = "Look at the word between the quotes. Change it to Dog and try again!"
+elif rule == "print-zey" and result != "Hello, Zey!":
+    feedback = "Type Hello, Zey! between the quotes. Check the comma, space and exclamation mark, then try again!"
 elif rule in ("variables", "variables-fix", "profile"):
     if not isinstance(name, str) or not name.strip():
         feedback = 'Assign non-empty text to a variable named name.'
