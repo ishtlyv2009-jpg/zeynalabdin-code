@@ -188,10 +188,8 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
 .completion .xp { margin-inline: auto }
 .completion .actions { justify-content: center }
 @media (prefers-reduced-motion: no-preference) {
-  .enter { animation: arrive .16s ease-out both }
-  .complete-motion { animation: prize .23s ease-out both }
+  .enter:not(:has(.zey-portrait)) { animation: arrive .16s ease-out both }
   @keyframes arrive { from { opacity: .65; transform: translateY(4px) } }
-  @keyframes prize { from { opacity: .7; transform: scale(.98) } }
 }
 @media (max-width: 700px) {
   .top-inner, .dashboard, .lesson-page { padding-inline: 16px }
@@ -501,7 +499,6 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
   background: linear-gradient(90deg, #211914 0%, #211914f5 31%, #211914bb 45%, transparent 68%);
 }
 .toy-scene { align-items: end; padding: 20px 8% 0 0 }
-.toy-scene picture { width: 100%; display: block }
 .toy-scene::after {
   content: "";
   position: absolute;
@@ -528,7 +525,6 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
 [data-theme="dark"] .toy-scene .workshop-art {
   filter: brightness(.77) sepia(.15) drop-shadow(4px 5px 6px #0008);
 }
-.zey-portrait img { display: block; width: 100%; height: 100%; object-fit: contain }
 @media (max-width: 700px) {
   .toy-workshop .hero { min-height: 0 }
   .toy-workshop .hero::before {

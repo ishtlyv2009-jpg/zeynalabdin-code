@@ -221,7 +221,7 @@ function Lesson({language, id, step, progress, move, finish, goMap, open, saveDr
     window.scrollTo(0, 0)
   }
   return <Page back={goMap} backLabel={t.lessonMap}>
-    {earned !== null ? <section className="exercise completion complete-motion">
+    {earned !== null ? <section className="exercise completion">
       <div className="completion-icon"><Star size={44} fill="currentColor"/></div>
       <h1 ref={heading} tabIndex={-1}>{id === 'profile' ? t.challengeComplete : t.lessonComplete}</h1>
       <Zey mood="happy"><p>{data.celebrate}</p></Zey>
