@@ -9,6 +9,7 @@ import {Zey, Workshop} from './zey'
 import './style.css'
 
 const icons = [MessageCircle, Package, Sigma, GitBranch, Repeat2]
+const toyIcons = ['speech', 'storage', null, 'branch']
 const currentRoute = () => window.location.hash.slice(1)
 
 function App() {
@@ -119,7 +120,7 @@ function App() {
         })}
       </section>
     </Page>
-    : <main className="dashboard adventure">
+    : <main className="dashboard toy-workshop">
       <section className="hero">
         <div className="hero-content"><div className="eyebrow"><Compass size={19}/> PYTHON FOUNDATIONS</div>
           <h1>Zey’s workshop</h1>
@@ -146,7 +147,11 @@ function App() {
             return <li key={id} className={current ? 'current' : done ? 'done' : 'unavailable'}>
               <span className="route-dot" aria-hidden="true">{done ? <Star size={18} fill="currentColor"/> : available ? index + 1 : <LockKeyhole size={15}/>}</span>
               <button className="lesson-card" aria-current={current ? "step" : undefined} disabled={!available} onClick={() => { if (isLesson(id)) open(id) }}>
-                <span className={`lesson-icon tool-${index}`}><Icon size={28}/></span><span className="lesson-label"><strong>{lesson?.title ?? id}</strong><small>{lesson?.topic ?? ['Work with values and text', 'Make decisions in code', 'Repeat a set of instructions'][index - 2]}</small></span>
+                <span className={`lesson-icon tool-${index}`}>
+                  {toyIcons[index]
+                    ? <img src={import.meta.env.BASE_URL + `workshop/${toyIcons[index]}.webp`} width={56} height={56} alt="" loading="lazy"/>
+                    : <Icon size={28}/>}
+                </span><span className="lesson-label"><strong>{lesson?.title ?? id}</strong><small>{lesson?.topic ?? ['Work with values and text', 'Make decisions in code', 'Repeat a set of instructions'][index - 2]}</small></span>
                 <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? 'Completed' : current ? (progress.steps[id as LessonId] ? 'Keep going' : 'Next stop') : available ? 'Ready' : index === 1 ? 'Locked' : 'Coming soon'}</span>
               </button>
             </li>

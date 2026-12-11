@@ -218,3 +218,118 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
   .zey-robot { width: 49px; height: 58px; flex-basis: 49px }
   .builder { grid-template-columns: 1fr }
 }
+
+/* Rounded, stacked toy parts frame the flat reading surfaces in the lessons. */
+:root {
+  --toy-base: #b6c8bf;
+  --toy-tile: #f9f3fd;
+  --toy-mint: #9ce1cd;
+  --toy-lilac: #d6b9f0;
+  --toy-yellow: #f5ce70;
+  --toy-shadow: #173c3525;
+  --button-edge: #064b40;
+}
+[data-theme="dark"] {
+  --toy-base: #454854;
+  --toy-tile: #2c2837;
+  --toy-mint: #80cdb5;
+  --toy-lilac: #bda4da;
+  --toy-yellow: #e8bb66;
+  --toy-shadow: #0006;
+  --button-edge: #042e28;
+}
+.toy-workshop .hero {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  background: #e7f4ed;
+  border: 0;
+  border-radius: 30px;
+  box-shadow: 0 6px 0 #c1dfd2;
+}
+[data-theme="dark"] .toy-workshop .hero { background: #252737; box-shadow: 0 6px 0 #151721 }
+.toy-scene { position: relative; isolation: isolate; align-self: stretch; display: grid; align-items: center; min-width: 0 }
+.toy-scene::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 10% 4% 8%;
+  border-radius: 50%;
+  background: #c9e8ef;
+  filter: blur(36px);
+}
+[data-theme="dark"] .toy-scene::before { inset: 17% 2% 13% 23%; background: #a86e3755; filter: blur(30px) }
+.toy-scene .workshop-art { width: 100%; height: auto; max-height: 450px; padding: 0; object-fit: contain; align-self: center; filter: drop-shadow(0 10px 12px var(--toy-shadow)) }
+[data-theme="dark"] .toy-scene .workshop-art { filter: brightness(.85) saturate(.91) drop-shadow(0 12px 14px #0008) }
+.hero-speech { border: 0; box-shadow: 0 3px 0 var(--toy-shadow) }
+.primary { box-shadow: 0 5px 0 var(--button-edge); margin-bottom: 5px }
+.primary:not(:disabled):active { transform: translateY(4px); box-shadow: 0 1px 0 var(--button-edge) }
+.primary:disabled { box-shadow: none }
+@media (prefers-reduced-motion: no-preference) {
+  .primary { transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease }
+}
+@media (prefers-reduced-motion: reduce) {
+  .primary:not(:disabled):active { transform: none }
+}
+
+.toy-workshop .route { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 14px; padding: 9px 0 14px }
+.toy-workshop .route::before { inset: 20px 6% 22px; width: auto; border: 2px dashed var(--line-bold); border-radius: 24px; transform: skewY(-4deg); pointer-events: none }
+.toy-workshop .route li { margin: 0; isolation: isolate }
+.toy-workshop .route-dot { left: 8px; top: 8px; transform: none; z-index: 2; width: 28px; height: 28px; border: 0; box-shadow: 0 2px 0 var(--toy-shadow) }
+.toy-workshop .route .lesson-card {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-content: start;
+  justify-items: start;
+  gap: 3px;
+  padding: 11px 11px 13px;
+  background: var(--toy-tile);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-shadow: 0 6px 0 var(--toy-base), 0 12px 17px var(--toy-shadow);
+}
+.toy-workshop .route .current .lesson-card { background: var(--mint); border-color: var(--teal); box-shadow: 0 6px 0 var(--action), 0 12px 17px var(--toy-shadow) }
+.toy-workshop .route .lesson-card:not(:disabled):hover { border-color: var(--teal) }
+.toy-workshop .lesson-icon {
+  display: grid;
+  grid-row: auto;
+  justify-self: center;
+  width: 51px;
+  height: 46px;
+  margin: 2px 0 8px;
+  color: #203531;
+  border: 0;
+  border-radius: 13px;
+  background: var(--toy-mint);
+  box-shadow: inset 2px 3px 0 #fff6, 1px 5px 0 #63988c, 4px 8px 9px var(--toy-shadow);
+  transform: rotate(-7deg) skewY(3deg);
+}
+.toy-workshop .tool-1, .toy-workshop .tool-4 { background: var(--toy-lilac); box-shadow: inset 2px 3px 0 #fff6, 1px 5px 0 #9a7aad, 4px 8px 9px var(--toy-shadow) }
+.toy-workshop .tool-2, .toy-workshop .challenge .lesson-icon { background: var(--toy-yellow); box-shadow: inset 2px 3px 0 #fff6, 1px 5px 0 #ab873c, 4px 8px 9px var(--toy-shadow) }
+.toy-workshop .status { grid-column: 1; white-space: normal }
+.toy-workshop .challenge { display: flex; align-items: center }
+.toy-workshop .challenge .lesson-icon { margin-block: 2px 5px }
+@media (max-width: 850px) { .toy-workshop .route { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+@media (max-width: 700px) {
+  .toy-workshop .hero { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .toy-scene { grid-row: 1 }
+  .toy-scene .workshop-art { max-height: 290px }
+}
+@media (max-width: 360px) {
+  .toy-workshop .route .lesson-card { padding-inline: 8px }
+  .toy-workshop .route-dot { left: 5px }
+}
+[data-theme="dark"] .toy-scene::before { inset: 17% 19% 13% 1%; background: #eb9e5b49 }
+.toy-workshop .lesson-icon:has(img) {
+  height: 61px;
+  width: 63px;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  margin: 0 0 4px;
+}
+.toy-workshop .lesson-icon:has(img)::after { content: none }
+.toy-workshop .lesson-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
