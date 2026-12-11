@@ -127,7 +127,7 @@ function App() {
           <button className="primary hero-start" onClick={() => next ? open(next) : navigate('mistakes')}>{hasStarted ? 'Continue learning' : 'Start learning'}</button>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <div className="hero-orbit"/>
+          <div className="hero-orbit"/><div className="hero-code">print("Hi!")</div>
           <Star className="hero-star" size={42} fill="currentColor"/>
           <Sparkles className="hero-sparks" size={39}/>
           <div className="hero-robot"><ZeyRobot mood="happy"/></div>
@@ -140,7 +140,7 @@ function App() {
           <div className="panel-rule"/><div className="progress-caption"><strong>Course progress</strong><span>{completed} / 5</span></div>
           <progress value={completed} max={5} aria-label="Course progress"/>
         </section></aside>
-        <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">Zey’s route</h2><span><BookOpen size={16}/> 5 stops</span></div>
+        <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">Zey’s route</h2><span><BookOpen size={16}/> {completed} of 5 stops</span></div>
           <ol className="route">{(['hello', 'variables', ...upcoming] as const).map((id, index) => {
             const Icon = icons[index]
             const lesson = isLesson(id) ? lessons[id] : null
@@ -150,9 +150,9 @@ function App() {
             const StatusIcon = done ? Star : available ? Play : LockKeyhole
             return <li key={id} className={current ? 'current' : done ? 'done' : 'unavailable'}>
               <span className="route-dot" aria-hidden="true">{done ? <Star size={18} fill="currentColor"/> : available ? index + 1 : <LockKeyhole size={15}/>}</span>
-              <button className="lesson-card" disabled={!available} onClick={() => { if (isLesson(id)) open(id) }}>
+              <button className="lesson-card" aria-current={current ? "step" : undefined} disabled={!available} onClick={() => { if (isLesson(id)) open(id) }}>
                 <span className="lesson-icon"><Icon size={23}/></span><span className="lesson-label"><strong>{lesson?.title ?? id}</strong><small>{lesson?.topic ?? ['Work with values and text', 'Make decisions in code', 'Repeat a set of instructions'][index - 2]}</small></span>
-                <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? 'Completed' : available ? (progress.steps[id as LessonId] ? 'In progress' : 'Ready') : index === 1 ? 'Locked' : 'Coming soon'}</span>
+                <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? 'Completed' : current ? (progress.steps[id as LessonId] ? 'Keep going' : 'Next stop') : available ? 'Ready' : index === 1 ? 'Locked' : 'Coming soon'}</span>
               </button>
             </li>
           })}</ol>

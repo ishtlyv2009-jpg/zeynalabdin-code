@@ -22,7 +22,7 @@ export const lessons = {
           explanations: ['', 'Look at the word between the quotes. Try again!'],
           hints: ['Look at the word between the quotes.', 'print("Hi!") shows Hi!'],
           zey: {correct: 'You got it! The word in the quotes is Cat.'}},
-        8: {kind: 'message', prompt: 'Change Cat to Dog. Then tap Try it.', starter: 'Cat', rule: 'print-dog',
+        8: {kind: 'message', prompt: 'Change Cat to Dog. Then tap Run.', starter: 'Cat', rule: 'print-dog',
           hints: ['Look at the word between the quotes.', 'Type Dog between the quotes.'],
           zey: {correct: 'You changed the word to Dog. That’s what the computer showed!'}},
         9: {kind: 'message', prompt: 'Make the computer say Hello, Zey!', starter: '', rule: 'print-zey',

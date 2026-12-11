@@ -104,7 +104,7 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
       <div className="output message-output"><span><Terminal size={17}/> Output</span>
         <pre aria-live="polite">{running || result?.error || result?.output?.trimEnd() || 'Your words will show here.'}</pre>
       </div>
-      {!passed && <div className="actions" ref={actions}><button className="primary" disabled={!!running || !message.trim()} onClick={execute}><Play size={18}/> Try it</button></div>}
+      {!passed && <div className="actions" ref={actions}><button className="primary" disabled={!!running || !message.trim()} onClick={execute}><Play size={18}/> Run</button></div>}
     </>}
     {exercise.kind === 'build' && <div className="builder">
       <section aria-label="Your program" className="line-group program"><h3>Your program</h3>
@@ -127,7 +127,7 @@ export function Exercises({exercise, draft, save, advance, nextLabel}: Props) {
           }}/>
       </div>
       {!passed && <div className="actions code-actions" ref={actions}>
-        <button className="primary" disabled={!!running || !code.trim()} onClick={execute}><Play size={18}/> Try it</button>
+        <button className="primary" disabled={!!running || !code.trim()} onClick={execute}><Play size={18}/> Run</button>
       </div>}
       <div className="output"><span><Terminal size={17}/> Output</span><pre aria-live="polite">{running || (result ? [result.output?.replace(/\n$/, ''), result.error].filter(Boolean).join('\n') || 'Program finished without output.' : 'Run your code to see the output.')}</pre></div>
     </div>}
