@@ -333,3 +333,21 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
   height: 100%;
   object-fit: contain;
 }
+
+.question-prompt { margin-top: 18px }
+.choice-letter {
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  min-height: 30px;
+  border: 1px solid var(--line-bold);
+  border-radius: 8px;
+  color: var(--teal);
+  background: var(--sage);
+  font-weight: 900;
+}
+.choices label { gap: 8px }
+.choices code { font-size: .96rem }
+@media (max-width: 440px) {
+  .choices { grid-template-columns: 1fr }
+}

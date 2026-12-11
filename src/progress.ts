@@ -1,6 +1,6 @@
 import {getExercise, isLesson, lessonIds, lessons, type ExerciseKey, type LessonId} from './lessons'
 
-export type Draft = { code?: string; fill?: string; choice?: number; lines?: number[]; hints?: number; passed?: boolean }
+export type Draft = { choice?: number; passed?: boolean }
 export type Progress = {
   completed: LessonId[]
   steps: Partial<Record<LessonId, number>>
@@ -10,7 +10,7 @@ export type Progress = {
   resume: LessonId | null
 }
 
-export const key = 'zeynalabdin-code-progress-v2'
+export const key = 'zeynalabdin-code-progress-v3'
 const legacyKey = 'zeynalabdin-code-progress'
 const empty = (): Progress => ({completed: [], steps: {}, drafts: {}, practiceDrafts: {}, mistakes: [], resume: null})
 const object = (value: unknown): Record<string, unknown> =>
@@ -25,7 +25,8 @@ export function readProgress(): Progress {
   const state = empty()
   try {
     const old = read(legacyKey)
-    const saved = object(read(key))
+    const current = read(key)
+    const saved = object(current ?? read('zeynalabdin-code-progress-v2'))
     const completed = Array.isArray(saved.completed) ? saved.completed : []
     state.completed = lessonIds.filter(id => completed.includes(id) || (Array.isArray(old) && old.includes(id)))
     for (const [id, step] of Object.entries(object(saved.steps))) {
@@ -34,24 +35,16 @@ export function readProgress(): Progress {
         // Keep prior exercises available for review; resume at the matching new activity.
         state.steps[id] = step === 1 || step === 5 ? 7 : step === 4 ? 9 : 8
       }
-      else if (step <= lessons[id].exercises.length || getExercise(`${id}:${step}`)) state.steps[id] = step
+      else if (step === 0 || lessons[id].order.includes(step)) state.steps[id] = step
     }
-    for (const field of ['drafts', 'practiceDrafts'] as const) {
+    // Older drafts refer to a different answer set. Preserve their lesson position and XP.
+    if (current) for (const field of ['drafts', 'practiceDrafts'] as const) {
       for (const [id, entry] of Object.entries(object(saved[field]))) {
         const exercise = getExercise(id)
-        if (!exercise) continue
         const draft = object(entry)
-        const sanitized: Draft = {}
-        if (typeof draft.code === 'string') sanitized.code = draft.code
-        if (typeof draft.fill === 'string') sanitized.fill = draft.fill
-        if (typeof draft.choice === 'number') sanitized.choice = draft.choice
-        if (exercise.kind === 'build' && Array.isArray(draft.lines)) {
-          const length = exercise.lines.length
-          sanitized.lines = [...new Set(draft.lines.filter(line => Number.isInteger(line) && line >= 0 && line < length))]
-        }
-        if (draft.hints === 1 || draft.hints === 2) sanitized.hints = draft.hints
-        if (draft.passed === true) sanitized.passed = true
-        state[field][id as ExerciseKey] = sanitized
+        const choice = draft.choice
+        if (!exercise || typeof choice !== 'number' || !Number.isInteger(choice) || choice < 0 || choice >= exercise.options.length) continue
+        state[field][id as ExerciseKey] = {choice, passed: draft.passed === true && choice === exercise.answer}
       }
     }
     if (Array.isArray(saved.mistakes)) state.mistakes = [...new Set(saved.mistakes.filter((id): id is ExerciseKey => typeof id === 'string' && !!getExercise(id)))]

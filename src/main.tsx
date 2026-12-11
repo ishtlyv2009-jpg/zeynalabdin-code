@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {createRoot} from 'react-dom/client'
 import {BookOpen, CodeXml, GitBranch, LockKeyhole, MessageCircle, Package, Play, Repeat2, RotateCcw, Sigma, Star, Trophy, Zap, Compass} from 'lucide-react'
-import {exerciseKey, exerciseTitle, getExercise, isLesson, lessonIds, lessons, reward, upcoming, type ExerciseKey, type Lesson, type LessonId} from './lessons'
+import {exerciseKey, getExercise, isLesson, lessonIds, lessons, reward, upcoming, type ExerciseKey, type Lesson, type LessonId} from './lessons'
 import {readProgress, saveProgress, unlocked, key as progressKey, type Draft, type Progress} from './progress'
 import {Exercises} from './exercises'
 import {Example} from './example'
@@ -107,7 +107,7 @@ function App() {
         return earned
       }}/>
     : practiceKey && practiceExercise ? <Page back={() => navigate('mistakes')} backLabel="Practice mistakes" key={practiceKey}>
-      <div className="lesson-heading"><span className="eyebrow">{lessons[practiceKey.split(':')[0] as LessonId].title}</span><h1>{exerciseTitle[practiceExercise.kind]}</h1></div>
+      <div className="lesson-heading"><span className="eyebrow">{lessons[practiceKey.split(':')[0] as LessonId].title}</span><h1>Try again</h1></div>
       <Exercises exercise={practiceExercise} draft={progress.practiceDrafts[practiceKey] ?? {}} save={(draft, wrong) => saveDraft(practiceKey, draft, true, wrong)}
         advance={() => {saveDraft(practiceKey, {}, true); navigate('mistakes')}} nextLabel="Back to practice"/>
     </Page>
@@ -116,7 +116,8 @@ function App() {
       <section className="exercise mistake-list">
         {progress.mistakes.length === 0 ? <Zey><p>No mistakes to try again yet.</p></Zey> : progress.mistakes.map(id => {
           const [lesson, step] = id.split(':') as [LessonId, string]
-          return <button className="review-item" key={id} onClick={() => navigate('mistakes/' + id)}><RotateCcw size={20}/><span><strong>{exerciseTitle[getExercise(id)!.kind]}</strong><small>{lessons[lesson].title} · {getExercise(id)?.kind === 'message' ? 'Python practice' : 'Exercise ' + step}</small></span><span>Practice</span></button>
+          const position = lessons[lesson].order.indexOf(Number(step)) + 1
+          return <button className="review-item" key={id} onClick={() => navigate('mistakes/' + id)}><RotateCcw size={20}/><span><strong>{getExercise(id)!.prompt}</strong><small>{lessons[lesson].title} · {position ? 'Question ' + position : 'Review'}</small></span><span>Practice</span></button>
         })}
       </section>
     </Page>
@@ -179,7 +180,7 @@ function Lesson({id, step, progress, move, finish, goMap, open, saveDraft}: {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus({preventScroll: true}) }, [step, earned])
   const data: Lesson = lessons[id]
-  const order = data.guide?.order ?? data.exercises.map((_, index) => index + 1)
+  const order = data.order
   const total = order.length
   const stepCount = total + 1
   const position = order.indexOf(step) + 1
@@ -197,17 +198,17 @@ function Lesson({id, step, progress, move, finish, goMap, open, saveDraft}: {
     {earned !== null ? <section className="exercise completion complete-motion">
       <div className="completion-icon"><Star size={44} fill="currentColor"/></div>
       <h1 ref={heading} tabIndex={-1}>{id === 'profile' ? 'Challenge complete!' : 'Lesson complete!'}</h1>
-      <Zey mood="happy"><p>{data.guide?.complete ?? data.celebrate}</p></Zey>
+      <Zey mood="happy"><p>{data.celebrate}</p></Zey>
       <div className="xp"><Zap size={18} fill="currentColor"/>{earned ? '+20 XP earned' : '0 XP · Practice complete'}</div>
       <div className="actions"><button className="primary" onClick={next ? () => open(next) : goMap}>{next ? 'Next lesson' : 'Back to map'}</button></div>
     </section> : <>
       <div className="lesson-heading"><span className="eyebrow">{data.topic}</span><h1 ref={heading} tabIndex={-1}>{data.title}</h1>
-        <div className="step-caption"><span>{exercise ? exerciseTitle[exercise.kind] : 'Try an example'}</span><span>{`Step ${position + 1} of ${stepCount}`}</span></div>
+        <div className="step-caption"><span>{exercise ? 'Choose an answer' : 'Try an example'}</span><span>{`Step ${position + 1} of ${stepCount}`}</span></div>
         <progress value={position + 1} max={stepCount} aria-label="Lesson progress"/>
       </div>
       {!exercise ? <section className="exercise guided-intro">
         <Zey><p>{data.explanation}</p></Zey>
-        <Example code={data.example} feedback={data.guide?.afterExample ?? data.exampleFeedback ?? data.output} onNext={advance}/>
+        <Example code={data.example} feedback={data.exampleFeedback} onNext={advance}/>
       </section>
       : <Exercises key={key} exercise={exercise} draft={progress.drafts[key] ?? {}} save={(draft, wrong) => saveDraft(key, draft, false, wrong)} advance={advance} nextLabel="Next"/>}
     </>}
