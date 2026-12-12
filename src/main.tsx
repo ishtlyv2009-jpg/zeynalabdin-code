@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {createRoot} from 'react-dom/client'
-import {BookOpen, CodeXml, GitBranch, LockKeyhole, MessageCircle, Package, Play, Repeat2, RotateCcw, Sigma, Star, Trophy, Zap, Compass} from 'lucide-react'
+import {BookOpen, GitBranch, LockKeyhole, MessageCircle, Package, Play, Repeat2, RotateCcw, Sigma, Star, Trophy, Zap, Compass} from 'lucide-react'
 import {course, exerciseKey, isLesson, lessonIds, lessons, reward, type ExerciseKey, type LessonId} from './lessons'
 import {readProgress, saveProgress, prerequisite, unlocked, key as progressKey, type Draft, type Progress} from './progress'
 import {Exercises} from './exercises'
@@ -98,7 +98,7 @@ function App() {
 
   return <>
     <header className="top"><div className="top-inner">
-      <a className="brand" href="#" onClick={event => {event.preventDefault(); navigate('')}}><span className="brand-icon"><CodeXml size={24}/></span><span>Zeynalabdin <b>Code</b></span></a>
+      <a className="brand" href="#" onClick={event => {event.preventDefault(); navigate('')}}><img className="brand-icon" src={import.meta.env.BASE_URL + 'workshop/zey-snow-leopard-portrait.webp'} width={37} height={37} alt=""/><span>Zeynalabdin <b>Code</b></span></a>
       <div className="header-right"><select className="language-select" aria-label={t.language} value={language} onChange={event => {
         const value = event.target.value
         if (!isLanguage(value)) return
