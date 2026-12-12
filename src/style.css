@@ -12,7 +12,6 @@
   --line-bold: #888c74;
   --teal: #086c5c;
   --action: #086f60;
-  --action-hover: #055b4e;
   --mint: #dbefe2;
   --sage: #e9efdf;
   --yellow: #f9e4a3;
@@ -39,7 +38,6 @@
   --line-bold: #859783;
   --teal: #8bdec6;
   --action: #096f60;
-  --action-hover: #087a69;
   --mint: #243e33;
   --sage: #2a3429;
   --yellow: #40341e;
@@ -77,7 +75,7 @@ svg { flex-shrink: 0 }
 .theme-toggle, .nav-practice { min-height: 44px; color: var(--ink); font-weight: 800; font-size: .92rem }
 .theme-toggle { display: flex; align-items: center; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface) }
 .theme-toggle span { padding: 4px 5px }
-.theme-toggle .selected, .nav-practice b { background: var(--mint); color: var(--teal); border-radius: 6px }
+.theme-toggle .selected, .nav-practice b { background: var(--yellow); color: var(--amber); border-radius: 6px }
 .nav-practice b { padding-inline: 5px }
 .nav-practice:hover { text-decoration: underline }
 .xp { width: fit-content; white-space: nowrap; background: var(--yellow); color: var(--amber); font-weight: 900; border-radius: 10px; padding: 6px 9px; border: 1px solid var(--amber) }
@@ -107,11 +105,11 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 8px }
 .route::before { content: ""; position: absolute; top: 36px; bottom: 36px; left: 16px; border-left: 2px dashed var(--line-bold) }
 .route li { position: relative; margin-block: 5px; min-width: 0 }
 .route-dot { position: absolute; left: -46px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; display: grid; place-items: center; border: 1.5px solid var(--line-bold); border-radius: 50%; background: var(--surface); color: var(--muted); font-weight: 900 }
-.current .route-dot { color: #fff; background: var(--action); border-color: var(--action) }
+.current .route-dot { color: #33240e; background: var(--toy-yellow); border-color: var(--amber) }
 .done .route-dot { background: var(--yellow); color: var(--amber); border-color: var(--amber) }
 .lesson-card { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 76px; padding: 9px 12px; text-align: left; color: var(--ink); background: transparent; border: 1.5px solid transparent; border-bottom-color: var(--line); border-radius: 10px 10px 4px 4px }
-.lesson-card:not(:disabled):hover { border-color: var(--teal); background: var(--sage) }
-.current .lesson-card, .current-challenge { border-color: var(--teal); background: var(--mint); border-radius: 13px }
+.lesson-card:not(:disabled):hover { border-color: var(--amber); background: var(--sage) }
+.current .lesson-card, .current-challenge { border-color: var(--amber); background: var(--yellow); border-radius: 13px }
 .lesson-label { flex: 1; min-width: 0 }
 .lesson-label strong, .lesson-label small { display: block; overflow-wrap: anywhere }
 .lesson-label strong { font-size: 1.14rem; font-weight: 900 }
@@ -122,7 +120,7 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 8px }
 .lesson-icon.tool-2, .challenge .lesson-icon { background: var(--yellow) }
 .lesson-icon.tool-3 { background: var(--pink) }
 .status { display: flex; align-items: center; gap: 5px; color: var(--muted); font-size: .88rem; font-weight: 900; white-space: nowrap }
-.current .status { color: var(--teal) }
+.current .status { color: var(--amber) }
 .done .status { color: var(--amber) }
 .challenge { margin-top: 13px; border: 1.5px dashed var(--line-bold); border-radius: 13px }
 
@@ -134,10 +132,10 @@ progress::-moz-progress-bar { background: var(--action); border-radius: 8px }
 .exercise { min-width: 0; padding: clamp(14px, 3.2vw, 25px); border-radius: 17px; border: 1.5px solid var(--line); background: var(--surface) }
 .actions { margin-top: 14px; flex-wrap: wrap }
 .primary, .text-button { min-height: 47px; display: inline-flex; align-items: center; gap: 7px; justify-content: center; font-size: 1.05rem; font-weight: 900 }
-.primary { min-height: 53px; min-width: 127px; padding: 8px 18px; border: 2px solid transparent; border-radius: 13px; color: #fff; background: var(--action) }
-.primary:not(:disabled):hover { background: var(--action-hover) }
+.primary { min-height: 53px; min-width: 127px; padding: 8px 18px; border: 2px solid transparent; border-radius: 13px; color: #33240e; background: var(--toy-yellow) }
+.primary:not(:disabled):hover { border-color: var(--button-edge) }
 .primary:disabled { color: var(--muted); background: var(--sage); border-color: var(--line) }
-.text-button { padding: 3px 0; border: 0; background: transparent; color: var(--teal) }
+.text-button { padding: 3px 0; border: 0; background: transparent; color: var(--amber) }
 .text-button:hover { text-decoration: underline }
 .zey { display: flex; align-items: center; gap: 13px; min-width: 0 }
 .zey-portrait { width: 90px; height: 90px; flex: 0 0 90px; object-fit: contain }
@@ -157,9 +155,9 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
 .snippet { margin-top: 12px }
 .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 127px), 1fr)); gap: 9px; margin: 11px 0 0; padding: 0; border: 0; min-width: 0 }
 .choices label { min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 62px; border: 2px solid var(--line); border-radius: 12px; padding: 9px 11px; cursor: pointer }
-.choices label:has(:checked) { background: var(--mint); border-color: var(--teal) }
-.choices label:focus-within { outline: 2px solid var(--teal); outline-offset: 2px }
-.choices input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: var(--action) }
+.choices label:has(:checked) { background: var(--yellow); border-color: var(--amber) }
+.choices label:focus-within { outline: 2px solid var(--amber); outline-offset: 2px }
+.choices input { width: 22px; height: 22px; margin: 0; flex-shrink: 0; accent-color: #966015 }
 .choices code { overflow-wrap: anywhere; font-weight: 800 }
 .fill-code { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 11px }
 .message-code { flex-wrap: nowrap; margin: 0 }
@@ -225,7 +223,7 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
   --toy-lilac: #d6b9f0;
   --toy-yellow: #f5ce70;
   --toy-shadow: #173c3525;
-  --button-edge: #064b40;
+  --button-edge: #996518;
 }
 [data-theme="dark"] {
   --toy-base: #454854;
@@ -234,7 +232,7 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
   --toy-lilac: #bda4da;
   --toy-yellow: #e8bb66;
   --toy-shadow: #0006;
-  --button-edge: #042e28;
+  --button-edge: #80571d;
 }
 .toy-workshop .hero {
   grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
@@ -285,8 +283,8 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
   border-radius: 17px;
   box-shadow: 0 6px 0 var(--toy-base), 0 12px 17px var(--toy-shadow);
 }
-.toy-workshop .route .current .lesson-card { background: var(--mint); border-color: var(--teal); box-shadow: 0 6px 0 var(--action), 0 12px 17px var(--toy-shadow) }
-.toy-workshop .route .lesson-card:not(:disabled):hover { border-color: var(--teal) }
+.toy-workshop .route .current .lesson-card { background: var(--yellow); border-color: var(--amber); box-shadow: 0 6px 0 var(--button-edge), 0 12px 17px var(--toy-shadow) }
+.toy-workshop .route .lesson-card:not(:disabled):hover { border-color: var(--amber) }
 .toy-workshop .lesson-icon {
   display: grid;
   grid-row: auto;
@@ -340,8 +338,8 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
   min-height: 30px;
   border: 1px solid var(--line-bold);
   border-radius: 8px;
-  color: var(--teal);
-  background: var(--sage);
+  color: var(--amber);
+  background: var(--yellow);
   font-weight: 900;
 }
 .choices label { gap: 8px }
@@ -386,7 +384,7 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
 .toy-workshop .route .status { grid-column: 2 }
 .toy-workshop .route-dot { left: auto; right: 7px; top: 7px; width: 24px; height: 24px; font-size: .8rem }
 .toy-workshop .route .challenge { margin-top: 0; border-style: dashed }
-.toy-workshop .route .current-challenge { background: var(--mint); border-color: var(--teal) }
+.toy-workshop .route .current-challenge { background: var(--yellow); border-color: var(--amber) }
 .stop-callout {
   position: absolute;
   z-index: 1;
@@ -411,7 +409,7 @@ pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere }
   min-height: 63px;
 }
 .choices { gap: 13px }
-.choices label:has(:checked) { box-shadow: 0 4px 0 var(--action); border-color: var(--teal) }
+.choices label:has(:checked) { box-shadow: 0 4px 0 var(--button-edge); border-color: var(--amber) }
 .choices label:has(input:enabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--toy-base) }
 .answer-actions { padding-top: 9px }
 .answer-actions .primary { min-width: min(100%, 185px) }
