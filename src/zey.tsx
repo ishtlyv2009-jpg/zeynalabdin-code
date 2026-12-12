@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react'
+import type {Copy} from './i18n'
 
 type Mood = 'neutral' | 'thinking' | 'happy'
 type StationKind = 'workshop' | 'school' | 'library' | 'press'
@@ -7,14 +8,9 @@ const art = import.meta.env.BASE_URL + 'workshop/'
 
 export function Workshop({alt}: {alt: string}) {
   return <div className="toy-scene">
-    <img className="workshop-art" src={art + 'taghiyev-standing.webp'}
-      width={320} height={460} alt={alt} fetchPriority="high"/>
+    <img className="workshop-art" src={art + 'zey-snow-leopard.webp'}
+      width={420} height={460} alt={alt} fetchPriority="high"/>
   </div>
-}
-
-function ZeyPortrait({mood}: {mood: Mood}) {
-  return <img className={`zey-portrait zey-${mood}`} src={art + `taghiyev-${mood}.webp`}
-    width={192} height={192} alt=""/>
 }
 
 export function Station({kind}: {kind: StationKind}) {
@@ -31,9 +27,10 @@ export function Station({kind}: {kind: StationKind}) {
   </svg>
 }
 
-export function Zey({mood = 'neutral', children}: {mood?: Mood; children: ReactNode}) {
+export function Zey({t, mood = 'neutral', children}: {t: Copy; mood?: Mood; children: ReactNode}) {
   return <div className="zey">
-    <ZeyPortrait mood={mood}/>
-    <div className="zey-line"><strong>Zey</strong><div>{children}</div></div>
+    <img className={`zey-portrait zey-${mood}`} src={art + 'zey-snow-leopard-portrait.webp'}
+      width={192} height={192} alt={t.portrait}/>
+    <div className="zey-line"><strong>{t.mascot}</strong><div>{children}</div></div>
   </div>
 }

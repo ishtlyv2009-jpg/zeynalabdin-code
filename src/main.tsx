@@ -132,7 +132,7 @@ function App() {
     : route === 'mistakes' ? <Page back={() => navigate('')} backLabel={t.lessonMap}>
       <div className="lesson-heading"><span className="eyebrow">{t.review}</span><h1>{t.practiceMistakes}</h1><p>{t.reviewDescription}</p></div>
       <section className="exercise mistake-list">
-        {progress.mistakes.length === 0 ? <Zey><p>{t.emptyReview}</p></Zey> : progress.mistakes.map(id => {
+        {progress.mistakes.length === 0 ? <Zey t={t}><p>{t.emptyReview}</p></Zey> : progress.mistakes.map(id => {
           const [lesson, step] = id.split(':') as [LessonId, string]
           const position = lessons[lesson].order.indexOf(Number(step)) + 1
           return <button className="review-item" key={id} onClick={() => navigate('mistakes/' + id)}><RotateCcw size={20}/><span><strong>{localQuestion(id, language)!.prompt}</strong><small>{localLesson(lesson, language).title} · {position ? t.question(position) : t.review}</small></span><span>{t.practice}</span></button>
@@ -143,7 +143,7 @@ function App() {
       <section className="hero">
         <div className="hero-content"><div className="eyebrow"><Compass size={19}/> {t.course}</div>
           <h1>{t.workshop}</h1><p className="baku-date">{t.baku}</p>
-          <div className="hero-speech"><strong>Zey</strong><p>{hasStarted && next ? t.readyNext : t.readyFirst}</p></div>
+          <div className="hero-speech"><strong>{t.mascot}</strong><p>{hasStarted && next ? t.readyNext : t.readyFirst}</p></div>
           {hasStarted && next && <p className="hero-resume">{t.upNext}: <strong>{localLesson(next, language).title}</strong></p>}
           <button className="primary hero-start" onClick={() => next ? open(next) : navigate('mistakes')}>{hasStarted ? t.continue : t.start}</button>
         </div>
@@ -224,7 +224,7 @@ function Lesson({language, id, step, progress, move, finish, goMap, open, saveDr
     {earned !== null ? <section className="exercise completion">
       <div className="completion-icon"><Star size={44} fill="currentColor"/></div>
       <h1 ref={heading} tabIndex={-1}>{id === 'profile' ? t.challengeComplete : t.lessonComplete}</h1>
-      <Zey mood="happy"><p>{data.celebrate}</p></Zey>
+      <Zey t={t} mood="happy"><p>{data.celebrate}</p></Zey>
       <div className={earned ? "xp xp-award" : "xp"}><Zap size={18} fill="currentColor"/>{earned ? t.earned(reward) : t.practiceComplete}</div>
       <div className="actions"><button className="primary" onClick={next ? () => open(next) : goMap}>{next ? t.nextLesson : t.backMap}</button></div>
     </section> : <>
@@ -232,7 +232,7 @@ function Lesson({language, id, step, progress, move, finish, goMap, open, saveDr
         <div className="lesson-meter"><progress value={position + 1} max={stepCount} aria-label={t.lessonProgress}/><span>{t.step(position + 1, stepCount)}</span></div>
       </div>
       {!exercise ? <section className="exercise guided-intro">
-        <Zey><p>{data.explanation}</p></Zey>
+        <Zey t={t}><p>{data.explanation}</p></Zey>
         <Example t={t} code={data.example} feedback={data.exampleFeedback} onNext={advance}/>
       </section>
       : <Exercises t={t} key={key} exercise={exercise} draft={progress.drafts[key] ?? {}} save={(draft, wrong) => saveDraft(key, draft, false, wrong)} advance={advance} nextLabel={t.next}/>}

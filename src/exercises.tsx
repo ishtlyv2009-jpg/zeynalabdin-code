@@ -19,9 +19,9 @@ export function Exercises({t, exercise, draft, save, advance, nextLabel}: Props)
   }
 
   return <section className="exercise exercise-work kids-exercise">
-    <div className="exercise-brief"><Zey><p>{exercise.explanation}</p></Zey></div>
+    <div className="exercise-brief"><Zey t={t}><p>{exercise.explanation}</p></Zey></div>
     <Example t={t} code={exercise.example}/>
-    <div className="question-prompt"><Zey><h2 id="question-prompt">{exercise.prompt}</h2></Zey></div>
+    <div className="question-prompt"><Zey t={t}><h2 id="question-prompt">{exercise.prompt}</h2></Zey></div>
     {exercise.code && <pre className="snippet">{exercise.code}</pre>}
     <fieldset className="choices" aria-labelledby="question-prompt">{exercise.options.map((option, index) =>
       <label key={option}>
@@ -34,7 +34,7 @@ export function Exercises({t, exercise, draft, save, advance, nextLabel}: Props)
       </label>
     )}</fieldset>
     {(passed || wrong) && <div role="status" className="zey-feedback">
-      <Zey mood={passed ? 'happy' : 'thinking'}><p>{passed ? exercise.correct : `${exercise.hint} ${t.tryAgain}`}</p></Zey>
+      <Zey t={t} mood={passed ? 'happy' : 'thinking'}><p>{passed ? exercise.correct : `${exercise.hint} ${t.tryAgain}`}</p></Zey>
     </div>}
     <div className="actions answer-actions">
       {passed ? <button className="primary" onClick={advance}>{nextLabel}</button>

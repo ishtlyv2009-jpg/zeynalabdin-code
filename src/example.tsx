@@ -30,7 +30,7 @@ export function Example({t, code, feedback, onNext}: {t: Copy; code: string; fee
       <div className="code-example"><span><Terminal size={16}/> Python</span><pre>{code}</pre></div>
       <div className="output" aria-busy={!!running}><span>{t.output}</span><pre aria-live="polite">{running ? t[running === 'Loading Python…' ? 'loading' : running === 'Checking…' ? 'checking' : 'running'] : error ? t.runError : output || t.runHint}</pre></div>
     </div>
-    {output && feedback && <div className="zey-feedback" role="status"><Zey mood="happy"><p>{feedback}</p></Zey></div>}
+    {output && feedback && <div className="zey-feedback" role="status"><Zey t={t} mood="happy"><p>{feedback}</p></Zey></div>}
     <div className="actions"><button className="primary" onClick={output && onNext ? onNext : runExample} disabled={!!running}>
       {output && onNext ? t.next : <><Play size={18}/> {t.run}</>}
     </button></div>

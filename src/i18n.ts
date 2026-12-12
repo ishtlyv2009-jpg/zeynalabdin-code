@@ -33,7 +33,9 @@ const en = {
   next: 'Next', check: 'Check', output: 'Output', run: 'Run', runHint: 'Tap Run to see what happens.',
   loading: 'Loading Python…', running: 'Running…', checking: 'Checking…',
   runError: 'Python could not run. Try again.',
-  art: 'Haji Zeynalabdin Taghiyev standing in a stone workshop in old Baku.',
+  mascot: 'Zey the snow leopard',
+  art: 'Zey the snow leopard wears a burgundy arkhalig and a papakha in a workshop in old Baku.',
+  portrait: 'Zey in an embroidered arkhalig and a papakha.',
   baku: 'Old Baku · Around 1900', stations: ['Workshop', 'School', 'Library', 'Print shop'],
 }
 export type Copy = typeof en
@@ -53,7 +55,9 @@ const az: Copy = {
   next: 'İrəli', check: 'Yoxla', output: 'Nəticə', run: 'İşə sal', runHint: 'Nə olacağını görmək üçün «İşə sal» düyməsinə toxun.',
   loading: 'Python yüklənir…', running: 'Kod işləyir…', checking: 'Yoxlanılır…',
   runError: 'Python işləmədi. Bir də yoxla.',
-  art: 'Hacı Zeynalabdin Tağıyev köhnə Bakının daş emalatxanasında ayaq üstə dayanıb.',
+  mascot: 'Qar bəbiri Zey',
+  art: 'Qar bəbiri Zey köhnə Bakı emalatxanasında tünd qırmızı arxalıq və papaq geyinib.',
+  portrait: 'Naxışlı arxalıq və papaq geyinmiş Zey.',
   baku: 'Köhnə Bakı · 1900-cü il ətrafı', stations: ['Emalatxana', 'Məktəb', 'Kitabxana', 'Mətbəə'],
 }
 const ru: Copy = {
@@ -72,7 +76,9 @@ const ru: Copy = {
   next: 'Дальше', check: 'Проверить', output: 'Вывод', run: 'Запустить', runHint: 'Нажми «Запустить» и посмотри, что получится.',
   loading: 'Python загружается…', running: 'Код выполняется…', checking: 'Проверяем…',
   runError: 'Python не запустился. Попробуй ещё раз.',
-  art: 'Гаджи Зейналабдин Тагиев стоит в каменной мастерской старого Баку.',
+  mascot: 'Снежный барс Зей',
+  art: 'Снежный барс Зей в бордовом архалуке и папахе в мастерской старого Баку.',
+  portrait: 'Зей в вышитом архалуке и папахе.',
   baku: 'Старый Баку · Около 1900 года', stations: ['Мастерская', 'Школа', 'Библиотека', 'Типография'],
 }
 export const copy = {en, az, ru}
