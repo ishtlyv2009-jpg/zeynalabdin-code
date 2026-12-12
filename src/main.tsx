@@ -1,16 +1,15 @@
 import {useEffect, useRef, useState, type ReactNode} from 'react'
 import {createRoot} from 'react-dom/client'
-import {BookOpen, GitBranch, LockKeyhole, MessageCircle, Package, Play, Repeat2, RotateCcw, Sigma, Star, Trophy, Zap, Compass} from 'lucide-react'
+import {ArrowLeft, ArrowRight, RotateCcw, Star, Zap} from 'lucide-react'
 import {course, exerciseKey, isLesson, lessonIds, lessons, reward, type ExerciseKey, type LessonId} from './lessons'
-import {readProgress, saveProgress, prerequisite, unlocked, key as progressKey, type Draft, type Progress} from './progress'
+import {readProgress, saveProgress, unlocked, key as progressKey, type Draft, type Progress} from './progress'
 import {Exercises} from './exercises'
 import {Example} from './example'
-import {Zey, Workshop, Station} from './zey'
+import {Zey, Workshop} from './zey'
+import {CityMap} from './city-map'
 import {copy, isLanguage, languages, localLesson, localQuestion, readLanguage, saveLanguage, type Language} from './i18n'
 import './style.css'
 
-const icons = [MessageCircle, Package, Sigma, GitBranch, Repeat2]
-const stations = ['workshop', 'school', 'library', 'press'] as const
 const currentRoute = () => window.location.hash.slice(1)
 
 function App() {
@@ -24,6 +23,9 @@ function App() {
   const [progress, setProgress] = useState(readProgress)
   const latest = useRef(progress)
   const [route, setRoute] = useState(currentRoute)
+  useEffect(() => {
+    if (route === 'map') document.getElementById('course-map')?.scrollIntoView()
+  }, [route])
   useEffect(() => {
     const onRoute = () => { setRoute(currentRoute()); window.scrollTo(0, 0) }
     const onStorage = (event: StorageEvent) => {
@@ -54,7 +56,7 @@ function App() {
   function toggleTheme() {
     const theme = dark ? 'light' : 'dark'
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#fffaf0' : '#161715')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#fffaf0' : '#30251f')
     try { localStorage.setItem('zeynalabdin-code-theme', theme) } catch { /* The theme still applies for this session. */ }
     setDark(!dark)
   }
@@ -81,10 +83,7 @@ function App() {
     ? progress.resume : lessonIds.find(id => unlocked(id, progress.completed) && !progress.completed.includes(id))
   const xp = progress.completed.length * reward
   const hasStarted = !!progress.resume || progress.completed.length > 0 || Object.values(progress.steps).some(Boolean)
-
-  const stopCallout = (id: LessonId) => (
-    <span className="stop-callout">{progress.resume === id || progress.steps[id] ? t.resumeStop : t.startStop}</span>
-  )
+  const startLabel = hasStarted ? t.continue : t.start
 
   function saveDraft(key: ExerciseKey, draft: Draft, practice: boolean, wrong = false) {
     update(state => {
@@ -108,9 +107,9 @@ function App() {
         {Object.entries(languages).map(([code, name]) => <option key={code} value={code} lang={code}>{name}</option>)}
       </select><button type="button" className="theme-toggle" aria-pressed={dark} onClick={toggleTheme}>
         <span className={!dark ? 'selected' : undefined}>{t.light}</span><span aria-hidden="true">/</span><span className={dark ? 'selected' : undefined}>{t.dark}</span>
-      </button><a className="nav-practice" href="#mistakes" onClick={event => {event.preventDefault(); navigate('mistakes')}}><RotateCcw size={17}/><span>{t.practiceMistakes}</span>{progress.mistakes.length > 0 && <b>{progress.mistakes.length}</b>}</a><div className="xp"><Zap size={18} fill="currentColor"/><strong>{xp} XP</strong></div></div>
+      </button><a className="nav-practice" href="#mistakes" aria-label={t.practiceMistakes} title={t.practiceMistakes} onClick={event => {event.preventDefault(); navigate('mistakes')}}><RotateCcw size={19} aria-hidden="true"/><span className="practice-label">{t.practiceMistakes}</span>{progress.mistakes.length > 0 && <b>{progress.mistakes.length}</b>}</a></div><div className="xp"><Zap size={17} fill="currentColor" aria-hidden="true"/><strong>{xp} XP</strong></div>
     </div></header>
-    {active ? <Lesson language={language} key={active} id={active} step={progress.steps[active] ?? 0} progress={progress} saveDraft={saveDraft} goMap={() => navigate('')} open={open}
+    {active ? <Lesson language={language} key={active} id={active} step={progress.steps[active] ?? 0} progress={progress} saveDraft={saveDraft} goMap={() => navigate('map')} open={open}
       move={step => update(state => ({...state, steps: {...state.steps, [active]: step}, resume: state.completed.includes(active) ? state.resume : active}))}
       finish={() => {
         let earned = false
@@ -129,8 +128,8 @@ function App() {
       <Exercises t={t} exercise={practiceExercise} draft={progress.practiceDrafts[practiceKey] ?? {}} save={(draft, wrong) => saveDraft(practiceKey, draft, true, wrong)}
         advance={() => {saveDraft(practiceKey, {}, true); navigate('mistakes')}} nextLabel={t.backPractice}/>
     </Page>
-    : route === 'mistakes' ? <Page back={() => navigate('')} backLabel={t.lessonMap}>
-      <div className="lesson-heading"><span className="eyebrow">{t.review}</span><h1>{t.practiceMistakes}</h1><p>{t.reviewDescription}</p></div>
+    : route === 'mistakes' ? <Page back={() => navigate('map')} backLabel={t.lessonMap}>
+      <div className="lesson-heading"><h1>{t.practiceMistakes}</h1><p>{t.reviewDescription}</p></div>
       <section className="exercise mistake-list">
         {progress.mistakes.length === 0 ? <Zey t={t}><p>{t.emptyReview}</p></Zey> : progress.mistakes.map(id => {
           const [lesson, step] = id.split(':') as [LessonId, string]
@@ -139,60 +138,26 @@ function App() {
         })}
       </section>
     </Page>
-    : <main className="dashboard toy-workshop">
-      <section className="hero">
-        <div className="hero-content"><div className="eyebrow"><Compass size={19}/> {t.course}</div>
-          <h1>{t.workshop}</h1><p className="baku-date">{t.baku}</p>
-          <div className="hero-speech"><strong>{t.mascot}</strong><p>{hasStarted && next ? t.readyNext : t.readyFirst}</p></div>
-          {hasStarted && next && <p className="hero-resume">{t.upNext}: <strong>{localLesson(next, language).title}</strong></p>}
-          <button className="primary hero-start" onClick={() => next ? open(next) : navigate('mistakes')}>{hasStarted ? t.continue : t.start}</button>
+    : <main className="dashboard">
+      <section className="hero" aria-labelledby="workshop-title">
+        <div className="hero-content">
+          <p className="baku-date">{t.baku}</p>
+          <h1 id="workshop-title">{t.workshop}</h1>
+          <blockquote className="hero-speech">{hasStarted && next ? t.readyNext : t.readyFirst}</blockquote>
+          <button className="primary hero-start" onClick={() => next ? open(next) : navigate('mistakes')}>
+            {next ? startLabel : t.practiceMistakes}<ArrowRight size={21} aria-hidden="true"/>
+          </button>
+          {hasStarted && next && <p className="hero-resume">{t.upNext} <strong>{localLesson(next, language).title}</strong></p>}
         </div>
-        <Workshop alt={t.art}/>
+        <Workshop alt={t.art} dark={dark}/>
       </section>
-      <div className="dashboard-grid">
-        <aside className="sidebar"><section className="progress-panel">
-          <div className="eyebrow"><Star size={17}/> {t.log}</div><h2>{t.stops(completed)}</h2>
-          <div className="panel-rule"/><div className="progress-caption"><strong>{t.courseProgress}</strong><span>{completed} / {course.length}</span></div>
-          <progress value={completed} max={course.length} aria-label={t.courseProgress}/>
-        </section></aside>
-        <section aria-labelledby="map-title"><div className="section-heading"><h2 id="map-title">{t.map}</h2><span><BookOpen size={16}/> {t.stops(completed)}</span></div>
-          <div className="route-board">
-          <svg className="route-trail" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M38 55 C38 105 62 95 62 155 S38 205 38 255 S62 305 62 355 S38 405 38 455 S62 505 62 555"/>
-            <path className="route-stitches" d="M38 55 C38 105 62 95 62 155 S38 205 38 255 S62 305 62 355 S38 405 38 455 S62 505 62 555"/>
-          </svg>
-          <ol className="route">{course.map((id, index) => {
-            const Icon = icons[index]
-            const lesson = localLesson(id, language)
-            const previous = prerequisite(id)
-            const available = unlocked(id, progress.completed)
-            const done = progress.completed.includes(id)
-            const current = next === id
-            const StatusIcon = done ? Star : available ? Play : LockKeyhole
-            return <li key={id} className={current ? 'current' : done ? 'done' : 'unavailable'}>
-              <span className="route-dot" aria-hidden="true">{done ? <Star size={18} fill="currentColor"/> : available ? index + 1 : <LockKeyhole size={15}/>}</span>
-              <button className="lesson-card" aria-current={current ? "step" : undefined} disabled={!available} onClick={() => open(id)}>
-                {current && stopCallout(id)}
-                <span className={`lesson-icon tool-${index}`}>
-                  {stations[index] ? <Station kind={stations[index]}/> : <Icon size={28}/>}
-                </span><span className="lesson-label"><strong>{lesson.title}</strong>{index < 4 && <span className="station-name">{t.stations[index]}</span>}<small>{lesson.topic}</small></span>
-                <span className="status"><StatusIcon size={15} fill={done ? "currentColor" : "none"}/>{done ? t.completed : current ? (progress.steps[id] ? t.keepGoing : t.nextStop) : available ? t.ready : previous && t.lockedAfter(localLesson(previous, language).title)}</span>
-              </button>
-            </li>
-          })}
-          <li className="challenge-stop"><button className={'lesson-card challenge ' + (next === 'profile' ? 'current-challenge' : '')} disabled={!unlocked('profile', progress.completed)} onClick={() => open('profile')}>
-            {next === 'profile' && stopCallout('profile')}
-            <span className="lesson-icon"><Trophy size={22}/></span><span className="lesson-label"><strong>{localLesson("profile", language).title}</strong><small>{localLesson("profile", language).topic}</small></span>
-            <span className="status">{progress.completed.includes('profile') ? <><Star size={15} fill="currentColor"/> {t.completed}</> : progress.completed.includes('variables') ? <><Play size={15}/> {t.ready}</> : <><LockKeyhole size={15}/> {t.lockedAfter(localLesson('variables', language).title)}</>}</span>
-          </button></li></ol></div>
-        </section>
-      </div>
+      <CityMap language={language} progress={progress} completedCount={completed} next={next} open={open}/>
     </main>}
   </>
 }
 
 function Page({children, back, backLabel}: {children: ReactNode; back: () => void; backLabel: string}) {
-  return <main className="lesson-page enter"><button className="back text-button" onClick={back}>{backLabel}</button>{children}</main>
+  return <main className="lesson-page"><button className="back text-button" onClick={back}><ArrowLeft size={19} aria-hidden="true"/>{backLabel}</button>{children}</main>
 }
 
 function Lesson({language, id, step, progress, move, finish, goMap, open, saveDraft}: {
@@ -228,7 +193,7 @@ function Lesson({language, id, step, progress, move, finish, goMap, open, saveDr
       <div className={earned ? "xp xp-award" : "xp"}><Zap size={18} fill="currentColor"/>{earned ? t.earned(reward) : t.practiceComplete}</div>
       <div className="actions"><button className="primary" onClick={next ? () => open(next) : goMap}>{next ? t.nextLesson : t.backMap}</button></div>
     </section> : <>
-      <div className="lesson-heading"><span className="eyebrow">{data.topic}</span><h1 ref={heading} tabIndex={-1}>{data.title}</h1>
+      <div className="lesson-heading"><h1 ref={heading} tabIndex={-1}>{data.title}</h1>
         <div className="lesson-meter"><progress value={position + 1} max={stepCount} aria-label={t.lessonProgress}/><span>{t.step(position + 1, stepCount)}</span></div>
       </div>
       {!exercise ? <section className="exercise guided-intro">

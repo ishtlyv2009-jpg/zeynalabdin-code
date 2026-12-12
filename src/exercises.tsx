@@ -18,10 +18,10 @@ export function Exercises({t, exercise, draft, save, advance, nextLabel}: Props)
     save({...draft, passed: correct}, !correct)
   }
 
-  return <section className="exercise exercise-work kids-exercise">
+  return <section className="exercise">
     <div className="exercise-brief"><Zey t={t}><p>{exercise.explanation}</p></Zey></div>
     <Example t={t} code={exercise.example}/>
-    <div className="question-prompt"><Zey t={t}><h2 id="question-prompt">{exercise.prompt}</h2></Zey></div>
+    <h2 id="question-prompt" className="question-prompt">{exercise.prompt}</h2>
     {exercise.code && <pre className="snippet">{exercise.code}</pre>}
     <fieldset className="choices" aria-labelledby="question-prompt">{exercise.options.map((option, index) =>
       <label key={option}>
