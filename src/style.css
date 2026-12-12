@@ -71,8 +71,8 @@ svg { flex-shrink: 0 }
 .top-inner { display: flex; min-height: 69px; align-items: center; justify-content: space-between; gap: 10px; padding-block: 8px }
 .brand, .header-right, .nav-practice, .xp, .actions, .eyebrow { display: flex; align-items: center; gap: 8px }
 .brand { min-height: 44px; font-size: 1.16rem; font-weight: 900; white-space: nowrap }
-.brand b { color: var(--teal) }
-.brand-icon { width: 37px; height: 37px; flex: 0 0 37px; object-fit: contain; background: var(--mint); border: 1.5px solid var(--teal); border-radius: 10px }
+.brand b { color: var(--amber) }
+.brand-icon { width: 37px; height: 37px; flex: 0 0 37px; object-fit: contain; background: var(--toy-yellow); border: 1.5px solid var(--amber); border-radius: 10px }
 .header-right { gap: 13px; flex-wrap: wrap }
 .theme-toggle, .nav-practice { min-height: 44px; color: var(--ink); font-weight: 800; font-size: .92rem }
 .theme-toggle { display: flex; align-items: center; gap: 3px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface) }
