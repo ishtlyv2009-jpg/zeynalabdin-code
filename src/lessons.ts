@@ -213,6 +213,116 @@ export const lessons = {
       },
     },
   },
+  functions: {
+    title: 'Functions', topic: 'Reuse a group of commands',
+    explanation: 'A function gives a group of commands a name. Define it with def, then call it by name to run it.',
+    example: 'def greet():\n    print("Hello!")\n\ngreet()', exampleFeedback: 'The code inside greet() runs when we call greet().',
+    celebrate: 'You created and called a function!',
+    order: [1, 2, 3, 4],
+    questions: {
+      1: {
+        prompt: 'Which keyword creates a function?', code: '',
+        options: ['print', 'def', 'for', 'if', 'range', 'else'], answer: 1,
+        hint: 'Look for the keyword that starts a function definition.',
+        correct: 'Right! def starts a function definition.',
+        example: 'def hello():\n    print("Hi")', explanation: 'I use def followed by a function name and parentheses.',
+      },
+      2: {
+        prompt: 'How do you call greet to run it?', code: 'def greet():\n    print("Hi")',
+        options: ['call greet', 'greet', 'run(greet)', 'greet()', 'print(greet)', 'def greet'], answer: 3,
+        hint: 'Add parentheses after the function name.',
+        correct: 'Exactly! greet() calls the function.',
+        example: 'def wave():\n    print("Wave")\n\nwave()', explanation: 'A function runs only after you call it with ().',
+      },
+      3: {
+        prompt: 'What will Python show?', code: 'def show():\n    print("Done")\n\nshow()', options: ['show', 'def', 'Done', 'Done Done', 'Hello', 'Nothing'], answer: 2,
+        hint: 'Calling show() runs the indented print() line.',
+        correct: 'Yes! The call runs print("Done").',
+        example: 'def beep():\n    print("Beep")\n\nbeep()', explanation: 'Code indented under def belongs to the function.',
+      },
+      4: {
+        prompt: 'Which line sends Ada into the function?', code: 'def hello(name):\n    print("Hello " + name)',
+        options: ['hello()', 'hello(name)', 'hello("Ada")', 'def hello("Ada")', 'name hello', 'print("Ada")'], answer: 2,
+        hint: 'Put Ada in the parentheses when you call hello.',
+        correct: 'Great! "Ada" becomes the name passed to the function.',
+        example: 'def hi(name):\n    print("Hi " + name)\n\nhi("Zey")', explanation: 'A value inside the call parentheses is passed into the function parameter.',
+      },
+    },
+  },
+  lists: {
+    title: 'Lists', topic: 'Store many values',
+    explanation: 'A list keeps several values in one place. Items stay in order, and the first item has index 0.',
+    example: 'pets = ["Cat", "Dog"]\nprint(pets[0])', exampleFeedback: 'pets[0] shows the first item, Cat.',
+    celebrate: 'You used a list and accessed items by index!',
+    order: [1, 2, 3, 4],
+    questions: {
+      1: {
+        prompt: 'Which value is a list?', code: '',
+        options: ['"Ada"', 'Ada', '3', 'True', '["Ada", "Zey"]', 'Ada Zey'], answer: 4,
+        hint: 'A list uses square brackets and can contain several items.',
+        correct: 'Yes! ["Ada", "Zey"] is a list with two strings.',
+        example: 'colors = ["red", "blue"]', explanation: 'Square brackets create a list of values.',
+      },
+      2: {
+        prompt: 'What will Python show?', code: 'pets = ["Cat", "Dog"]\nprint(pets[0])',
+        options: ['Dog', 'pets', '0', '["Cat", "Dog"]', 'Cat', 'Cat Dog'], answer: 4,
+        hint: 'Index 0 selects the first item.',
+        correct: 'Right! pets[0] is the first item: Cat.',
+        example: 'items = ["Book", "Pen"]\nprint(items[1])', explanation: 'Index 0 gives the first item, 1 gives the second, and so on.',
+      },
+      3: {
+        prompt: 'Which line adds Pen to the list?', code: 'items = ["Book"]',
+        options: ['items.pop("Pen")', 'items.add("Pen")', 'items.append("Pen")', 'items["Pen"]', 'append(items)', 'Pen + items'], answer: 2,
+        hint: 'Use append() to add one item to the end.',
+        correct: 'Exactly! append() adds Pen to the end of items.',
+        example: 'items = ["Book"]\nitems.append("Pen")', explanation: 'Use list_name.append(value) to add a value.',
+      },
+      4: {
+        prompt: 'How many items are in this list?', code: 'games = ["Chess", "Ball", "Cards"]\nprint(len(games))',
+        options: ['1', '2', '4', '0', '3', '30'], answer: 4,
+        hint: 'len() counts every item in the list.',
+        correct: 'Great! len(games) counts 3 items.',
+        example: 'names = ["Ada", "Zey"]\nprint(len(names))', explanation: 'len() returns the number of items.',
+      },
+    },
+  },
+  dictionaries: {
+    title: 'Dictionaries', topic: 'Match keys with values',
+    explanation: 'A dictionary stores values by names called keys. Use square brackets and the key to get its value.',
+    example: 'pet = {"name": "Pixel", "age": 2}\nprint(pet["name"])', exampleFeedback: 'pet["name"] finds the value connected to name.',
+    celebrate: 'You matched keys with values in a dictionary!',
+    order: [1, 2, 3, 4],
+    questions: {
+      1: {
+        prompt: 'Which is a dictionary?', code: '',
+        options: ['["Ada", "Zey"]', '{"Ada": 7}', 'Ada = 7', '(Ada, Zey)', 'print("Ada")', 'range(7)'], answer: 1,
+        hint: 'Look for curly braces with key: value pairs.',
+        correct: 'Yes! {"Ada": 7} is a dictionary with the key Ada.',
+        example: 'player = {"name": "Zey"}', explanation: 'Curly braces create a dictionary. Each key points to a value.',
+      },
+      2: {
+        prompt: 'What will Python show?', code: 'pet = {"name": "Pixel", "age": 2}\nprint(pet["name"])',
+        options: ['name', 'age', 'Pixel', '2', '{"name": "Pixel"}', 'pet'], answer: 2,
+        hint: 'Use the key "name" to look up the value.',
+        correct: 'Right! pet["name"] returns Pixel.',
+        example: 'player = {"level": 3}\nprint(player["level"])', explanation: 'Square brackets with a key return that key’s value.',
+      },
+      3: {
+        prompt: 'Which line changes Zey’s score to 10?', code: 'player = {"name": "Zey", "score": 5}',
+        options: ['player["score"] == 10', 'score = 10', 'player.append(10)', 'player["score"] = 10', 'player(score) = 10', 'print(10)'], answer: 3,
+        hint: 'Use the key score on the left side of =.',
+        correct: 'Exactly! player["score"] = 10 updates that value.',
+        example: 'player = {"score": 5}\nplayer["score"] = 10', explanation: 'Assign a new value with dictionary[key] = value.',
+      },
+      4: {
+        prompt: 'How do you add a level key with value 3?', code: 'player = {"name": "Zey"}',
+        options: ['player.append("level", 3)', 'player.level = 3', 'player["level"] = 3', 'level = player(3)', 'player("level")', 'print("level", 3)'], answer: 2,
+        hint: 'A new key can be assigned with [key] = value.',
+        correct: 'Great! That creates the level key and stores 3.',
+        example: 'player = {"name": "Zey"}\nplayer["level"] = 3', explanation: 'If a key is new, assigning to it adds it to the dictionary.',
+      },
+    },
+  },
   profile: {
     title: 'Create a player profile', topic: 'Final challenge',
     explanation: 'Let’s put a name and level on a player card. Start the message with f and put each variable inside braces.',
@@ -234,7 +344,7 @@ export const lessons = {
 export type LessonId = keyof typeof lessons
 export const lessonIds = Object.keys(lessons) as LessonId[]
 export const reward = 20
-export const course = ['hello', 'variables', 'numbers', 'conditions', 'loops'] as const
+export const course = ['hello', 'variables', 'numbers', 'conditions', 'loops', 'functions', 'lists', 'dictionaries'] as const
 export type ExerciseKey = `${LessonId}:${number}`
 export const exerciseKey = (id: LessonId, step: number): ExerciseKey => `${id}:${step}`
 export function isLesson(value: unknown): value is LessonId {

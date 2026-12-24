@@ -230,6 +230,9 @@ progress::-moz-progress-bar { background: var(--teal-edge); border-radius: 9px }
 .route [data-stop="numbers"] { --stop-x: 50%; --stop-y: 75% }
 .route [data-stop="conditions"] { --stop-x: 70%; --stop-y: 46.38% }
 .route [data-stop="loops"] { --stop-x: 87%; --stop-y: 71.72% }
+.route [data-stop="functions"] { --stop-x: 70%; --stop-y: 25% }
+.route [data-stop="lists"] { --stop-x: 20%; --stop-y: 25% }
+.route [data-stop="dictionaries"] { --stop-x: 88%; --stop-y: 28% }
 .lesson-card {
   display: grid;
   width: 100%;

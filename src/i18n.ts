@@ -88,6 +88,9 @@ const lessonText: Record<Exclude<Language, 'en'>, Record<LessonId, LessonText>> 
     numbers: ['Ədədlər və mətn', 'Ədədlər və sözlərlə işlə', 'Python ədədlərlə hesablaya bilir. Dırnaq içindəki mətnə sətir deyilir.', 'Ədədlərin cəmi 5-dir. Mətn parçaları birləşib 23 olur.', 'Ədədləri toplaya, mətnləri birləşdirə və təkrarlaya bilirsən!'],
     conditions: ['Şərt əmrləri', 'Kodda seçim et', 'Açarım varsa, qapını aça bilərəm. Python şərti if ilə yoxlayır. Şərt doğrudursa, altdakı sətri işlədir.', 'Açarım var! has_key dəyəri True olduğu üçün Python Door opens göstərir.', 'Python-a şərti yoxlamağı və nə edəcəyini seçməyi öyrətdin!'],
     loops: ['Dövrlər', 'Əmri təkrarla', 'Hər karta eyni möhürü vururam. Python da əmri təkrarlaya bilir. for və range(3) altdakı sətri üç dəfə işlədir.', 'Stamp! üç dəfə göründü, hər təkrarda bir dəfə.', 'Python-a əmri dövrlə təkrarlamağı öyrətdin!'],
+    functions: ['Funksiyalar', 'Əmrləri təkrar istifadə et', 'Funksiya əmrlər qrupuna ad verir. def ilə yaradırıq, sonra adla çağırırıq.', 'greet() çağırıldıqda onun içindəki kod işləyir.', 'Funksiya yaratmağı və çağırmağı öyrəndin!'],
+    lists: ['Siyahılar', 'Çoxlu dəyərləri saxla', 'Siyahı bir neçə dəyəri bir yerdə saxlayır. Elementlər sıralıdır və birincinin indeksi 0-dır.', 'pets[0] birinci elementi, Cat sözünü göstərir.', 'Siyahıdan elementləri indekslə götürməyi öyrəndin!'],
+    dictionaries: ['Lüğətlər', 'Açarları dəyərlərlə əlaqələndir', 'Lüğət dəyərləri açar adlanan adlarla saxlayır. Dəyəri almaq üçün açardan istifadə et.', 'pet["name"] name açarına bağlı dəyəri tapır.', 'Lüğətdə açar və dəyəri əlaqələndirməyi öyrəndin!'],
     profile: ['Oyunçu kartı yarat', 'Son sınaq', 'Oyunçu kartına ad və səviyyə yazaq. Mesajı f ilə başlat və dəyişənləri fiqurlu mötərizələrə qoy.', 'Fiqurlu mötərizələr heyvanın adını və yaşını mesaja qoyur.', 'İki dəyişənlə oyunçu kartı düzəldə bilərsən!'],
   },
   ru: {
@@ -96,6 +99,9 @@ const lessonText: Record<Exclude<Language, 'en'>, Record<LessonId, LessonText>> 
     numbers: ['Числа и строки', 'Работай с числами и словами', 'Python умеет считать. Текст в кавычках называется строкой.', 'Числа складываются в 5, а строки соединяются в 23.', 'Ты умеешь складывать числа, соединять и повторять строки!'],
     conditions: ['Условия', 'Научи код выбирать', 'Я могу открыть дверь, если у меня есть ключ. Python проверяет условие с помощью if. Если условие верно, Python выполняет строку под ним.', 'Ключ у меня! Значение has_key равно True, поэтому Python показывает Door opens.', 'Ты помог мне научить Python проверять условие и выбирать, что делать дальше!'],
     loops: ['Циклы', 'Повторяй команду', 'Я ставлю одинаковый штамп на каждую карточку. Python тоже умеет повторять действия. for с range(3) выполняет строку под ним три раза.', 'Stamp! появилось три раза, по одному на каждый повтор.', 'Ты научил Python повторять команду с помощью цикла!'],
+    functions: ['Функции', 'Используй команды снова', 'Функция даёт имя группе команд. Создай её через def, затем вызови по имени.', 'Код внутри greet() выполнится после вызова greet().', 'Ты научился создавать и вызывать функцию!'],
+    lists: ['Списки', 'Храни много значений', 'Список хранит несколько значений вместе. Элементы идут по порядку, первый элемент имеет индекс 0.', 'pets[0] показывает первый элемент: Cat.', 'Ты научился получать элементы списка по индексу!'],
+    dictionaries: ['Словари', 'Связывай ключи со значениями', 'Словарь хранит значения по именам-ключам. Для получения значения укажи ключ в скобках.', 'pet["name"] находит значение ключа name.', 'Ты научился связывать ключи и значения в словаре!'],
     profile: ['Создай карточку игрока', 'Последнее испытание', 'Запишем имя и уровень на карточку игрока. Начни сообщение с f и поставь переменные в фигурные скобки.', 'Фигурные скобки вставляют в сообщение имя и возраст питомца.', 'Ты умеешь делать карточку игрока с двумя переменными!'],
   },
 }
@@ -107,7 +113,7 @@ export function localLesson(id: LessonId, language: Language) {
 }
 
 type QuestionText = readonly [explanation: string, prompt: string, hint: string, correct: string]
-type ActiveQuestion = 'hello:7' | 'hello:8' | 'hello:9' | 'variables:1' | 'variables:2' | 'variables:3' | 'variables:4' | `numbers:${1 | 2 | 3 | 4 | 5}` | `conditions:${1 | 2 | 3 | 4 | 5}` | `loops:${1 | 2 | 3 | 4}` | 'profile:1'
+type ActiveQuestion = 'hello:7' | 'hello:8' | 'hello:9' | 'variables:1' | 'variables:2' | 'variables:3' | 'variables:4' | `numbers:${1 | 2 | 3 | 4 | 5}` | `conditions:${1 | 2 | 3 | 4 | 5}` | `loops:${1 | 2 | 3 | 4}` | `functions:${1 | 2 | 3 | 4}` | `lists:${1 | 2 | 3 | 4}` | `dictionaries:${1 | 2 | 3 | 4}` | 'profile:1'
 const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, QuestionText>> = {
   az: {
     'hello:7': ['print() dırnaq işarələri arasındakı sözləri göstərir.', 'Ekranda nə görəcəksən?', 'Dırnaq işarələri arasındakı sözə bax. İşarələr ekranda görünmür.', 'Düzdür! print() Cat sözünü dırnaq işarələri olmadan göstərir.'],
@@ -131,6 +137,18 @@ const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, Quest
     'loops:2': ['Təkrar sayını dəyişmək üçün range() içindəki ədədi dəyişirəm.', 'Hansı kod beş təkrar edir?', 'Təkrar sayını mötərizənin içində yaz.', 'Düzdür! range(5) beş təkrar edir.'],
     'loops:3': ['Yalnız girintili sətir təkrarlanır. Dövrdən sonrakı sətir bir dəfə işləyir.', 'Hansı söz iki dəfə görünür?', 'Sağa çəkilmiş print() sətrini tap.', 'Düzdür! Tap! təkrarlanır. Done! dövrdən sonra bir dəfə görünür.'],
     'loops:4': ['Birinci təkrarın nömrəsi 0-dır. range(2) ilə növbəti nömrə 1-dir.', 'Hansı ədədlər hansı sırada görünəcək?', '0-dan başla və üç təkrar say.', 'Əla! Üç təkrarın nömrəsi 0, 1 və 2-dir.'],
+    'functions:1': ['def funksiyanın başlanğıc açar sözüdür.', 'Hansı açar söz funksiya yaradır?', 'Funksiyanın təyinatını başlayan açar sözü seç.', 'Düzdür! def funksiyanın təyinatını başlayır.'],
+    'functions:2': ['Funksiyanı adından sonra () ilə çağırmaq lazımdır.', 'greet funksiyasını necə çağırmaq olar?', 'Funksiya adından sonra mötərizələr əlavə et.', 'Düzdür! greet() funksiyanı çağırır.'],
+    'functions:3': ['Funksiyaya daxil olan kod def altında girintili yazılır.', 'Python nə göstərəcək?', 'show() çağırılması girintili print() sətrini işlədir.', 'Düzdür! show() çağırıldıqda Python print("Done") sətrini işləyir.'],
+    'functions:4': ['Çağırışın mötərizəsi funksiyaya dəyər göndərir.', 'Hansı sətir Ada-nı funksiyaya göndərir?', 'Ada sözünü çağırışın mötərizəsinə qoy.', 'Əladır! "Ada" hello funksiyasına name kimi göndərilir.'],
+    'lists:1': ['Kvadrat mötərizələr siyahı yaradır.', 'Hansı dəyər siyahıdır?', 'Bir neçə elementi kvadrat mötərizədə olan dəyəri axtar.', 'Düzdür! ["Ada", "Zey"] iki mətnli siyahıdır.'],
+    'lists:2': ['0 indeksi siyahının birinci elementidir.', 'Python nə göstərəcək?', 'Birinci elementi seçmək üçün [0] istifadə et.', 'Düzdür! pets[0] birinci element olan Cat-ı verir.'],
+    'lists:3': ['append() elementi siyahının sonuna əlavə edir.', 'Hansı sətir Pen-i siyahıya əlavə edir?', 'append() ilə bir dəyər göndər.', 'Düzdür! append() Pen-i items siyahısının sonuna əlavə edir.'],
+    'lists:4': ['len() siyahıdakı elementlərin sayını qaytarır.', 'Siyahıda neçə element var?', 'Hər elementi say, boşluqları sayma.', 'Əladır! len(games) 3 elementi sayır.'],
+    'dictionaries:1': ['Buruq mötərizələr açar və dəyər cütlərindən lüğət yaradır.', 'Hansı dəyər lüğətdir?', 'Buruq mötərizədə açar və dəyər arasında iki nöqtə axtar.', 'Düzdür! {"Ada": 7} Ada açarı olan lüğətdir.'],
+    'dictionaries:2': ['Açarın adına görə dəyəri götürmək olar.', 'Python nə göstərəcək?', '"name" açarına bağlı dəyəri tap.', 'Düzdür! pet["name"] Pixel dəyərini qaytarır.'],
+    'dictionaries:3': ['Düzəliş etmək üçün açara yeni dəyər vermək lazımdır.', 'Zeyin xalını 10 etmək üçün hansı sətir lazımdır?', 'score açarını = işarəsinin solunda istifadə et.', 'Düzdür! player["score"] = 10 həmin dəyəri yeniləyir.'],
+    'dictionaries:4': ['Yeni açar əlavə etmək üçün ona dəyər ver.', 'Səviyyə açarını 3 dəyəri ilə necə əlavə etmək olar?', '[key] = value formasını istifadə et.', 'Əladır! Bu, level açarını yaradır və 3 dəyərini saxlayır.'],
     'profile:1': ['f ilə başlayan mesajda fiqurlu mötərizələr dəyişənin dəyərini göstərir.', 'Oyunçu kartında nə görünəcək?', 'Mötərizələrin yerinə dəyərlər gəlir. İki nöqtə və boşluq qalır.', 'Düzdür! Zey və 3 görünür. Aralarında iki nöqtə qalır.'],
   },
   ru: {
@@ -155,6 +173,18 @@ const questionText: Record<Exclude<Language, 'en'>, Record<ActiveQuestion, Quest
     'loops:2': ['Чтобы изменить число повторов, я меняю число внутри range().', 'Какой код задаёт пять повторов?', 'Поставь число повторов в скобки.', 'Верно! range(5) задаёт пять повторов.'],
     'loops:3': ['Повторяется только строка с отступом. Строка после цикла выполняется один раз.', 'Какое слово появится два раза?', 'Найди строку print() с отступом вправо.', 'Точно! Tap! повторяется. Done! появляется один раз после цикла.'],
     'loops:4': ['Первый повтор имеет номер 0. С range(2) следующий номер — 1.', 'Какие числа появятся и в каком порядке?', 'Начни с 0 и отсчитай три повтора.', 'Отлично! Номера трёх повторов — 0, 1 и 2.'],
+    'functions:1': ['Ключевое слово def начинается перед определением функции.', 'Какое ключевое слово создаёт функцию?', 'Найди слово, которое начинает определение функции.', 'Верно! def начинает определение функции.'],
+    'functions:2': ['Функцию вызывают именем и круглыми скобками.', 'Как вызвать greet?', 'Добавь скобки после имени функции.', 'Верно! greet() вызывает функцию.'],
+    'functions:3': ['Код внутри функции пишется с отступом под def.', 'Что покажет Python?', 'Вызов show() запускает строку print() с отступом.', 'Верно! show() вызывает print("Done").'],
+    'functions:4': ['Значение в скобках при вызове передаётся функции.', 'Какая строка передаст Ada в функцию?', 'Помести Ada в скобки вызова.', 'Отлично! "Ada" передаётся в параметр name функции hello.'],
+    'lists:1': ['Квадратные скобки создают список.', 'Какое значение является списком?', 'Найди несколько элементов в квадратных скобках.', 'Верно! ["Ada", "Zey"] — список из двух строк.'],
+    'lists:2': ['Индекс 0 обозначает первый элемент списка.', 'Что покажет Python?', 'Используй [0], чтобы выбрать первый элемент.', 'Верно! pets[0] равняется Cat.'],
+    'lists:3': ['append() добавляет элемент в конец списка.', 'Какая строка добавит Pen?', 'Передай элемент методу append().', 'Верно! append() добавит Pen в конец items.'],
+    'lists:4': ['len() считает количество элементов в списке.', 'Сколько элементов в списке?', 'Посчитай каждый элемент.', 'Отлично! len(games) считает 3 элемента.'],
+    'dictionaries:1': ['Фигурные скобки создают словарь пар ключ: значение.', 'Какое значение является словарём?', 'Найди пару ключа и значения через двоеточие.', 'Верно! {"Ada": 7} — словарь с ключом Ada.'],
+    'dictionaries:2': ['Ключ в скобках находит связанное значение.', 'Что покажет Python?', 'Найди значение для ключа "name".', 'Верно! pet["name"] возвращает Pixel.'],
+    'dictionaries:3': ['Чтобы изменить значение, присвой ключу новое число.', 'Какая строка изменит счёт Zey на 10?', 'Поставь ключ score слева от =.', 'Верно! player["score"] = 10 обновляет значение.'],
+    'dictionaries:4': ['Новому ключу можно сразу присвоить значение.', 'Как добавить ключ level со значением 3?', 'Используй форму [ключ] = значение.', 'Отлично! Так создаётся ключ level со значением 3.'],
     'profile:1': ['Если сообщение начинается с f, фигурные скобки подставляют значение переменной.', 'Что покажет карточка игрока?', 'Вместо скобок появятся значения. Двоеточие и пробел останутся.', 'Верно! Появятся Zey и 3, а между ними останется двоеточие.'],
   },
 }

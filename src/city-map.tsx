@@ -52,7 +52,7 @@ export function CityMap({language, progress, completedCount, next, open}: {
             return <li key={id} data-stop={id} className={current ? 'current' : done ? 'done' : available ? 'ready' : 'unavailable'}>
               <button type="button" className="lesson-card" aria-current={current ? 'step' : undefined} disabled={!available} onClick={() => open(id)}>
                 <span className="lesson-token" aria-hidden="true">
-                  <img src={art + `stop-${id}.webp`} width={160} height={160} alt="" loading="lazy" decoding="async"/>
+                  <img src={art + `stop-${id === 'functions' || id === 'dictionaries' ? 'loops' : id === 'lists' ? 'numbers' : id}.webp`} width={160} height={160} alt="" loading="lazy" decoding="async"/>
                   {done && <span className="stop-star"><Star size={19} fill="currentColor"/></span>}
                 </span>
                 <span className="stop-panel">
