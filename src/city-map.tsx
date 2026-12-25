@@ -1,4 +1,4 @@
-import {ArrowRight, LockKeyhole, Star, Trophy} from 'lucide-react'
+import {ArrowRight, LockKeyhole, Star} from 'lucide-react'
 import {copy, localLesson, type Language} from './i18n'
 import {course, type LessonId} from './lessons'
 import {prerequisite, unlocked, type Progress} from './progress'
@@ -52,7 +52,7 @@ export function CityMap({language, progress, completedCount, next, open}: {
             return <li key={id} data-stop={id} className={current ? 'current' : done ? 'done' : available ? 'ready' : 'unavailable'}>
               <button type="button" className="lesson-card" aria-current={current ? 'step' : undefined} disabled={!available} onClick={() => open(id)}>
                 <span className="lesson-token" aria-hidden="true">
-                  <img src={art + `stop-${id === 'functions' || id === 'dictionaries' ? 'loops' : id === 'lists' ? 'numbers' : id}.webp`} width={160} height={160} alt="" loading="lazy" decoding="async"/>
+                  <img src={art + `stop-${id}.svg`} width={160} height={160} alt="" loading="lazy" decoding="async"/>
                   {done && <span className="stop-star"><Star size={19} fill="currentColor"/></span>}
                 </span>
                 <span className="stop-panel">
@@ -71,7 +71,7 @@ export function CityMap({language, progress, completedCount, next, open}: {
       </div>
     </div>
     <button type="button" className="challenge" disabled={!challengeOpen} onClick={() => open('profile')}>
-      <Trophy size={24} aria-hidden="true"/>
+      <img className="challenge-logo" src={art + 'stop-profile.svg'} width={52} height={52} alt="" aria-hidden="true"/>
       <span className="challenge-label"><strong>{challenge.title}</strong><small>{challenge.topic}</small></span>
       <span className="status">
         {challengeDone ? <><Star size={15} fill="currentColor" aria-hidden="true"/>{t.completed}</>

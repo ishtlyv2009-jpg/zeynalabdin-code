@@ -193,7 +193,9 @@ function Lesson({language, id, step, progress, move, finish, goMap, open, saveDr
       <div className={earned ? "xp xp-award" : "xp"}><Zap size={18} fill="currentColor"/>{earned ? t.earned(reward) : t.practiceComplete}</div>
       <div className="actions"><button className="primary" onClick={next ? () => open(next) : goMap}>{next ? t.nextLesson : t.backMap}</button></div>
     </section> : <>
-      <div className="lesson-heading"><h1 ref={heading} tabIndex={-1}>{data.title}</h1>
+      <div className="lesson-heading lesson-heading-with-logo">
+        <img className="lesson-logo" src={import.meta.env.BASE_URL + `workshop/stop-${id}.svg`} width={72} height={72} alt="" aria-hidden="true"/>
+        <h1 ref={heading} tabIndex={-1}>{data.title}</h1>
         <div className="lesson-meter"><progress value={position + 1} max={stepCount} aria-label={t.lessonProgress}/><span>{t.step(position + 1, stepCount)}</span></div>
         <nav className="lesson-step-map" aria-label={t.lessonProgress}>
           <ol style={{gridTemplateColumns: `repeat(${stepCount}, minmax(74px, 1fr))`}}>

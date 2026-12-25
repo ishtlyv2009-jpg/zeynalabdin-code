@@ -322,6 +322,31 @@ progress::-moz-progress-bar { background: var(--teal-edge); border-radius: 9px }
 
 .lesson-page { max-width: 900px; margin-inline: auto; padding: 15px clamp(16px, 3vw, 32px) 56px }
 .lesson-heading { margin: 12px 0 20px }
+.lesson-heading-with-logo {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+}
+.lesson-heading-with-logo .lesson-meter,
+.lesson-heading-with-logo .lesson-step-map { grid-column: 1 / -1 }
+.lesson-logo {
+  width: 72px;
+  height: 72px;
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: 0 5px 0 var(--paper-edge);
+  object-fit: contain;
+}
+.challenge-logo {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 14px;
+  background: var(--gold-paper);
+  object-fit: contain;
+}
 .lesson-heading h1, .completion h1 { font-size: clamp(2.2rem, 5vw, 3.75rem); letter-spacing: -.045em }
 .lesson-heading p { margin-top: 8px; color: var(--muted) }
 .eyebrow { color: var(--wine); font-size: .95rem; font-weight: 900 }
