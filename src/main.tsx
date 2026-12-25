@@ -195,6 +195,18 @@ function Lesson({language, id, step, progress, move, finish, goMap, open, saveDr
     </section> : <>
       <div className="lesson-heading"><h1 ref={heading} tabIndex={-1}>{data.title}</h1>
         <div className="lesson-meter"><progress value={position + 1} max={stepCount} aria-label={t.lessonProgress}/><span>{t.step(position + 1, stepCount)}</span></div>
+        <nav className="lesson-step-map" aria-label={t.lessonProgress}>
+          <ol style={{gridTemplateColumns: `repeat(${stepCount}, minmax(74px, 1fr))`}}>
+            {Array.from({length: stepCount}, (_, index) => {
+              const done = index < position
+              const current = index === position
+              return <li key={index} className={done ? 'done' : current ? 'current' : 'upcoming'} aria-current={current ? 'step' : undefined}>
+                <span className="step-node">{done ? <Star size={15} fill="currentColor" aria-hidden="true"/> : index + 1}</span>
+                <span>{index === 0 ? t.startStop : t.question(index)}</span>
+              </li>
+            })}
+          </ol>
+        </nav>
       </div>
       {!exercise ? <section className="exercise guided-intro">
         <Zey t={t}><p>{data.explanation}</p></Zey>

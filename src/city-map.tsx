@@ -4,7 +4,7 @@ import {course, type LessonId} from './lessons'
 import {prerequisite, unlocked, type Progress} from './progress'
 
 const art = import.meta.env.BASE_URL + 'workshop/'
-const cityTrail = 'M 0 501 C 64 501 74 426 156 426 S 272 256 360 256 S 514 435 600 435 S 757 269 840 269 S 962 416 1044 416 S 1150 475 1200 475'
+const cityTrail = 'M 84 430 C 120 350 180 250 250 250 S 370 430 450 430 S 570 250 650 250 S 790 430 870 430 S 1000 250 1080 250'
 const walkingTrail = 'M 48 0 V 68 C 48 121 312 145 312 204 S 48 279 48 340 S 312 419 312 476 S 48 558 48 612 V 680'
 
 function Trail({mobile = false}: {mobile?: boolean}) {
@@ -76,7 +76,7 @@ export function CityMap({language, progress, completedCount, next, open}: {
       <span className="status">
         {challengeDone ? <><Star size={15} fill="currentColor" aria-hidden="true"/>{t.completed}</>
           : challengeOpen ? <>{t.ready}<ArrowRight size={16} aria-hidden="true"/></>
-          : <><LockKeyhole size={14} aria-hidden="true"/><span>{t.lockedAfter(localLesson('variables', language).title)}</span></>}
+          : <><LockKeyhole size={14} aria-hidden="true"/><span>{t.lockedAfter(localLesson('dictionaries', language).title)}</span></>}
       </span>
     </button>
   </section>

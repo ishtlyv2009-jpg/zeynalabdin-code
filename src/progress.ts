@@ -59,7 +59,7 @@ export function saveProgress(state: Progress) {
 }
 
 export function prerequisite(id: LessonId): LessonId | undefined {
-  return id === 'profile' ? 'variables' : course[course.findIndex(lesson => lesson === id) - 1]
+  return id === 'profile' ? 'dictionaries' : course[course.findIndex(lesson => lesson === id) - 1]
 }
 
 export function unlocked(id: LessonId, completed: LessonId[]) {

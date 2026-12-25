@@ -221,18 +221,18 @@ progress::-moz-progress-bar { background: var(--teal-edge); border-radius: 9px }
   position: absolute;
   left: var(--stop-x);
   top: var(--stop-y);
-  width: clamp(156px, 18%, 222px);
+  width: clamp(130px, 14.5%, 180px);
   transform: translate(-50%, calc(-1 * var(--token-height)));
   --token-height: clamp(75px, 8.7vw, 111px);
 }
 .route [data-stop="hello"] { --stop-x: 13%; --stop-y: 73.45% }
-.route [data-stop="variables"] { --stop-x: 30%; --stop-y: 44.14% }
-.route [data-stop="numbers"] { --stop-x: 50%; --stop-y: 75% }
-.route [data-stop="conditions"] { --stop-x: 70%; --stop-y: 46.38% }
-.route [data-stop="loops"] { --stop-x: 87%; --stop-y: 71.72% }
-.route [data-stop="functions"] { --stop-x: 70%; --stop-y: 25% }
-.route [data-stop="lists"] { --stop-x: 20%; --stop-y: 25% }
-.route [data-stop="dictionaries"] { --stop-x: 88%; --stop-y: 28% }
+.route [data-stop="variables"] { --stop-x: 25%; --stop-y: 43% }
+.route [data-stop="numbers"] { --stop-x: 36.5%; --stop-y: 73% }
+.route [data-stop="conditions"] { --stop-x: 48%; --stop-y: 43% }
+.route [data-stop="loops"] { --stop-x: 59.5%; --stop-y: 73% }
+.route [data-stop="functions"] { --stop-x: 71%; --stop-y: 43% }
+.route [data-stop="lists"] { --stop-x: 82.5%; --stop-y: 73% }
+.route [data-stop="dictionaries"] { --stop-x: 94%; --stop-y: 43% }
 .lesson-card {
   display: grid;
   width: 100%;
@@ -328,6 +328,69 @@ progress::-moz-progress-bar { background: var(--teal-edge); border-radius: 9px }
 .lesson-heading .eyebrow { display: block; margin-bottom: 5px }
 .lesson-meter { display: flex; align-items: center; gap: 12px; margin-top: 14px; color: var(--muted); font-size: .95rem; font-weight: 900 }
 .lesson-meter progress { flex: 1; height: 11px; min-width: 0 }
+.lesson-step-map {
+  margin-top: 14px;
+  overflow-x: auto;
+  padding: 10px 2px 6px;
+  scrollbar-width: thin;
+}
+.lesson-step-map ol {
+  display: grid;
+  align-items: start;
+  position: relative;
+  min-width: 520px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.lesson-step-map li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  position: relative;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 900;
+  text-align: center;
+}
+.lesson-step-map li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(50% + 17px);
+  right: calc(-50% + 17px);
+  top: 16px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+}
+.lesson-step-map li.done:not(:last-child)::after { background: var(--teal-edge) }
+.step-node {
+  display: grid;
+  place-items: center;
+  position: relative;
+  z-index: 1;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--muted);
+  line-height: 1;
+  box-shadow: 0 3px 0 var(--paper-edge);
+}
+.lesson-step-map li.done .step-node {
+  border-color: var(--teal-edge);
+  background: var(--teal-paper);
+  color: var(--teal);
+  box-shadow: 0 3px 0 var(--teal-edge);
+}
+.lesson-step-map li.current .step-node {
+  border-color: var(--wine);
+  background: var(--gold);
+  color: #714916;
+  box-shadow: 0 3px 0 var(--button-edge);
+  transform: translateY(-2px);
+}
 .lesson-meter span { white-space: nowrap }
 .exercise {
   min-width: 0;
