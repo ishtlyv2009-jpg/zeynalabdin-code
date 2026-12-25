@@ -70,7 +70,7 @@ export function CityMap({language, progress, completedCount, next, open}: {
         </ol>
       </div>
     </div>
-    <button type="button" className="challenge" disabled={!challengeOpen} onClick={() => open('profile')}>
+    <button type="button" className={`challenge ${challengeDone ? 'challenge-done' : challengeOpen ? 'challenge-ready' : 'challenge-locked'}`} disabled={!challengeOpen} onClick={() => open('profile')}>
       <img className="challenge-logo" src={art + 'stop-profile.svg'} width={52} height={52} alt="" aria-hidden="true"/>
       <span className="challenge-label"><strong>{challenge.title}</strong><small>{challenge.topic}</small></span>
       <span className="status">
